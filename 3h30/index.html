@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E4A3B">
+<meta name="robots" content="noindex">
+<title>Rumbo a 3:30 · Plan Freddy José · CAF 2027</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Fredoka:wght@500;600;700&family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Paleta Cumbre Feliz: papel salvia, verde bosque del logo, azul de la cumbre, flor rosada y sol. */
+  :root {
+    color-scheme: light;
+    --paper: #EEF2EA;
+    --band: #E2E9DB;
+    --panel: #F9FBF6;
+    --ink: #15251B;
+    --muted: #556659;
+    --line: #C4CFBF;
+    --forest: #1E4A3B;
+    --accent: #2F5B41;
+    --ridge: #4A80D9;
+    --flower: #2F6FD6;
+    --flower-soft: #DCE8FB;
+    --sun: #F2B90F;
+    --series-1: #3F8F62;   /* plan */
+    --series-2: #2F6FD6;   /* real */
+    --ok: #0B6B2A; --ok-bg: #DDF2E3;
+    --hi: #A14A00; --hi-bg: #FCE4D3;
+    --lo: #1757AC; --lo-bg: #DCEAFB;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --round: "Fredoka", "Trebuchet MS", sans-serif;
+    --body: "Overpass", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --paper: #101A14;
+      --band: #16241B;
+      --panel: #17241C;
+      --ink: #E8EFE6;
+      --muted: #9FB0A2;
+      --line: #2A3A2F;
+      --forest: #CFE3D3;
+      --accent: #9CC9A8;
+      --ridge: #6E9BE6;
+      --flower: #8DB4F2;
+      --flower-soft: #172A42;
+      --series-1: #4FA273;
+      --series-2: #6E9BE6;
+      --ok: #8FD8A6; --ok-bg: #1D3325;
+      --hi: #F5A46F; --hi-bg: #3A2516;
+      --lo: #8DBCF5; --lo-bg: #172A42;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--body); }
+  button, summary { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--ridge); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px; }
+
+  /* Portada */
+  .hero { background: var(--band); padding: calc(18px + env(safe-area-inset-top)) 0 10px; }
+  .lockup { display: block; width: min(68%, 300px); height: auto; color: var(--forest); --logo-azul: var(--ridge); --logo-linea: var(--flower); --logo-div: .25; }
+  .hero h1 {
+    font: 800 clamp(52px, 16vw, 116px)/.86 var(--display); letter-spacing: -0.005em; white-space: nowrap;
+    color: var(--forest); margin: 22px 0 6px;
+  }
+  .hero .lead { font: 600 21px/1.25 var(--round); margin: 0; color: var(--ink); }
+  .hero .meta { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .ridge { margin: 14px -6px 0; }
+  .ridge svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .ridge .lbl { font: 600 11px var(--body); fill: var(--muted); }
+  .ridge .hoy { font: 700 13px var(--round); fill: var(--ink); }
+  .ridge .left { font: 800 22px var(--display); fill: var(--forest); }
+  .ridge .az { font: 600 11px var(--round); fill: var(--flower); }
+
+  /* Secciones */
+  main { padding-bottom: 40px; }
+  section { padding: 26px 0 6px; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font: 600 21px/1.2 var(--round); margin: 0 0 12px; color: var(--forest); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+
+  /* Hoy */
+  .today { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; position: relative; }
+  .today .flower { position: absolute; top: -14px; right: 18px; width: 30px; height: 30px; }
+  .pill { display: inline-block; font: 600 13px var(--round); border-radius: 999px; padding: 3px 11px; background: var(--forest); color: var(--panel); }
+  .pill.where { background: var(--flower-soft); color: var(--flower); margin-left: 6px; }
+  .today .desc { font: 600 19px/1.35 var(--round); margin: 10px 0 14px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .nums > div { padding: 10px 8px 2px 0; }
+  .nums > div + div { padding-left: 12px; border-left: 1px solid var(--line); }
+  .nums small { display: block; font-size: 12px; color: var(--muted); }
+  .nums b { font: 800 30px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .nums em { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+  .extra { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+  .done { margin-top: 14px; padding-top: 4px; border-top: 1px dashed var(--line); }
+
+  /* La Azulita */
+  .trip { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; background: var(--flower-soft); border-radius: 16px; padding: 14px 16px; margin-top: 14px; }
+  .trip svg { width: 44px; height: 44px; }
+  .trip b { font: 600 17px/1.3 var(--round); display: block; }
+  .trip p { margin: 4px 0 0; font-size: 14px; }
+
+  /* Semana */
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px 10px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: 0 0 auto; border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 12px; font: 600 14px var(--round); cursor: pointer; }
+  .chips button.now { border-color: var(--forest); }
+  .chips button[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+  .weekhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .weekhead b { font: 600 18px var(--round); }
+  .weekhead span { font: 800 22px var(--display); font-variant-numeric: tabular-nums; }
+  .weekhead span small { font: 600 13px var(--body); color: var(--muted); }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 8px 0 6px; }
+  .bar i { display: block; height: 100%; background: var(--series-2); border-radius: 3px; }
+  details.day { border-bottom: 1px solid var(--line); }
+  details.day:last-of-type { border-bottom: 0; }
+  details.day summary { list-style: none; display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; padding: 11px 0; cursor: pointer; }
+  details.day summary::-webkit-details-marker { display: none; }
+  .d { text-align: center; line-height: 1.05; }
+  .d b { display: block; font: 600 15px var(--round); }
+  .d small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  details.day.is-today .d b { color: var(--flower); }
+  details.day.is-today summary { box-shadow: inset 3px 0 0 var(--flower); padding-left: 6px; }
+  .s1 { font: 600 15px var(--round); }
+  .s2 { font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .kmc { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 13px; }
+  .kmc b { font: 800 19px var(--display); }
+  .kmc .st { display: block; margin-top: 2px; }
+  .det { padding: 0 0 12px 56px; font-size: 14px; color: var(--muted); }
+  .det p { margin: 4px 0; }
+  .det strong { color: var(--ink); }
+  .tag { display: inline-block; font: 600 12px var(--round); color: var(--flower); margin-right: 6px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 7px; }
+  .b-ok { color: var(--ok); background: var(--ok-bg); }
+  .b-hi { color: var(--hi); background: var(--hi-bg); }
+  .b-lo { color: var(--lo); background: var(--lo-bg); }
+
+  /* Totales */
+  .tot { display: flex; gap: 22px; flex-wrap: wrap; margin: 4px 0 6px; }
+  .tot div small { display: block; font-size: 12px; color: var(--muted); }
+  .tot div b { font: 800 34px/1 var(--display); color: var(--forest); font-variant-numeric: tabular-nums; }
+
+  /* Gráfico */
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .axis { fill: var(--muted); font: 10px var(--body); }
+  .chart .grid line { stroke: var(--line); }
+  .chart .cur { fill: var(--flower-soft); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 12px; padding: 6px 9px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -100%); opacity: 0; transition: opacity .12s; }
+
+  /* Día de carrera */
+  .race { background: var(--forest); color: var(--paper); border-radius: 20px; padding: 20px 18px 10px; margin: 0 -4px; }
+  .race h2 { color: var(--paper); }
+  .race .nums { border-color: color-mix(in srgb, var(--paper) 25%, transparent); }
+  .race .nums > div + div { border-color: color-mix(in srgb, var(--paper) 25%, transparent); }
+  .race .nums small, .race .nums em, .race .extra { color: color-mix(in srgb, var(--paper) 75%, transparent); }
+  .race details summary { cursor: pointer; font: 600 15px var(--round); margin: 14px 0 6px; }
+  .rk { display: grid; grid-template-columns: 54px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+  .rk .k { text-align: center; line-height: 1.05; }
+  .rk .k b { display: block; font: 800 20px var(--display); }
+  .rk .k small { font-size: 12px; opacity: .75; font-variant-numeric: tabular-nums; }
+  .rk .w { font-size: 12px; opacity: .75; }
+  .rk .a { font-size: 14px; }
+  .rk .tg { display: inline-block; font: 600 12px var(--round); background: color-mix(in srgb, var(--paper) 16%, transparent); border-radius: 6px; padding: 1px 7px; margin: 4px 4px 0 0; }
+  @media (prefers-color-scheme: dark) { .race { background: #1E4A3B; color: #EEF2EA; } .race h2 { color: #EEF2EA; } }
+
+  /* 42 razones */
+  .hoy-razon { margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .hoy-razon b { font: 800 64px/0.9 var(--display); color: var(--flower); grid-row: span 2; font-variant-numeric: tabular-nums; }
+  .hoy-razon p { font: 600 20px/1.3 var(--round); margin: 0; }
+  .hoy-razon small { color: var(--muted); font-size: 13px; }
+  details.razones summary { cursor: pointer; font: 600 15px var(--round); color: var(--forest); margin: 16px 0 8px; }
+  details.razones ol { margin: 0; padding-left: 2.2em; columns: 1; font-size: 15px; }
+  details.razones li { padding: 4px 0; break-inside: avoid; }
+  details.razones li::marker { font: 800 16px var(--display); color: var(--flower); }
+  details.razones li.hoy { font-weight: 700; }
+  @media (min-width: 640px) { details.razones ol { columns: 2; column-gap: 32px; } }
+  /* Tablas */
+  .two { display: grid; gap: 26px; }
+  @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 4px; text-align: center; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  td:first-child, th:first-child { text-align: left; }
+  .mine { background: var(--flower-soft); font-weight: 700; }
+
+  section:last-child { padding-bottom: 26px; }
+  details.help summary { cursor: pointer; font: 600 17px var(--round); color: var(--forest); }
+  details.help p { font-size: 14px; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 calc(30px + env(safe-area-inset-bottom)); display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); }
+  footer img { width: 44px; height: 44px; border-radius: 11px; }
+  footer span { font: 600 15px var(--round); color: var(--forest); }
+  .err { color: var(--hi); }
+  @media (prefers-reduced-motion: no-preference) {
+    .ridge .trail { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 1.4s .2s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <svg class="lockup" viewBox="6 16 498 132" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Cumbre Feliz"><defs><linearGradient id="cfl-g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1F4FA8"/><stop offset="0.45" stop-color="#4A80D9"/><stop offset="1" stop-color="#A9C6F3"/></linearGradient><path id="cfl-p" d="M0,-5 C-9,-13 -13,-33 -7,-43 C-3,-48 3,-48 7,-43 C13,-33 9,-13 0,-5 Z" fill="url(#cfl-g)"/></defs><g transform="translate(-0.71,8.65) scale(0.85)"><circle cx="141" cy="35" r="11" fill="#F2B90F"/><path d="M141,19.5 L141,15 M148.75,21.58 L151,17.68 M133.25,21.58 L131,17.68 M154.42,27.25 L158.32,25 M127.58,27.25 L123.68,25" stroke="#F2B90F" stroke-width="3.3"/><path d="M98,80 L106,80 C109,80 111,71 116,67.6 C119,65.4 122.5,64 126,64 C130,64 134,66 136.6,68.4 C138.6,70.3 139.6,72.6 140.6,72.6 C141.8,72.6 142.6,67 145.6,61.6 C149,55.6 154,50 161,50 C168,50 173,54 177,58.6 C181,63.4 185,70 189,78.4" stroke="var(--logo-azul)" stroke-width="3.2"/><path d="M74.8,90.7 A34,34 0 1 0 74.8,141.3 M94,152 L94,90 L108,90 C116,90 120,74 126,74 C132,74 134,84 140,84 C148,84 154,60 162,60 C170,60 176,78 184,90 M94,120 L118,120" stroke="currentColor" stroke-width="11"/><path d="M126,68.5 C126,64.5 125.8,61.2 125.5,58.3" stroke="#5E8E6A" stroke-width="1.3"/><g transform="translate(125.5,52) scale(0.13)"><use href="#cfl-p"/><use href="#cfl-p" transform="rotate(51.43)"/><use href="#cfl-p" transform="rotate(102.86)"/><use href="#cfl-p" transform="rotate(154.29)"/><use href="#cfl-p" transform="rotate(205.71)"/><use href="#cfl-p" transform="rotate(257.14)"/><use href="#cfl-p" transform="rotate(308.57)"/><circle r="11" fill="#1F3F7A" opacity="0.3"/><circle r="7.5" fill="#E9D98A"/><circle r="3.2" fill="#8FA94C"/></g></g><path d="M182,44 L182,118" stroke="currentColor" stroke-width="1.2" opacity="var(--logo-div)"/><path d="M202,109.8 L299,109.8 M401,109.8 L497,109.8" stroke="var(--logo-linea)" stroke-width="1.2"/><path d="M310.47 111.19V110.18H312.02Q312.82 110.18 313.21 109.86Q313.61 109.54 313.61 108.81Q313.61 108.16 313.24 107.83Q312.87 107.5 312.1 107.5H310.47V106.5H312.13Q312.77 106.5 313.28 106.65Q313.8 106.8 314.16 107.09Q314.52 107.38 314.7 107.82Q314.89 108.27 314.89 108.85Q314.89 109.61 314.54 110.13Q314.2 110.65 313.52 110.92Q312.85 111.19 311.85 111.19ZM309.63 113.1V106.5H310.9V113.1ZM320.2 113.1V106.5H322.76Q323.28 106.5 323.71 106.58Q324.15 106.67 324.48 106.83Q324.82 106.99 325.05 107.22Q325.28 107.46 325.4 107.76Q325.52 108.07 325.52 108.44Q325.52 108.79 325.41 109.07Q325.3 109.36 325.08 109.57Q324.87 109.78 324.55 109.91Q324.23 110.05 323.8 110.11V110.24Q324.26 110.3 324.55 110.47Q324.84 110.64 325.02 110.94Q325.2 111.24 325.33 111.7L325.74 113.1H324.35L324.03 111.82Q323.94 111.41 323.75 111.17Q323.57 110.94 323.29 110.84Q323.01 110.74 322.61 110.74H321.47V113.1ZM321.47 109.77H322.67Q323.42 109.77 323.81 109.49Q324.21 109.21 324.21 108.63Q324.21 108.05 323.83 107.77Q323.46 107.49 322.69 107.49H321.47ZM333.92 113.23Q333.2 113.23 332.63 113Q332.07 112.77 331.67 112.33Q331.28 111.9 331.07 111.27Q330.87 110.64 330.87 109.83Q330.87 108.66 331.27 107.89Q331.67 107.13 332.37 106.75Q333.07 106.37 333.95 106.37Q334.64 106.37 335.2 106.59Q335.76 106.82 336.16 107.25Q336.56 107.69 336.78 108.33Q337 108.98 337 109.81Q337 110.64 336.78 111.28Q336.57 111.91 336.17 112.34Q335.77 112.78 335.2 113Q334.63 113.23 333.92 113.23ZM333.95 112.21Q334.51 112.21 334.9 111.94Q335.29 111.66 335.5 111.14Q335.7 110.62 335.7 109.87Q335.7 109.1 335.49 108.55Q335.28 108 334.88 107.72Q334.49 107.43 333.92 107.43Q333.37 107.43 332.98 107.7Q332.58 107.98 332.37 108.51Q332.16 109.05 332.16 109.82Q332.16 110.4 332.28 110.84Q332.4 111.29 332.62 111.59Q332.85 111.89 333.18 112.05Q333.52 112.21 333.95 112.21ZM343.89 113.1V111.02L341.5 106.5H343L344.5 109.85H344.56L346.05 106.5H347.55L345.16 111.01V113.1ZM352.61 113.1V106.5H353.88V113.1ZM353.43 113.1V112.06H357.56V113.1ZM353.43 110.23V109.27H357.06V110.23ZM353.43 107.54V106.5H357.54V107.54ZM365.73 113.23Q364.98 113.23 364.39 113.01Q363.8 112.8 363.38 112.38Q362.97 111.95 362.75 111.32Q362.54 110.7 362.54 109.88Q362.54 109.04 362.76 108.39Q362.98 107.74 363.39 107.28Q363.81 106.83 364.38 106.6Q364.95 106.37 365.65 106.37Q366.19 106.37 366.64 106.51Q367.1 106.65 367.44 106.92Q367.78 107.19 367.97 107.58Q368.16 107.97 368.17 108.45L366.99 108.77Q366.99 108.31 366.8 108.01Q366.6 107.72 366.29 107.57Q365.97 107.42 365.61 107.42Q365.29 107.42 364.98 107.55Q364.66 107.68 364.41 107.96Q364.16 108.24 364.01 108.69Q363.86 109.15 363.86 109.81Q363.86 110.65 364.11 111.17Q364.35 111.69 364.79 111.94Q365.22 112.18 365.77 112.18Q366.33 112.18 366.66 111.95Q366.99 111.73 367.14 111.36Q367.29 110.99 367.31 110.55L368.42 110.74Q368.41 111.26 368.26 111.71Q368.11 112.17 367.79 112.51Q367.47 112.85 366.96 113.04Q366.45 113.23 365.73 113.23ZM375.1 113.1V106.5H376.37V113.1ZM373.13 107.57V106.5H378.34V107.57ZM386.13 113.23Q385.41 113.23 384.85 113Q384.28 112.77 383.88 112.33Q383.49 111.9 383.29 111.27Q383.08 110.64 383.08 109.83Q383.08 108.66 383.48 107.89Q383.88 107.13 384.58 106.75Q385.28 106.37 386.16 106.37Q386.85 106.37 387.41 106.59Q387.97 106.82 388.37 107.25Q388.77 107.69 388.99 108.33Q389.21 108.98 389.21 109.81Q389.21 110.64 389 111.28Q388.78 111.91 388.38 112.34Q387.98 112.78 387.41 113Q386.84 113.23 386.13 113.23ZM386.16 112.21Q386.72 112.21 387.11 111.94Q387.5 111.66 387.71 111.14Q387.91 110.62 387.91 109.87Q387.91 109.1 387.7 108.55Q387.49 108 387.1 107.72Q386.7 107.43 386.13 107.43Q385.58 107.43 385.19 107.7Q384.79 107.98 384.58 108.51Q384.37 109.05 384.37 109.82Q384.37 110.4 384.49 110.84Q384.61 111.29 384.84 111.59Q385.06 111.89 385.39 112.05Q385.73 112.21 386.16 112.21Z" fill="currentColor" stroke="none"/><g transform="translate(197,42.1) scale(0.495)"><path d="M59.3,34.32 A28,35.25 0 1 0 59.3,84.18 M75.5,55.5 L75.5,77.5 A17,17 0 0 0 109.5,77.5 M109.5,55.5 L109.5,94.5 M130,94.5 L130,74 C130,66 140,52 143.5,52 C147,52 157,66 157,74 L157,94.5 M157,74 C157,64 171,40 175,40 C179,40 191,62 191,72 L191,94.5 M211.5,22 L211.5,94.5 M271.5,57 L271.5,94.5 M271.5,73 C274,61 284,55 293,56.5 C299,57.5 301,62.5 296.5,64.5 M317.5,75 L356.5,75 A19.5,19.5 0 1 0 350.8,88.8 M405,94.5 L405,24 L433,24 M405,57 L427,57 M448,75 L487,75 A19.5,19.5 0 1 0 481.3,88.8 M510.5,22 L510.5,84 C510.5,92 514.5,95.5 521.5,94.5 C528.5,93.5 534.5,86 538,76 M538,60 L538,94.5 M558.5,55.5 L593.5,55.5 L558.5,94.5 L586.5,94.5 C596.5,94.5 601.5,99 603.5,107" stroke="currentColor" stroke-width="11"/><circle cx="231" cy="75" r="19.5" stroke="currentColor" stroke-width="11"/><g transform="translate(538,40) scale(0.22)"><use href="#cfl-p"/><use href="#cfl-p" transform="rotate(51.43)"/><use href="#cfl-p" transform="rotate(102.86)"/><use href="#cfl-p" transform="rotate(154.29)"/><use href="#cfl-p" transform="rotate(205.71)"/><use href="#cfl-p" transform="rotate(257.14)"/><use href="#cfl-p" transform="rotate(308.57)"/><circle r="11" fill="#1F3F7A" opacity="0.3"/><circle r="7.5" fill="#E9D98A"/><circle r="3.2" fill="#8FA94C"/></g></g></svg>
+    <h1>Rumbo a 3:30</h1>
+    <p class="lead">Mi camino al Maratón CAF</p>
+    <p class="meta" id="meta">Cargando el plan…</p>
+    <div class="ridge" id="ridge"></div>
+    <p class="meta small">Cada cerro es una semana del plan: más alto, más km. La cumbre es el CAF.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="today" id="today"><h2>Hoy</h2><p class="muted">Leyendo el Excel…</p></div>
+  <div id="trip"></div>
+  <section id="week"></section>
+  <section id="progress"></section>
+  <section id="racewrap"><div class="race" id="race"></div></section>
+  <section id="razones"></section>
+  <section class="two">
+    <div><h2>Ritmos</h2><table id="paces"></table></div>
+    <div><h2>Zonas de FC</h2><table id="zones"></table><p class="extra" id="zonenote"></p></div>
+  </section>
+</main>
+<footer class="wrap"><img src="icon.svg" alt="Logo de Cumbre Feliz"><span>Plan Freddy José · Maratón CAF 2027</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const FILE = "CAF2027_plan_Freddy_Jose_3h30.xlsx";
+  const DAY = 864e5;
+  const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+  const RITMO = { SUAVE: "suave", CC: "cc", LARGO: "cc", "LARGO-MP": "mp", "LARGO-PROG": "mp", PROG: "h21",
+    PROG3: "mp", MP: "mp", FARTLEK: "k5", "S-MP30": "mp30", "S-21K": "h21", "S-10K": "k10", "S-5K": "k5",
+    TEST: "k10", YASSO: "yasso", CUESTAS: "cc", R21K: "h21", CARRERA: "mp" };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function num(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return v;
+    const n = parseFloat(String(v).replace(",", "."));
+    return isNaN(n) ? null : n;
+  }
+  // Excel time (fraction of day) or "h:mm:ss" text -> seconds
+  function secs(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return Math.round(v * 86400);
+    const parts = String(v).trim().split(":").map(Number);
+    if (parts.some(isNaN)) return null;
+    while (parts.length < 3) parts.unshift(0);
+    return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  }
+  const serialToUTC = (s) => Date.UTC(1899, 11, 30) + Math.round(s) * DAY;
+  function mss(sec) {
+    if (sec == null || !isFinite(sec)) return "–";
+    sec = Math.round(sec);
+    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  }
+  function hms(sec) {
+    if (sec == null) return "–";
+    sec = Math.round(sec);
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+  const hm2 = (t) => Math.floor(t / 3600) + ":" + String(Math.floor((t % 3600) / 60)).padStart(2, "0");
+  const fmtKm = (k) => (k == null ? "–" : (Math.round(k * 10) / 10).toLocaleString("es-VE"));
+  const fdate = (utc) => { const d = new Date(utc); return String(d.getUTCDate()).padStart(2, "0") + "/" + String(d.getUTCMonth() + 1).padStart(2, "0"); };
+
+  async function load() {
+    const res = await fetch(FILE + "?v=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("No encontré " + FILE + " (" + res.status + ")");
+    const wb = XLSX.read(await res.arrayBuffer(), { type: "array" });
+    return { wb, modified: res.headers.get("last-modified") };
+  }
+
+  function model(wb) {
+    const P = wb.Sheets["Plan y registro"], C = wb.Sheets["Config"];
+    if (!P || !C) throw new Error("El Excel no tiene las hojas «Plan y registro» y «Config».");
+    const v = (ws, a) => (ws[a] ? ws[a].v : null);
+    const cfg = {
+      race: serialToUTC(num(v(C, "C5"))),
+      goal: secs(v(C, "C6")),
+      dist: num(v(C, "C7")) || 42.195,
+      fcmax: num(v(C, "C8")),
+      fcrest: num(v(C, "C9")),
+      method: String(v(C, "C10") || "% FC máx"),
+      offCC: secs(v(C, "C16")), offSuave: secs(v(C, "C17")), offS: secs(v(C, "C18")),
+      riegel: num(v(C, "C19")) || 1.06,
+      slow: secs(v(C, "C23")) || 4 * 3600,
+      fast: secs(v(C, "E23")) || 3.5 * 3600,
+    };
+    cfg.start = cfg.race - 83 * DAY;
+    // zonas
+    const karv = /karvonen/i.test(cfg.method);
+    const bpm = (pct) => Math.round(karv ? cfg.fcrest + pct * (cfg.fcmax - cfg.fcrest) : pct * cfg.fcmax);
+    const zones = [];
+    for (let i = 0; i < 5; i++) zones.push({ z: "Z" + (i + 1), lo: bpm(num(v(C, "C" + (38 + i)))), pctLo: num(v(C, "C" + (38 + i))), pctHi: num(v(C, "D" + (38 + i))) });
+    zones.forEach((z, i) => { z.hi = i < 4 ? zones[i + 1].lo - 1 : bpm(z.pctHi); });
+    const zoneOf = (hr) => { let n = 1; for (let i = 1; i < 5; i++) if (hr >= zones[i].lo) n = i + 1; return n; };
+    // ritmos
+    function paces(T) {
+      const D = cfg.dist, e = cfg.riegel, mp = T / D;
+      return { T, mp, cc: mp + cfg.offCC, suave: mp + cfg.offSuave, mp30: mp - cfg.offS,
+        h21: (T * Math.pow(21.0975 / D, e)) / 21.0975, k10: (T * Math.pow(10 / D, e)) / 10,
+        k5: (T * Math.pow(5 / D, e)) / 5, y800: T / 60, yasso: T / 60 / 0.8,
+        t10: T * Math.pow(10 / D, e), t21: T * Math.pow(21.0975 / D, e) };
+    }
+    const pace = { slow: paces(cfg.slow), goal: paces(cfg.goal), fast: paces(cfg.fast) };
+    // tipos (zonas y control vienen del Excel)
+    const tipos = {};
+    for (let r = 46; r <= 80; r++) {
+      const code = v(C, "B" + r);
+      if (!code || /^CÓMO|^EJEMPLO/i.test(String(code))) { if (r > 50 && !code) break; continue; }
+      tipos[code] = { name: v(C, "C" + r) || code, zmin: num(v(C, "G" + r)), zmax: num(v(C, "H" + r)), ctrl: v(C, "I" + r) || "", what: v(C, "L" + r) || "" };
+    }
+    // días
+    const days = [];
+    for (let i = 0; i < 84; i++) {
+      const r = 5 + i, code = v(P, "E" + r) || "";
+      const t = tipos[code] || { name: code, zmin: null };
+      const key = RITMO[code];
+      const real = {
+        km: num(v(P, "M" + r)), time: secs(v(P, "N" + r)), fcm: num(v(P, "P" + r)), fcx: num(v(P, "Q" + r)),
+        elev: num(v(P, "T" + r)), zmin: ["U", "V", "W", "X", "Y"].map((c) => num(v(P, c + r)) || 0),
+        rpe: num(v(P, "Z" + r)), pain: num(v(P, "AA" + r)), notes: v(P, "AB" + r) || "",
+      };
+      const d = {
+        i, week: Math.floor(i / 7) + 1, dow: i % 7, date: cfg.start + i * DAY, code, tipo: t,
+        desc: v(P, "F" + r) || "", km: num(v(P, "G" + r)) || 0, extra: v(P, "L" + r) || "", fase: v(P, "D" + r) || "",
+        pace: key ? pace.goal[key] : null, range: key ? [pace.slow[key], pace.fast[key]] : null, real,
+      };
+      d.real.pace = real.km && real.time ? real.time / real.km : null;
+      d.ctrl = null;
+      if (t.zmin && code !== "DESC") {
+        const val = t.ctrl === "máx" ? real.fcx : real.fcm;
+        if (val) { const zn = zoneOf(val); d.ctrl = zn < t.zmin ? "lo" : zn > t.zmax ? "hi" : "ok"; }
+        d.target = t.ctrl === "máx" ? "≥ Z" + t.zmin + " · FC máx ≥ " + zones[t.zmin - 1].lo
+          : "Z" + t.zmin + (t.zmax > t.zmin ? "–Z" + t.zmax : "") + " · FC media " + zones[t.zmin - 1].lo + "–" + zones[t.zmax - 1].hi;
+      }
+      days.push(d);
+    }
+    // día de carrera
+    const R = wb.Sheets["Carrera CAF"];
+    let race = null;
+    if (R) {
+      const rv = (a) => (R[a] ? R[a].v : null);
+      const inp = { start: secs(rv("D5")) || 6 * 3600 + 5 * 60, slow: secs(rv("D7")) || 0, heat: secs(rv("D8")) || 0,
+        cGel: num(rv("D9")) || 0, naGel: num(rv("D10")) || 0, cafGel: num(rv("D11")) || 0,
+        cIso: num(rv("D12")) || 0, naIso: num(rv("D13")) || 0, naCap: num(rv("D14")) || 0 };
+      const mp = Math.round(pace.goal.mp);
+      const tAt = (km) => Math.min(km, 10) * (mp + inp.slow) + Math.max(Math.min(km, 21.0975) - 10, 0) * mp + Math.max(km - 21.0975, 0) * (mp + inp.heat);
+      const rows = [];
+      for (let r = 18; r < 80; r++) {
+        const km = num(rv("B" + r));
+        if (km == null) break;
+        const g = num(rv("G" + r)) || 0, gc = num(rv("H" + r)) || 0, iso = num(rv("I" + r)) || 0, cap = num(rv("J" + r)) || 0;
+        rows.push({ km, t: tAt(km), ruta: rv("E" + r) || "", accion: rv("F" + r) || "", g, gc, iso, cap,
+          carb: (g + gc) * inp.cGel + iso * inp.cIso, na: (g + gc) * inp.naGel + iso * inp.naIso + cap * inp.naCap, caf: gc * inp.cafGel });
+      }
+      if (rows.length) {
+        const fin = rows[rows.length - 1].t, hrs = fin / 3600, sum = (f) => rows.reduce((a, x) => a + x[f], 0);
+        race = { inp, rows, fin, carbH: sum("carb") / hrs, naH: sum("na") / hrs, caf: sum("caf") };
+      }
+    }
+    return { cfg, zones, zoneOf, pace, tipos, days, race };
+  }
+
+  const CTRL = { ok: ["b-ok", "✔ En zona"], hi: ["b-hi", "▲ FC alta"], lo: ["b-lo", "▼ FC baja"] };
+  const badge = (c) => (c ? '<span class="badge ' + CTRL[c][0] + '">' + CTRL[c][1] + "</span>" : "");
+
+  function todayUTC() { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const SEMANA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const longDate = (utc, withDow) => { const d = new Date(utc); return (withDow ? SEMANA[d.getUTCDay()] + " " : "") + d.getUTCDate() + " de " + MESES[d.getUTCMonth()]; };
+  const clock = (s) => { s = Math.round(s); return Math.floor(s / 3600) + ":" + String(Math.floor((s % 3600) / 60)).padStart(2, "0"); };
+  const NS = "http://www.w3.org/2000/svg";
+  const flowerSVG = (scale) => '<g transform="scale(' + scale + ')">' + [0, 51.43, 102.86, 154.29, 205.71, 257.14, 308.57].map((a) => '<use href="#cfl-p" transform="rotate(' + a + ')"/>').join("") +
+    '<circle r="11" fill="#1F3F7A" opacity="0.3"/><circle r="7.5" fill="#E9D98A"/><circle r="3.2" fill="#8FA94C"/></g>';
+
+  // Cordillera: cada cerro es una semana (alto = km del plan); la última cumbre es el CAF.
+  function drawRidge(M, idx, weeks, trip) {
+    const { cfg } = M;
+    const W = 360, base = 118, xs = 12, xe = 336;
+    const xDay = (i) => xs + (i / 83) * (xe - xs);
+    const ks = weeks.slice(0, 11).map((w) => w.plan), maxKm = Math.max(...ks), minKm = Math.min(...ks);
+    const peakY = (km) => base - 30 - ((km - minKm) / ((maxKm - minKm) || 1)) * 34;
+    const pts = [[xs, base - 4]];
+    for (let k = 1; k <= 11; k++) {
+      const py = peakY(weeks[k - 1].plan);
+      if (k > 1) pts.push([xDay((k - 1) * 7 - 0.5), Math.max(py, peakY(weeks[k - 2].plan)) + 8]);
+      pts.push([xDay(k * 7 - 4), py]);
+    }
+    pts.push([xDay(76.5), peakY(weeks[10].plan) + 16]);
+    pts.push([xe, 24]);
+    let d = "M" + pts[0][0] + "," + pts[0][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += " C" + c1.map((v) => v.toFixed(1)).join(",") + " " + c2.map((v) => v.toFixed(1)).join(",") + " " + p2.map((v) => v.toFixed(1)).join(",");
+    }
+    const left = Math.max(0, Math.round((cfg.race - todayUTC()) / DAY));
+    const inPlan = idx >= 0 && idx <= 83;
+    const mx = xDay(Math.min(83, Math.max(0, idx)));
+    let s = '<svg viewBox="0 0 ' + W + ' 150" role="img" aria-label="Cordillera del plan: cada cerro es una semana y la última cumbre es el Maratón CAF. Faltan ' + left + ' días.">';
+    s += '<defs><clipPath id="walked"><rect x="0" y="0" width="' + (inPlan ? mx : idx > 83 ? W : 0) + '" height="150"/></clipPath></defs>';
+    // sol en la cumbre
+    s += '<g transform="translate(' + xe + ',12)"><circle r="7" fill="var(--sun)"/>' + [0, 1, 2, 3, 4].map((i) => { const a = (-150 + i * 30) * Math.PI / 180; return '<line x1="' + (Math.cos(a) * 10).toFixed(1) + '" y1="' + (Math.sin(a) * 10).toFixed(1) + '" x2="' + (Math.cos(a) * 13).toFixed(1) + '" y2="' + (Math.sin(a) * 13).toFixed(1) + '" stroke="var(--sun)" stroke-width="2.2" stroke-linecap="round"/>'; }).join("") + "</g>";
+    s += '<path d="' + d + '" fill="none" stroke="var(--ridge)" stroke-width="3" stroke-linecap="round" opacity=".55"/>';
+    s += '<path class="trail" id="trail" d="' + d + '" fill="none" stroke="var(--forest)" stroke-width="5" stroke-linecap="round" clip-path="url(#walked)"/>';
+    if (trip) {
+      const a = xDay(trip.from), b = xDay(trip.to);
+      s += '<path d="M' + a + "," + (base + 10) + " v-4 H" + b + ' v4" fill="none" stroke="var(--flower)" stroke-width="1.5" stroke-linecap="round"/>';
+      s += '<text class="az" x="' + ((a + b) / 2) + '" y="' + (base + 23) + '" text-anchor="middle">La Azulita</text>';
+    }
+    s += '<text class="lbl" x="' + xs + '" y="' + (base + 23) + '">' + fdate(cfg.start) + '</text>';
+    s += '<text class="lbl" x="' + xe + '" y="' + (base + 23) + '" text-anchor="end">CAF ' + fdate(cfg.race) + "</text>";
+    s += '<g id="here"></g></svg>';
+    $("ridge").innerHTML = s;
+    // marcador «hoy» sobre la línea
+    const path = $("trail"), here = $("here");
+    const len = path.getTotalLength();
+    path.style.setProperty("--len", len);
+    if (!inPlan) return;
+    let lo = 0, hi = len;
+    for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (path.getPointAtLength(m).x < mx) lo = m; else hi = m; }
+    const pt = path.getPointAtLength(lo);
+    const lx = Math.min(W - 150, Math.max(0, pt.x - 12));
+    here.innerHTML = '<line x1="' + pt.x.toFixed(1) + '" y1="22" x2="' + pt.x.toFixed(1) + '" y2="' + (pt.y - 10).toFixed(1) + '" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"/>' +
+      '<text class="hoy" x="' + lx.toFixed(1) + '" y="14">Hoy, faltan ' + left + " días</text>" +
+      '<g transform="translate(' + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ')"><circle r="9" fill="var(--band)"/>' + flowerSVG(0.2) + "</g>";
+  }
+
+  function render(M, modified) {
+    const { cfg, days, pace, zones } = M;
+    const t0 = todayUTC();
+    const idx = Math.round((t0 - cfg.start) / DAY);
+    const curWeek = idx < 0 ? 1 : Math.min(12, Math.floor(idx / 7) + 1);
+    const weeks = [];
+    for (let k = 1; k <= 12; k++) {
+      const wd = days.filter((x) => x.week === k);
+      weeks.push({ k, plan: wd.reduce((a, x) => a + x.km, 0), real: wd.reduce((a, x) => a + (x.real.km || 0), 0) });
+    }
+    const where = (d) => (/La Azulita/.test(d.extra) ? "La Azulita" : "");
+    const tripDays = days.filter((d) => where(d));
+    const trip = tripDays.length ? { from: tripDays[0].i, to: tripDays[tripDays.length - 1].i } : null;
+
+    $("meta").textContent = longDate(cfg.race).replace(/^(\d+)/, "$1") + " de " + new Date(cfg.race).getUTCFullYear() + " en Caracas. Meta: " + hm2(cfg.goal) + ".";
+    drawRidge(M, idx, weeks, trip);
+
+    // Hoy
+    const td = idx >= 0 && idx < 84 ? days[idx] : null;
+    let h = '<svg class="flower" viewBox="-24 -24 48 48" aria-hidden="true">' + flowerSVG(0.45) + "</svg>";
+    h += "<h2>Hoy, " + longDate(t0, true) + "</h2>";
+    if (!td) h += '<p class="muted">' + (idx < 0 ? "El plan empieza el lunes " + longDate(cfg.start) + "." : "Plan completado. ¡Felicidades por tu maratón!") + "</p>";
+    else {
+      h += '<span class="pill">' + esc(td.code === "DESC" ? "Descanso" : td.tipo.name) + "</span>" + (where(td) ? '<span class="pill where">📍 La Azulita</span>' : "");
+      h += '<p class="desc">' + esc(td.desc === "Descanso" ? "Día sin correr" : td.desc) + "</p>";
+      if (td.code !== "DESC") {
+        h += '<div class="nums"><div><small>Km</small><b>' + fmtKm(td.km) + "</b></div>" +
+          "<div><small>Ritmo clave</small><b>" + mss(td.pace) + "</b><em>" + (td.range ? mss(td.range[0]) + " ↔ " + mss(td.range[1]) : "") + "</em></div>" +
+          "<div><small>FC objetivo</small><b>" + (td.target ? esc(td.target.split(" · ")[0]) : "–") + "</b><em>" + (td.target ? esc(td.target.split(" · ")[1]) : "") + "</em></div></div>";
+      }
+      const ex = td.extra.replace(/^📍 La Azulita( · )?/, "");
+      if (ex) h += '<p class="extra">' + esc(ex) + "</p>";
+      if (td.real.km) {
+        h += '<div class="done"><div class="nums"><div><small>Km real</small><b>' + fmtKm(td.real.km) + "</b></div>" +
+          "<div><small>Ritmo real</small><b>" + mss(td.real.pace) + "</b><em>" + hms(td.real.time) + "</em></div>" +
+          "<div><small>FC media</small><b>" + (td.real.fcm || "–") + "</b><em>máx " + (td.real.fcx || "–") + "</em></div></div>" +
+          '<p class="extra">' + badge(td.ctrl) + (td.real.notes ? " " + esc(td.real.notes) : "") + "</p></div>";
+      }
+    }
+    $("today").innerHTML = h;
+
+    // La Azulita
+    if (trip && t0 <= days[trip.to].date) {
+      const now = idx >= trip.from && idx <= trip.to;
+      $("trip").innerHTML = '<div class="trip"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="30" cy="11" r="6" fill="var(--sun)"/><path d="M3,36 C9,36 11,25 17,25 C22,25 23,31 26,31 C30,31 32,18 37,18 C40,18 42,24 43,27" fill="none" stroke="var(--forest)" stroke-width="3.2" stroke-linecap="round"/></svg>' +
+        "<div><b>" + (now ? "Estás en La Azulita hasta el " + longDate(days[trip.to].date) : "Del " + longDate(days[trip.from].date) + " al " + longDate(days[trip.to].date) + " entrenas en La Azulita") + "</b>" +
+        "<p>Series y test en la pista. Fondos por esfuerzo en la carretera: en las subidas manda la FC, no el ritmo. Fuerza sin máquinas, y bici de ruta para descargar las piernas.</p></div></div>";
+    } else $("trip").innerHTML = "";
+
+    // Semana
+    let sel = curWeek;
+    function renderWeek() {
+      const wd = days.filter((x) => x.week === sel);
+      const plan = wd.reduce((a, x) => a + x.km, 0), real = wd.reduce((a, x) => a + (x.real.km || 0), 0);
+      let w = "<h2>Semana " + sel + " de 12, " + esc(String(wd[0].fase).toLowerCase()) + "</h2>";
+      w += '<div class="chips" role="group" aria-label="Elegir semana">';
+      for (let k = 1; k <= 12; k++) w += '<button type="button" data-w="' + k + '" aria-pressed="' + (k === sel) + '"' + (k === curWeek ? ' class="now"' : "") + ">S" + k + "</button>";
+      w += "</div>";
+      const a0 = new Date(wd[0].date), a6 = new Date(wd[6].date);
+      const span = a0.getUTCMonth() === a6.getUTCMonth() ? a0.getUTCDate() + " – " + longDate(wd[6].date) : longDate(wd[0].date) + " – " + longDate(wd[6].date);
+      w += '<div class="weekhead"><b>' + span + "</b><span>" + fmtKm(real) + " <small>de " + fmtKm(plan) + " km</small></span></div>";
+      w += '<div class="bar"><i style="width:' + Math.min(100, plan ? (100 * real) / plan : 0) + '%"></i></div>';
+      wd.forEach((d) => {
+        const isToday = d.i === idx;
+        const st = d.code === "DESC" ? "" : d.real.km ? (d.ctrl ? badge(d.ctrl) : '<span class="badge b-ok">✔ hecho</span>') : d.date < t0 ? '<span class="muted small">sin registro</span>' : '<span class="muted small">pendiente</span>';
+        const name = d.code === "DESC" ? "Descanso" : d.tipo.name;
+        const sub = d.desc === "Descanso" ? "" : d.desc;
+        w += '<details class="day' + (isToday ? " is-today" : "") + '"' + (isToday ? " open" : "") + "><summary>" +
+          '<div class="d"><b>' + DIAS[d.dow] + "</b><small>" + fdate(d.date) + "</small></div>" +
+          '<div><div class="s1">' + esc(name) + (where(d) ? ' <span class="tag">📍 La Azulita</span>' : "") + '</div><div class="s2">' + esc(sub) + "</div></div>" +
+          '<div class="kmc">' + (d.code === "DESC" ? '<span class="muted">—</span>' : (d.real.km ? "<b>" + fmtKm(d.real.km) + "</b> / " : "<b>" + fmtKm(d.km) + "</b> km")) + '<span class="st">' + st + "</span></div>" +
+          '</summary><div class="det">';
+        if (d.code !== "DESC" && d.range) w += "<p>Ritmo clave <strong>" + mss(d.pace) + "</strong> (" + mss(d.range[0]) + " ↔ " + mss(d.range[1]) + ")</p>";
+        if (d.target) w += "<p>FC objetivo <strong>" + esc(d.target) + "</strong></p>";
+        const ex = d.extra.replace(/^📍 La Azulita( · )?/, "");
+        if (ex) w += "<p>" + esc(ex) + "</p>";
+        if (d.real.km) {
+          w += "<p>Real: <strong>" + fmtKm(d.real.km) + " km en " + hms(d.real.time) + ", " + mss(d.real.pace) + "/km</strong></p>";
+          w += "<p>FC media <strong>" + (d.real.fcm || "–") + "</strong>, máx <strong>" + (d.real.fcx || "–") + "</strong>" + (d.real.elev ? ", +" + d.real.elev + " m" : "") + (d.real.rpe ? ", RPE " + d.real.rpe : "") + (d.real.pain ? ", molestias " + d.real.pain + "/10" : "") + "</p>";
+          if (d.real.notes) w += "<p>" + esc(d.real.notes) + "</p>";
+        }
+        w += "</div></details>";
+      });
+      $("week").innerHTML = w;
+      $("week").querySelectorAll(".chips button").forEach((b) => b.addEventListener("click", () => { sel = +b.dataset.w; renderWeek(); }));
+      const on = $("week").querySelector('.chips [aria-pressed="true"]');
+      if (on && on.scrollIntoView) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.clientWidth / 2 + on.clientWidth / 2;
+    }
+    renderWeek();
+
+    // Cómo vas
+    const kmReal = days.reduce((a, d) => a + (d.real.km || 0), 0);
+    const kmPlanToDate = days.filter((d) => d.date <= t0).reduce((a, d) => a + d.km, 0);
+    let ez = 0, all = 0;
+    days.forEach((d) => { const z = d.real.zmin; ez += z[0] + z[1]; all += z[0] + z[1] + z[2] + z[3] + z[4]; });
+    let g = "<h2>Cómo vas</h2>" +
+      '<div class="tot"><div><small>Km reales</small><b>' + fmtKm(kmReal) + "</b></div><div><small>Km del plan a la fecha</small><b>" + fmtKm(kmPlanToDate) + "</b></div><div><small>Tiempo en zona fácil (Z1–Z2)</small><b>" + (all ? Math.round((100 * ez) / all) + "%" : "–") + "</b></div></div>" +
+      '<div class="legend"><span><i style="background:var(--series-1)"></i>Km del plan</span><span><i style="background:var(--series-2)"></i>Km reales</span></div>' +
+      '<div class="chart" id="chart"></div>';
+    $("progress").innerHTML = g;
+    const Wc = 340, Hc = 170, padL = 26, padB = 20, padT = 8, plotW = Wc - padL - 4, plotH = Hc - padB - padT;
+    const max = Math.ceil(Math.max(...weeks.map((x) => Math.max(x.plan, x.real))) / 20) * 20 || 20;
+    const gw = plotW / 12, bw = Math.min(10, (gw - 6) / 2);
+    const y = (v) => padT + plotH - (v / max) * plotH;
+    let svg = '<svg viewBox="0 0 ' + Wc + " " + Hc + '" role="img" aria-label="Km por semana, plan y reales">';
+    svg += '<g class="grid">';
+    for (let k = 0; k <= max; k += 20) svg += '<line x1="' + padL + '" x2="' + (Wc - 4) + '" y1="' + y(k) + '" y2="' + y(k) + '"/><text class="axis" x="' + (padL - 4) + '" y="' + (y(k) + 3) + '" text-anchor="end">' + k + "</text>";
+    svg += "</g>";
+    weeks.forEach((x, i) => {
+      const gx = padL + i * gw, cx = gx + gw / 2;
+      if (x.k === curWeek && idx >= 0 && idx < 84) svg += '<rect class="cur" x="' + (gx + 1) + '" y="' + padT + '" width="' + (gw - 2) + '" height="' + plotH + '" rx="4"/>';
+      const bar = (v, xx, color) => v > 0 ? '<path fill="' + color + '" d="M' + xx + "," + (padT + plotH) + "V" + (y(v) + 3) + "q0,-3 3,-3h" + (bw - 6) + "q3,0 3,3V" + (padT + plotH) + 'Z"/>' : "";
+      svg += bar(x.plan, cx - bw - 1, "var(--series-1)") + bar(x.real, cx + 1, "var(--series-2)");
+      svg += '<text class="axis" x="' + cx + '" y="' + (Hc - 6) + '" text-anchor="middle">S' + x.k + "</text>";
+      svg += '<rect data-i="' + i + '" x="' + gx + '" y="' + padT + '" width="' + gw + '" height="' + plotH + '" fill="transparent"/>';
+    });
+    svg += "</svg>";
+    const chart = $("chart");
+    chart.innerHTML = svg + '<div class="tip" id="tip"></div>';
+    const tip = $("tip");
+    chart.querySelectorAll("rect[data-i]").forEach((r) => {
+      const show = () => {
+        const x = weeks[+r.dataset.i];
+        tip.innerHTML = "<b>S" + x.k + "</b>: plan " + fmtKm(x.plan) + " km, reales " + fmtKm(x.real) + " km";
+        const box = chart.getBoundingClientRect(), rb = r.getBoundingClientRect();
+        tip.style.left = Math.min(box.width - 95, Math.max(95, rb.left - box.left + rb.width / 2)) + "px";
+        tip.style.top = rb.top - box.top + 8 + "px";
+        tip.style.opacity = 1;
+      };
+      r.addEventListener("pointerenter", show);
+      r.addEventListener("click", show);
+      r.addEventListener("pointerleave", () => (tip.style.opacity = 0));
+    });
+
+    // Día de carrera
+    if (M.race) {
+      const rc = M.race;
+      let rh = "<h2>Día de carrera, " + longDate(cfg.race, true) + "</h2>";
+      rh += '<div class="nums"><div><small>Final estimado</small><b>' + hms(rc.fin) + "</b><em>llegas " + clock(rc.inp.start + rc.fin) + " a. m.</em></div>" +
+        "<div><small>Carbohidratos</small><b>" + Math.round(rc.carbH) + "</b><em>g por hora</em></div>" +
+        "<div><small>Sodio</small><b>" + Math.round(rc.naH) + "</b><em>mg por hora</em></div></div>";
+      rh += '<p class="extra">Sales a las ' + clock(rc.inp.start) + " a. m. Los primeros 10 km van " + (rc.inp.slow ? rc.inp.slow + " s/km más lentos" : "a tu ritmo") + (rc.inp.heat ? "; desde el km 21 sumas " + rc.inp.heat + " s/km por el calor" : "") + ". Cafeína en carrera: " + Math.round(rc.caf) + " mg. Bebe con sed y enfríate en cada puesto.</p>";
+      rh += "<details" + (idx >= 77 ? " open" : "") + "><summary>Plan km a km</summary>";
+      rc.rows.forEach((x) => {
+        const tags = [];
+        if (x.g) tags.push("Gel");
+        if (x.gc) tags.push("Gel con cafeína");
+        if (x.iso) tags.push("Isotónico");
+        if (x.cap) tags.push("Sal");
+        rh += '<div class="rk"><div class="k"><b>' + (Math.round(x.km * 10) / 10).toLocaleString("es-VE") + "</b><small>" + clock(rc.inp.start + x.t) + '</small></div><div><div class="w">' + esc(x.ruta) + '</div><div class="a">' + esc(x.accion) + "</div>" + tags.map((t) => '<span class="tg">' + t + "</span>").join("") + "</div></div>";
+      });
+      rh += "</details>";
+      $("race").innerHTML = rh;
+    } else $("racewrap").style.display = "none";
+
+    // Ritmos
+    const rows = [["Ritmo maratón", "mp"], ["Carrera continua", "cc"], ["Rodaje suave", "suave"], ["Ritmo 21K", "h21"], ["Ritmo 10K", "k10"], ["Ritmo 5K", "k5"], ["Series MP − 30 s", "mp30"]];
+    let pt = "<tr><th>min/km</th><th>Meta " + hm2(cfg.slow) + '</th><th class="mine">' + hms(cfg.goal) + "</th><th>Meta " + hm2(cfg.fast) + "</th></tr>";
+    rows.forEach(([n, k]) => (pt += "<tr><td>" + n + "</td><td>" + mss(pace.slow[k]) + '</td><td class="mine">' + mss(pace.goal[k]) + "</td><td>" + mss(pace.fast[k]) + "</td></tr>"));
+    pt += "<tr><td>Yasso 800, cada serie</td><td>" + mss(pace.slow.y800) + '</td><td class="mine">' + mss(pace.goal.y800) + "</td><td>" + mss(pace.fast.y800) + "</td></tr>";
+    pt += "<tr><td>Test 10K</td><td>" + hms(pace.slow.t10) + '</td><td class="mine">' + hms(pace.goal.t10) + "</td><td>" + hms(pace.fast.t10) + "</td></tr>";
+    $("paces").innerHTML = pt;
+    const zt = ["Recuperación", "Base, suave", "Aeróbico, CC", "Umbral, MP alto", "Series"];
+    let z = "<tr><th>Zona</th><th>lpm</th><th>%</th><th>Uso</th></tr>";
+    zones.forEach((x, i) => (z += "<tr><td><b>" + x.z + "</b></td><td>" + x.lo + "–" + x.hi + "</td><td>" + Math.round(x.pctLo * 100) + "–" + Math.round(x.pctHi * 100) + "</td><td>" + zt[i] + "</td></tr>"));
+    $("zones").innerHTML = z;
+    $("zonenote").textContent = "Método " + cfg.method + ", FC máx " + cfg.fcmax + (/karvonen/i.test(cfg.method) ? ", reposo " + cfg.fcrest : "") + ". Deben coincidir con las zonas de tu Garmin o Strava.";
+    // 42 razones
+    const RAZONES = [
+      "Porque después de tantas montañas, el asfalto también merece mi mejor versión.",
+      "Para bajar de 3:30 y saber que puedo correr rápido, no solo lejos.",
+      "Porque en el Backyard Ultra aprendí que siempre queda una vuelta más.",
+      "Para cruzar Caracas de oeste a este sin un solo semáforo.",
+      "Porque escucho los primeros latidos de cada vida, y hoy escucho el mío.",
+      "Para correr con cabeza fría, manos firmes y corazón presente.",
+      "Porque el ritmo constante también es una forma de valentía.",
+      "Para sentir lo que es ir rápido durante 42 kilómetros.",
+      "Porque Terepaima, La Morita y el Ávila me prepararon para esto.",
+      "Para demostrar que la disciplina vale en la montaña y en la calle.",
+      "Porque cada madrugada de entrenamiento suma.",
+      "Para descubrir dónde está mi muro y cruzarlo.",
+      "Porque los 100 km de Mifafí me enseñaron a no temerle a la distancia.",
+      "Para disfrutar el aplauso de la gente en cada esquina.",
+      "Porque después del Chicamocha, el calor de Caracas no me asusta.",
+      "Para que la paciencia le gane al impulso en los primeros 10 km.",
+      "Porque un plan bien hecho se disfruta el doble.",
+      "Para entrenar la velocidad que la montaña no me pide.",
+      "Porque la OCC de Chamonix me enseñó a medirme con el mundo.",
+      "Para tener la medalla, pero sobre todo la historia.",
+      "Porque en el kilómetro 30 empieza la carrera de verdad.",
+      "Para correr con gratitud por un cuerpo que responde.",
+      "Porque los Yasso 800 no mienten.",
+      "Para que cada gel, en el kilómetro correcto, haga su magia.",
+      "Porque el silencio de los fondos largos ordena las ideas.",
+      "Para celebrar en Los Caobos con los que me esperan.",
+      "Porque el CAF reúne a toda la familia corredora de Venezuela.",
+      "Para enseñarle a la mente que el cansancio pasa y el orgullo queda.",
+      "Porque lo más hermoso nace después del esfuerzo más largo.",
+      "Para inspirar a quienes creen que no pueden.",
+      "Porque el ritmo maratón se aprende kilómetro a kilómetro.",
+      "Para levantar la mirada y disfrutar la ciudad, como en la montaña.",
+      "Porque un corazón entrenado late más tranquilo.",
+      "Para empezar el año persiguiendo una meta grande.",
+      "Porque 42.195 metros son 42.195 decisiones de seguir.",
+      "Para agradecerles a mis piernas tantos kilómetros de montaña.",
+      "Porque la alegría de la llegada dura para siempre.",
+      "Para recordar que soy capaz de hacer cosas difíciles.",
+      "Porque correr con amigos hace corto cualquier kilómetro.",
+      "Para que «Bitter Sweet Symphony» suene en el último kilómetro.",
+      "Porque del mar a la cumbre aprendí a subir; el CAF me enseña a volar.",
+      "Porque 3:30 es solo un número; el camino es lo que me cambia."
+    ];
+    const rn = ((Math.max(0, idx) % 42) + 42) % 42;
+    let rz = "<h2>42 razones para correr un maratón</h2>";
+    rz += '<blockquote class="hoy-razon"><b>' + (rn + 1) + "</b><p>" + esc(RAZONES[rn]) + '</p><small>Razón de hoy</small></blockquote>';
+    rz += '<details class="razones"><summary>Ver las 42</summary><ol>' + RAZONES.map((t, i) => "<li" + (i === rn ? ' class="hoy"' : "") + ">" + esc(t) + "</li>").join("") + "</ol></details>";
+    $("razones").innerHTML = rz;
+  }
+
+  load().then(({ wb, modified }) => render(model(wb), modified)).catch((e) => {
+    $("today").innerHTML = '<h2>No se pudo leer el plan</h2><p class="err">' + esc(e.message) + "</p>";
+    $("meta").textContent = "Revisa que el Excel esté en el repositorio con el mismo nombre.";
+  });
+})();
+</script>
+</body>
+</html>
