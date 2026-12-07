@@ -176,6 +176,17 @@
   .rk .tg { display: inline-block; font: 600 12px var(--round); background: color-mix(in srgb, var(--paper) 16%, transparent); border-radius: 6px; padding: 1px 7px; margin: 4px 4px 0 0; }
   @media (prefers-color-scheme: dark) { .race { background: #1E4A3B; color: #EEF2EA; } .race h2 { color: #EEF2EA; } }
 
+  /* 42 razones */
+  .hoy-razon { margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .hoy-razon b { font: 800 64px/0.9 var(--display); color: var(--flower); grid-row: span 2; font-variant-numeric: tabular-nums; }
+  .hoy-razon p { font: 600 20px/1.3 var(--round); margin: 0; }
+  .hoy-razon small { color: var(--muted); font-size: 13px; }
+  details.razones summary { cursor: pointer; font: 600 15px var(--round); color: var(--forest); margin: 16px 0 8px; }
+  details.razones ol { margin: 0; padding-left: 2.2em; columns: 1; font-size: 15px; }
+  details.razones li { padding: 4px 0; break-inside: avoid; }
+  details.razones li::marker { font: 800 16px var(--display); color: var(--flower); }
+  details.razones li.hoy { font-weight: 700; }
+  @media (min-width: 640px) { details.razones ol { columns: 2; column-gap: 32px; } }
   /* Tablas */
   .two { display: grid; gap: 26px; }
   @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
@@ -189,7 +200,8 @@
   details.help summary { cursor: pointer; font: 600 17px var(--round); color: var(--forest); }
   details.help p { font-size: 14px; color: var(--muted); }
   footer { border-top: 1px solid var(--line); padding: 22px 0 calc(30px + env(safe-area-inset-bottom)); display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); }
-  footer img { width: 40px; height: 40px; border-radius: 10px; }
+  footer img { width: 44px; height: 44px; border-radius: 11px; }
+  footer span { font: 600 15px var(--round); color: var(--forest); }
   .err { color: var(--hi); }
   @media (prefers-reduced-motion: no-preference) {
     .ridge .trail { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 1.4s .2s ease-out forwards; }
@@ -214,20 +226,13 @@
   <section id="week"></section>
   <section id="progress"></section>
   <section id="racewrap"><div class="race" id="race"></div></section>
+  <section id="razones"></section>
   <section class="two">
     <div><h2>Ritmos</h2><table id="paces"></table></div>
     <div><h2>Zonas de FC</h2><table id="zones"></table><p class="extra" id="zonenote"></p></div>
   </section>
-  <section>
-    <details class="help">
-      <summary>Cómo actualizar esta página</summary>
-      <p>1. Carga tus km, tiempo y FC desde Strava o Garmin en la hoja «Plan y registro» del Excel <b>CAF2027_plan_entrenamiento.xlsx</b>.</p>
-      <p>2. En GitHub, entra al repositorio CAF2027, toca <b>Add file → Upload files</b>, sube el Excel con el mismo nombre y confirma con <b>Commit changes</b>.</p>
-      <p>3. En 1–2 minutos la página muestra los datos nuevos. Para tenerla como app, ábrela en el navegador del celular y elige «Añadir a pantalla de inicio».</p>
-    </details>
-  </section>
 </main>
-<footer class="wrap"><img src="icon-192.png" alt="Cumbre Feliz"><span id="foot"></span></footer>
+<footer class="wrap"><img src="icon.svg" alt="Logo de Cumbre Feliz"><span>Plan Alita · Maratón CAF 2027</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
@@ -604,7 +609,56 @@
     zones.forEach((x, i) => (z += "<tr><td><b>" + x.z + "</b></td><td>" + x.lo + "–" + x.hi + "</td><td>" + Math.round(x.pctLo * 100) + "–" + Math.round(x.pctHi * 100) + "</td><td>" + zt[i] + "</td></tr>"));
     $("zones").innerHTML = z;
     $("zonenote").textContent = "Método " + cfg.method + ", FC máx " + cfg.fcmax + (/karvonen/i.test(cfg.method) ? ", reposo " + cfg.fcrest : "") + ". Deben coincidir con las zonas de tu Garmin o Strava.";
-    $("foot").innerHTML = "Plan de Alita para el Maratón CAF 2027, basado en soymaratonista.com. Datos de " + FILE + (modified ? ", actualizado el " + new Date(modified).toLocaleDateString("es-VE", { day: "numeric", month: "long" }) : "") + ".";
+    // 42 razones
+    const RAZONES = [
+      "Porque cumplo 42 y quiero celebrarlo con 42 kilómetros.",
+      "Para descubrir de qué estoy hecha cuando el cuerpo dice basta.",
+      "Porque cada madrugada de entrenamiento ya es una victoria.",
+      "Para recorrer Caracas a pie, de oeste a este.",
+      "Porque el kilómetro 30 enseña más que cualquier libro.",
+      "Para demostrarme que la constancia le gana al talento.",
+      "Porque correr es la forma más sencilla de viajar.",
+      "Para regalarme casi cuatro horas de pura presencia.",
+      "Porque mi corazón se hace más fuerte con cada fondo.",
+      "Para que otras mujeres vean que sí se puede.",
+      "Porque la meta se cruza primero con la mente.",
+      "Para aprender a ir lento y llegar lejos.",
+      "Porque el amanecer sobre el Ávila se ve mejor corriendo.",
+      "Para cambiar el «no puedo» por «un kilómetro más».",
+      "Porque el descanso después de un maratón es el más dulce.",
+      "Para sentir el aplauso de desconocidos en cada esquina.",
+      "Porque un gel en el kilómetro 35 sabe a gloria.",
+      "Para honrar a quienes hoy no pueden correr.",
+      "Porque el cuerpo agradece moverse.",
+      "Para tener la medalla, pero sobre todo la historia.",
+      "Porque la disciplina de hoy es la libertad de mañana.",
+      "Para conocerme en la fatiga y tratarme con cariño.",
+      "Porque cada kilómetro adoptado en «42 a los 42» corre conmigo.",
+      "Para entrenar en La Azulita con la montaña de testigo.",
+      "Porque los amaneceres no se ven igual desde la cama.",
+      "Para enseñarle a mi mente que el cansancio pasa y el orgullo queda.",
+      "Porque el silencio de los fondos largos ordena las ideas.",
+      "Para celebrar un cuerpo sano y funcional, no perfecto.",
+      "Porque llegar a Los Caobos se siente como llegar a la cumbre.",
+      "Para inspirar a Cumbre Feliz con el ejemplo.",
+      "Porque la paciencia se entrena igual que las piernas.",
+      "Para descubrir que el muro también se cruza.",
+      "Porque el calor y la humedad me hacen más fuerte.",
+      "Para disfrutar la mejor arepa de mi vida después de la meta.",
+      "Porque 42.195 metros son 42.195 decisiones de seguir.",
+      "Para agradecerles a mis piernas todo lo que me han llevado.",
+      "Porque una meta grande le da sentido a cada día.",
+      "Porque el CAF es mi carrera de casa y siempre quiero volver.",
+      "Porque la alegría de la llegada dura para siempre.",
+      "Para recordarme que soy capaz de hacer cosas difíciles.",
+      "Porque la montaña me enseñó a subir y la ruta me enseña a seguir.",
+      "Porque a los 42 sigo eligiendo la versión más valiente de mí.",
+    ];
+    const rn = ((Math.max(0, idx) % 42) + 42) % 42;
+    let rz = "<h2>42 razones para correr un maratón</h2>";
+    rz += '<blockquote class="hoy-razon"><b>' + (rn + 1) + "</b><p>" + esc(RAZONES[rn]) + '</p><small>Razón de hoy</small></blockquote>';
+    rz += '<details class="razones"><summary>Ver las 42</summary><ol>' + RAZONES.map((t, i) => "<li" + (i === rn ? ' class="hoy"' : "") + ">" + esc(t) + "</li>").join("") + "</ol></details>";
+    $("razones").innerHTML = rz;
   }
 
   load().then(({ wb, modified }) => render(model(wb), modified)).catch((e) => {
