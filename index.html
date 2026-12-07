@@ -370,9 +370,11 @@
       const rv = (a) => (R[a] ? R[a].v : null);
       const inp = { start: secs(rv("D5")) || 6 * 3600 + 5 * 60, slow: secs(rv("D7")) || 0, heat: secs(rv("D8")) || 0,
         cGel: num(rv("D9")) || 0, naGel: num(rv("D10")) || 0, cafGel: num(rv("D11")) || 0,
-        cIso: num(rv("D12")) || 0, naIso: num(rv("D13")) || 0, naCap: num(rv("D14")) || 0 };
-      const mp = Math.round(pace.goal.mp);
-      const tAt = (km) => Math.min(km, 10) * (mp + inp.slow) + Math.max(Math.min(km, 21.0975) - 10, 0) * mp + Math.max(km - 21.0975, 0) * (mp + inp.heat);
+        cIso: num(rv("D12")) || 0, naIso: num(rv("D13")) || 0, naCap: num(rv("D14")) || 0, rec: num(rv("D15")) === 1 };
+      const mp = pace.goal.mp;
+      const p2 = inp.rec ? mp - (inp.slow * 10) / (cfg.dist - 10) : mp;
+      inp.p1 = mp + inp.slow; inp.p2 = p2;
+      const tAt = (km) => Math.min(km, 10) * (mp + inp.slow) + Math.max(Math.min(km, 21.0975) - 10, 0) * p2 + Math.max(km - 21.0975, 0) * (p2 + inp.heat);
       const rows = [];
       for (let r = 18; r < 80; r++) {
         const km = num(rv("B" + r));
@@ -595,7 +597,7 @@
       rh += '<div class="nums"><div><small>Final estimado</small><b>' + hms(rc.fin) + "</b><em>llegas " + clock(rc.inp.start + rc.fin) + " a. m.</em></div>" +
         "<div><small>Carbohidratos</small><b>" + Math.round(rc.carbH) + "</b><em>g por hora</em></div>" +
         "<div><small>Sodio</small><b>" + Math.round(rc.naH) + "</b><em>mg por hora</em></div></div>";
-      rh += '<p class="extra">Sales a las ' + clock(rc.inp.start) + " a. m. Los primeros 10 km van " + (rc.inp.slow ? rc.inp.slow + " s/km más lentos" : "a tu ritmo") + (rc.inp.heat ? "; desde el km 21 sumas " + rc.inp.heat + " s/km por el calor" : "") + ". Cafeína en carrera: " + Math.round(rc.caf) + " mg. Bebe con sed y enfríate en cada puesto.</p>";
+      rh += '<p class="extra">Sales a las ' + clock(rc.inp.start) + " a. m. Los primeros 10 km van " + (rc.inp.slow ? rc.inp.slow + " s/km más lentos" : "a tu ritmo") + (rc.inp.rec && rc.inp.slow ? " y luego recuperas ese tiempo a " + mss(rc.inp.p2) + "/km" : "") + (rc.inp.heat ? "; desde el km 21 sumas " + rc.inp.heat + " s/km por el calor" : "") + ". Cafeína en carrera: " + Math.round(rc.caf) + " mg. Bebe con sed y enfríate en cada puesto.</p>";
       rh += "<details" + (idx >= 77 ? " open" : "") + "><summary>Plan km a km</summary>";
       rc.rows.forEach((x) => {
         const tags = [];
@@ -608,6 +610,8 @@
       rh += "</details>";
       $("race").innerHTML = rh;
     } else $("racewrap").style.display = "none";
+
+    if (typeof window.renderExtra === "function") window.renderExtra(M, { mss, hms, fmtKm, clock, esc });
 
     // Ritmos
     const rows = [["Ritmo maratón", "mp"], ["Carrera continua", "cc"], ["Rodaje suave", "suave"], ["Ritmo 21K", "h21"], ["Ritmo 10K", "k10"], ["Ritmo 5K", "k5"], ["Series MP − 30 s", "mp30"]];
@@ -670,7 +674,7 @@
     let rz = "<h2>42 razones para correr un maratón</h2>";
     rz += '<blockquote class="hoy-razon"><b>' + (rn + 1) + "</b><p>" + esc(RAZONES[rn]) + '</p><small>Razón de hoy</small></blockquote>';
     rz += '<details class="razones"><summary>Ver las 42</summary><ol>' + RAZONES.map((t, i) => "<li" + (i === rn ? ' class="hoy"' : "") + ">" + esc(t) + "</li>").join("") + "</ol></details>";
-    $("razones").innerHTML = rz;
+    if ($("razones")) $("razones").innerHTML = rz;
     // Diccionario del maratón
     const DICC = [["Afinamiento", "Las últimas semanas, cuando se entrena menos para llegar fresca a la salida."], ["Amanecer", "La hora en que arrancan los maratones y las ganas."], ["Ampolla", "Recuerdo pequeño de un kilómetro grande."], ["Aplauso", "Combustible gratis que reparten en cada esquina."], ["Cadencia", "Pasos por minuto; cortos y ligeros cuidan las piernas."], ["Calambre", "Un músculo cansado pidiendo bajar el ritmo."], ["Calentamiento", "Los minutos que convencen al cuerpo de que hoy sí."], ["Carbohidratos", "La gasolina del maratón: se cargan antes y se reponen en ruta."], ["Constancia", "Entrenar también los días en que nadie te ve."], ["Corral", "El lugar donde los nervios esperan la salida."], ["Cumbre", "La meta, vista con ojos de montaña."], ["Disciplina", "Libertad que se gana un madrugón a la vez."], ["Dorsal", "Tu nombre por un día, prendido al pecho."], ["Fartlek", "En sueco, «juego de velocidad»: cambios de ritmo para divertirse corriendo."], ["Fatiga", "Maestra exigente que llega después del kilómetro 30."], ["Fondo", "La tirada larga del domingo, donde se construye el maratón."], ["Frecuencia cardíaca", "El idioma en que te habla el corazón al correr."], ["Gel", "Un sobrecito de energía que sabe a gloria en el kilómetro 35."], ["Gratitud", "Lo que sientes por tus piernas al cruzar la meta."], ["Hidratación", "Beber con sed, ni más ni menos."], ["Kilómetro", "Unidad de medida del orgullo; un maratón tiene 42,195."], ["Liebre", "Quien marca el ritmo para que otros lleguen a su meta."], ["Madrugada", "El gimnasio más bonito de la ciudad."], ["Medalla", "Metal que pesa poco y vale mucho."], ["Mente", "El músculo que más trabaja en un maratón."], ["Meta", "La línea donde termina la carrera y empieza la historia."], ["Muro", "El momento, cerca del km 30, en que el cuerpo se queda sin reservas. Se cruza."], ["Paciencia", "El ritmo correcto de los primeros 10 kilómetros."], ["Parcial negativo", "Correr la segunda mitad más rápido que la primera."], ["Podio", "El lugar al que sube, por dentro, quien termina su maratón."], ["Ritmo", "Minutos por kilómetro: la brújula de la carrera."], ["Rociador", "Lluvia a pedido en la ruta del CAF."], ["Rodaje", "Correr suave; donde se construye la base sin hacer ruido."], ["Sal", "Lo que el sudor deja en la gorra y hay que reponer."], ["Series", "Repeticiones rápidas que le enseñan velocidad a las piernas."], ["Sudor", "La prueba líquida de que hoy sí entrenaste."], ["Tiempo", "Lo que marca el reloj; lo vivido no cabe en el cronómetro."], ["Umbral", "La frontera entre cómodo y duro; entrenando se corre más lejos."], ["Voluntarios", "Manos amigas que te dan agua sin conocerte."], ["Yasso", "800 metros cuyo tiempo en minutos anticipa tu maratón en horas."], ["Zapatillas", "Compañeras de 42 km; nunca se estrenan el día de la carrera."], ["Zona", "Rango de pulsaciones; la zona 2 construye la base."]];
     if ($("diccionario")) {
