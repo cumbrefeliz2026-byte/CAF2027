@@ -1,6 +1,6 @@
 # Maratón CAF 2027 · Plan y registro
 
-Plan de 12 semanas para el Maratón CAF (21/02/2027), basado en el plan 42K de soymaratonista.com, con ritmos entre los objetivos 4:00 y 3:30 (objetivo 3:45).
+Plan de 12 semanas para el Maratón CAF (21/02/2027), basado en el plan 42K de soymaratonista.com, con sesiones de los planes 4:00 y 3:30 y meta entre 3:55 y 3:50 (ritmo clave a 3:52:30).
 
 - `CAF2027_plan_entrenamiento.xlsx`: plan día por día y registro de km y FC (Strava / Garmin).
 - `index.html`: versión para el celular. Lee el Excel y muestra la sesión de hoy, la semana, los km plan vs real, los ritmos y las zonas de FC.

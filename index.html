@@ -194,6 +194,7 @@
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
     return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   }
+  const hm2 = (t) => Math.floor(t / 3600) + ":" + String(Math.floor((t % 3600) / 60)).padStart(2, "0");
   const fmtKm = (k) => (k == null ? "–" : (Math.round(k * 10) / 10).toLocaleString("es-VE"));
   const fdate = (utc) => { const d = new Date(utc); return String(d.getUTCDate()).padStart(2, "0") + "/" + String(d.getUTCMonth() + 1).padStart(2, "0"); };
 
@@ -217,6 +218,8 @@
       method: String(v(C, "C10") || "% FC máx"),
       offCC: secs(v(C, "C16")), offSuave: secs(v(C, "C17")), offS: secs(v(C, "C18")),
       riegel: num(v(C, "C19")) || 1.06,
+      slow: secs(v(C, "C23")) || 4 * 3600,
+      fast: secs(v(C, "E23")) || 3.5 * 3600,
     };
     cfg.start = cfg.race - 83 * DAY;
     // zonas
@@ -229,13 +232,12 @@
     // ritmos
     function paces(T) {
       const D = cfg.dist, e = cfg.riegel, mp = T / D;
-      const h = Math.floor(T / 3600), m = Math.floor((T % 3600) / 60);
       return { T, mp, cc: mp + cfg.offCC, suave: mp + cfg.offSuave, mp30: mp - cfg.offS,
         h21: (T * Math.pow(21.0975 / D, e)) / 21.0975, k10: (T * Math.pow(10 / D, e)) / 10,
-        k5: (T * Math.pow(5 / D, e)) / 5, y800: h * 60 + m, yasso: (h * 60 + m) / 0.8,
+        k5: (T * Math.pow(5 / D, e)) / 5, y800: T / 60, yasso: T / 60 / 0.8,
         t10: T * Math.pow(10 / D, e), t21: T * Math.pow(21.0975 / D, e) };
     }
-    const pace = { p400: paces(4 * 3600), goal: paces(cfg.goal), p330: paces(3.5 * 3600) };
+    const pace = { slow: paces(cfg.slow), goal: paces(cfg.goal), fast: paces(cfg.fast) };
     // tipos (zonas y control vienen del Excel)
     const tipos = {};
     for (let r = 46; r <= 80; r++) {
@@ -257,7 +259,7 @@
       const d = {
         i, week: Math.floor(i / 7) + 1, dow: i % 7, date: cfg.start + i * DAY, code, tipo: t,
         desc: v(P, "F" + r) || "", km: num(v(P, "G" + r)) || 0, extra: v(P, "L" + r) || "", fase: v(P, "D" + r) || "",
-        pace: key ? pace.goal[key] : null, range: key ? [pace.p400[key], pace.p330[key]] : null, real,
+        pace: key ? pace.goal[key] : null, range: key ? [pace.slow[key], pace.fast[key]] : null, real,
       };
       d.real.pace = real.km && real.time ? real.time / real.km : null;
       d.ctrl = null;
@@ -284,7 +286,7 @@
     const daysLeft = Math.max(0, Math.round((cfg.race - t0) / DAY));
     const curWeek = idx < 0 ? 1 : Math.min(12, Math.floor(idx / 7) + 1);
     $("days").textContent = daysLeft;
-    $("sub").textContent = "Objetivo " + hms(cfg.goal) + " · " + (idx < 0 ? "empieza el " + fdate(cfg.start) : idx > 83 ? "plan terminado" : "semana " + curWeek + " de 12");
+    $("sub").textContent = "Meta " + hm2(cfg.slow) + "–" + hm2(cfg.fast) + " · " + (idx < 0 ? "empieza el " + fdate(cfg.start) : idx > 83 ? "plan terminado" : "semana " + curWeek + " de 12");
 
     // Hoy
     const td = idx >= 0 && idx < 84 ? days[idx] : null;
@@ -395,10 +397,11 @@
 
     // Ritmos
     const rows = [["Ritmo maratón", "mp"], ["Carrera continua", "cc"], ["Rodaje suave", "suave"], ["Ritmo 21K", "h21"], ["Ritmo 10K", "k10"], ["Ritmo 5K", "k5"], ["Series MP − 30 s", "mp30"]];
-    let pt = '<tr><th></th><th>Plan 4:00</th><th class="mine">' + hms(cfg.goal) + "</th><th>Plan 3:30</th></tr>";
-    rows.forEach(([n, k]) => (pt += "<tr><td>" + n + "</td><td>" + mss(pace.p400[k]) + '</td><td class="mine">' + mss(pace.goal[k]) + "</td><td>" + mss(pace.p330[k]) + "</td></tr>"));
-    pt += "<tr><td>Yasso 800 (cada serie)</td><td>" + mss(pace.p400.y800) + '</td><td class="mine">' + mss(pace.goal.y800) + "</td><td>" + mss(pace.p330.y800) + "</td></tr>";
-    pt += "<tr><td>Test 10K objetivo</td><td>" + hms(pace.p400.t10) + '</td><td class="mine">' + hms(pace.goal.t10) + "</td><td>" + hms(pace.p330.t10) + "</td></tr>";
+    const hm = (t) => Math.floor(t / 3600) + ":" + String(Math.floor((t % 3600) / 60)).padStart(2, "0");
+    let pt = "<tr><th></th><th>Meta " + hm(cfg.slow) + '</th><th class="mine">' + hms(cfg.goal) + "</th><th>Meta " + hm(cfg.fast) + "</th></tr>";
+    rows.forEach(([n, k]) => (pt += "<tr><td>" + n + "</td><td>" + mss(pace.slow[k]) + '</td><td class="mine">' + mss(pace.goal[k]) + "</td><td>" + mss(pace.fast[k]) + "</td></tr>"));
+    pt += "<tr><td>Yasso 800 (cada serie)</td><td>" + mss(pace.slow.y800) + '</td><td class="mine">' + mss(pace.goal.y800) + "</td><td>" + mss(pace.fast.y800) + "</td></tr>";
+    pt += "<tr><td>Test 10K objetivo</td><td>" + hms(pace.slow.t10) + '</td><td class="mine">' + hms(pace.goal.t10) + "</td><td>" + hms(pace.fast.t10) + "</td></tr>";
     $("paces").innerHTML = pt;
 
     // Zonas
