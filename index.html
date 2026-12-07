@@ -187,6 +187,17 @@
   details.razones li::marker { font: 800 16px var(--display); color: var(--flower); }
   details.razones li.hoy { font-weight: 700; }
   @media (min-width: 640px) { details.razones ol { columns: 2; column-gap: 32px; } }
+  /* Diccionario */
+  .palabra b { display: block; font: 800 clamp(40px, 12vw, 60px)/.95 var(--display); color: var(--forest); }
+  .palabra p { font: 600 19px/1.3 var(--round); margin: 6px 0 2px; }
+  .palabra small { color: var(--muted); font-size: 13px; }
+  details.dicc summary { cursor: pointer; font: 600 15px var(--round); color: var(--forest); margin: 16px 0 8px; }
+  details.dicc dl { margin: 0; display: grid; gap: 2px 32px; }
+  @media (min-width: 640px) { details.dicc dl { grid-template-columns: 1fr 1fr; } }
+  details.dicc dl > div { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  details.dicc dt { font: 600 16px var(--round); color: var(--flower); }
+  details.dicc dd { margin: 2px 0 0; font-size: 15px; }
+  details.dicc .hoy dd { font-weight: 700; }
   /* Tablas */
   .two { display: grid; gap: 26px; }
   @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
@@ -227,6 +238,7 @@
   <section id="progress"></section>
   <section id="racewrap"><div class="race" id="race"></div></section>
   <section id="razones"></section>
+  <section id="diccionario"></section>
   <section class="two">
     <div><h2>Ritmos</h2><table id="paces"></table></div>
     <div><h2>Zonas de FC</h2><table id="zones"></table><p class="extra" id="zonenote"></p></div>
@@ -659,6 +671,15 @@
     rz += '<blockquote class="hoy-razon"><b>' + (rn + 1) + "</b><p>" + esc(RAZONES[rn]) + '</p><small>Razón de hoy</small></blockquote>';
     rz += '<details class="razones"><summary>Ver las 42</summary><ol>' + RAZONES.map((t, i) => "<li" + (i === rn ? ' class="hoy"' : "") + ">" + esc(t) + "</li>").join("") + "</ol></details>";
     $("razones").innerHTML = rz;
+    // Diccionario del maratón
+    const DICC = [["Afinamiento", "Las últimas semanas, cuando se entrena menos para llegar fresca a la salida."], ["Amanecer", "La hora en que arrancan los maratones y las ganas."], ["Ampolla", "Recuerdo pequeño de un kilómetro grande."], ["Aplauso", "Combustible gratis que reparten en cada esquina."], ["Cadencia", "Pasos por minuto; cortos y ligeros cuidan las piernas."], ["Calambre", "Un músculo cansado pidiendo bajar el ritmo."], ["Calentamiento", "Los minutos que convencen al cuerpo de que hoy sí."], ["Carbohidratos", "La gasolina del maratón: se cargan antes y se reponen en ruta."], ["Constancia", "Entrenar también los días en que nadie te ve."], ["Corral", "El lugar donde los nervios esperan la salida."], ["Cumbre", "La meta, vista con ojos de montaña."], ["Disciplina", "Libertad que se gana un madrugón a la vez."], ["Dorsal", "Tu nombre por un día, prendido al pecho."], ["Fartlek", "En sueco, «juego de velocidad»: cambios de ritmo para divertirse corriendo."], ["Fatiga", "Maestra exigente que llega después del kilómetro 30."], ["Fondo", "La tirada larga del domingo, donde se construye el maratón."], ["Frecuencia cardíaca", "El idioma en que te habla el corazón al correr."], ["Gel", "Un sobrecito de energía que sabe a gloria en el kilómetro 35."], ["Gratitud", "Lo que sientes por tus piernas al cruzar la meta."], ["Hidratación", "Beber con sed, ni más ni menos."], ["Kilómetro", "Unidad de medida del orgullo; un maratón tiene 42,195."], ["Liebre", "Quien marca el ritmo para que otros lleguen a su meta."], ["Madrugada", "El gimnasio más bonito de la ciudad."], ["Medalla", "Metal que pesa poco y vale mucho."], ["Mente", "El músculo que más trabaja en un maratón."], ["Meta", "La línea donde termina la carrera y empieza la historia."], ["Muro", "El momento, cerca del km 30, en que el cuerpo se queda sin reservas. Se cruza."], ["Paciencia", "El ritmo correcto de los primeros 10 kilómetros."], ["Parcial negativo", "Correr la segunda mitad más rápido que la primera."], ["Podio", "El lugar al que sube, por dentro, quien termina su maratón."], ["Ritmo", "Minutos por kilómetro: la brújula de la carrera."], ["Rociador", "Lluvia a pedido en la ruta del CAF."], ["Rodaje", "Correr suave; donde se construye la base sin hacer ruido."], ["Sal", "Lo que el sudor deja en la gorra y hay que reponer."], ["Series", "Repeticiones rápidas que le enseñan velocidad a las piernas."], ["Sudor", "La prueba líquida de que hoy sí entrenaste."], ["Tiempo", "Lo que marca el reloj; lo vivido no cabe en el cronómetro."], ["Umbral", "La frontera entre cómodo y duro; entrenando se corre más lejos."], ["Voluntarios", "Manos amigas que te dan agua sin conocerte."], ["Yasso", "800 metros cuyo tiempo en minutos anticipa tu maratón en horas."], ["Zapatillas", "Compañeras de 42 km; nunca se estrenan el día de la carrera."], ["Zona", "Rango de pulsaciones; la zona 2 construye la base."]];
+    if ($("diccionario")) {
+      const [pw, pd] = DICC[rn];
+      let dz = "<h2>Diccionario del maratón</h2>";
+      dz += '<div class="palabra"><b>' + esc(pw) + "</b><p>" + esc(pd) + '</p><small>Palabra de hoy</small></div>';
+      dz += '<details class="dicc"><summary>Ver las 42 palabras</summary><dl>' + DICC.map(([w, d], i) => "<div" + (i === rn ? ' class="hoy"' : "") + "><dt>" + esc(w) + "</dt><dd>" + esc(d) + "</dd></div>").join("") + "</dl></details>";
+      $("diccionario").innerHTML = dz;
+    }
   }
 
   load().then(({ wb, modified }) => render(model(wb), modified)).catch((e) => {
