@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5130">
+<meta name="robots" content="noindex">
+<title>CAF 2027 · Plan y registro</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f6f4;
+    --card: #ffffff;
+    --ink: #191919;
+    --ink-2: #5d655f;
+    --line: #e1e6e2;
+    --brand: #1f5130;
+    --brand-2: #2e7d4f;
+    --brand-soft: #e3f1e7;
+    --series-1: #257de0;   /* plan */
+    --series-2: #f47230;   /* real */
+    --ok: #0b6b2a; --ok-bg: #ddf2e3;
+    --hi: #a14a00; --hi-bg: #fce4d3;
+    --lo: #1757ac; --lo-bg: #dceafb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #111412;
+      --card: #191919;
+      --ink: #efefef;
+      --ink-2: #9ca49e;
+      --line: #2c322e;
+      --brand: #7fd19b;
+      --brand-2: #5fbf82;
+      --brand-soft: #1e2d23;
+      --series-1: #338ced;
+      --series-2: #e76624;
+      --ok: #7fd19b; --ok-bg: #1d3325;
+      --hi: #f5a46f; --hi-bg: #3a2516;
+      --lo: #8dbcf5; --lo-bg: #172a42;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 14px 14px 40px; }
+  header.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 6px 2px 14px; }
+  header.top h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; color: var(--brand); }
+  header.top .sub { color: var(--ink-2); font-size: 13px; }
+  .count { text-align: right; }
+  .count b { display: block; font-size: 30px; line-height: 1; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .count span { font-size: 12px; color: var(--ink-2); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 0 0 10px; font-weight: 600; }
+  .today .tipo { display: inline-block; font-size: 12px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 3px 10px; }
+  .today .desc { font-size: 17px; font-weight: 600; margin: 8px 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { background: var(--bg); border-radius: 10px; padding: 8px 10px; }
+  .stat small { display: block; font-size: 11px; color: var(--ink-2); }
+  .stat b { font-size: 18px; font-variant-numeric: tabular-nums; }
+  .stat em { display: block; font-style: normal; font-size: 11px; color: var(--ink-2); }
+  .extra { font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 7px; }
+  .b-ok { color: var(--ok); background: var(--ok-bg); }
+  .b-hi { color: var(--hi); background: var(--hi-bg); }
+  .b-lo { color: var(--lo); background: var(--lo-bg); }
+  .done { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
+  .chips button {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 6px 11px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .chips button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--card); }
+  .chips button.now:not([aria-pressed="true"]) { border-color: var(--brand); color: var(--brand); }
+  .weekhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .weekhead b { font-size: 16px; }
+  .weekhead span { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+  .bar i { display: block; height: 100%; background: var(--series-2); border-radius: 4px; }
+  details.day { border-top: 1px solid var(--line); }
+  details.day summary { list-style: none; display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; cursor: pointer; }
+  details.day summary::-webkit-details-marker { display: none; }
+  details.day.is-today summary .d b { color: var(--brand); }
+  .d { text-align: center; line-height: 1.1; }
+  .d b { display: block; font-size: 14px; }
+  .d small { font-size: 11px; color: var(--ink-2); }
+  .s1 { font-weight: 600; font-size: 14px; }
+  .s2 { font-size: 12px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .km { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; }
+  .km b { font-size: 15px; }
+  .km .st { display: block; font-size: 12px; }
+  .det { padding: 0 0 12px 54px; font-size: 13px; color: var(--ink-2); }
+  .det p { margin: 4px 0; }
+  .det strong { color: var(--ink); font-weight: 600; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .axis { fill: var(--ink-2); font-size: 10px; }
+  .chart .grid line { stroke: var(--line); stroke-width: 1; }
+  .chart .cur { fill: var(--brand-soft); }
+  .tip {
+    position: absolute; pointer-events: none; background: var(--ink); color: var(--card);
+    font-size: 12px; padding: 6px 8px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -100%);
+    opacity: 0; transition: opacity .1s;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--line); }
+  th { font-size: 11px; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  td:first-child, th:first-child { text-align: left; }
+  td.mine, th.mine { background: var(--brand-soft); font-weight: 700; }
+  tr.cur td { font-weight: 700; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .kpis div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .kpis small { display: block; font-size: 11px; color: var(--ink-2); }
+  .kpis b { font-size: 20px; color: var(--brand); font-variant-numeric: tabular-nums; }
+  details.help summary { cursor: pointer; font-weight: 600; }
+  .foot { font-size: 12px; color: var(--ink-2); text-align: center; margin-top: 18px; }
+  .err { color: var(--hi); }
+  .muted { color: var(--ink-2); }
+</style>
+</head>
+<body>
+<main id="app">
+  <header class="top">
+    <div>
+      <h1>Maratón CAF 2027</h1>
+      <div class="sub" id="sub">Cargando plan…</div>
+    </div>
+    <div class="count"><b id="days">–</b><span>días</span></div>
+  </header>
+  <section class="card today" id="today"><h2>Hoy</h2><p class="muted">Leyendo el Excel…</p></section>
+  <div class="kpis" id="kpis"></div>
+  <section class="card" id="week"></section>
+  <section class="card">
+    <h2>Km por semana</h2>
+    <div class="legend"><span><i style="background:var(--series-1)"></i>Plan</span><span><i style="background:var(--series-2)"></i>Real</span></div>
+    <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+  </section>
+  <section class="card"><h2>Ritmos (min/km)</h2><table id="paces"></table></section>
+  <section class="card"><h2>Zonas de FC</h2><table id="zones"></table><p class="extra" id="zonenote"></p></section>
+  <section class="card">
+    <details class="help">
+      <summary>Cómo actualizar esta página</summary>
+      <p class="extra">1. Carga tus km, tiempo y FC desde Strava o Garmin en el Excel <b>CAF2027_plan_entrenamiento.xlsx</b>, en la hoja «Plan y registro».</p>
+      <p class="extra">2. En GitHub, entra al repositorio → <b>Add file → Upload files</b> y sube el Excel con el mismo nombre (reemplaza al anterior) → <b>Commit changes</b>.</p>
+      <p class="extra">3. En 1–2 minutos esta página muestra los datos nuevos. Si no, recarga.</p>
+    </details>
+  </section>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const FILE = "CAF2027_plan_entrenamiento.xlsx";
+  const DAY = 864e5;
+  const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+  const RITMO = { SUAVE: "suave", CC: "cc", LARGO: "cc", "LARGO-MP": "mp", "LARGO-PROG": "mp", PROG: "h21",
+    PROG3: "mp", MP: "mp", FARTLEK: "k5", "S-MP30": "mp30", "S-21K": "h21", "S-10K": "k10", "S-5K": "k5",
+    TEST: "k10", YASSO: "yasso", CUESTAS: "cc", R21K: "h21", CARRERA: "mp" };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function num(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return v;
+    const n = parseFloat(String(v).replace(",", "."));
+    return isNaN(n) ? null : n;
+  }
+  // Excel time (fraction of day) or "h:mm:ss" text -> seconds
+  function secs(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return Math.round(v * 86400);
+    const parts = String(v).trim().split(":").map(Number);
+    if (parts.some(isNaN)) return null;
+    while (parts.length < 3) parts.unshift(0);
+    return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  }
+  const serialToUTC = (s) => Date.UTC(1899, 11, 30) + Math.round(s) * DAY;
+  function mss(sec) {
+    if (sec == null || !isFinite(sec)) return "–";
+    sec = Math.round(sec);
+    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  }
+  function hms(sec) {
+    if (sec == null) return "–";
+    sec = Math.round(sec);
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+  const fmtKm = (k) => (k == null ? "–" : (Math.round(k * 10) / 10).toLocaleString("es-VE"));
+  const fdate = (utc) => { const d = new Date(utc); return String(d.getUTCDate()).padStart(2, "0") + "/" + String(d.getUTCMonth() + 1).padStart(2, "0"); };
+
+  async function load() {
+    const res = await fetch(FILE + "?v=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("No encontré " + FILE + " (" + res.status + ")");
+    const wb = XLSX.read(await res.arrayBuffer(), { type: "array" });
+    return { wb, modified: res.headers.get("last-modified") };
+  }
+
+  function model(wb) {
+    const P = wb.Sheets["Plan y registro"], C = wb.Sheets["Config"];
+    if (!P || !C) throw new Error("El Excel no tiene las hojas «Plan y registro» y «Config».");
+    const v = (ws, a) => (ws[a] ? ws[a].v : null);
+    const cfg = {
+      race: serialToUTC(num(v(C, "C5"))),
+      goal: secs(v(C, "C6")),
+      dist: num(v(C, "C7")) || 42.195,
+      fcmax: num(v(C, "C8")),
+      fcrest: num(v(C, "C9")),
+      method: String(v(C, "C10") || "% FC máx"),
+      offCC: secs(v(C, "C16")), offSuave: secs(v(C, "C17")), offS: secs(v(C, "C18")),
+      riegel: num(v(C, "C19")) || 1.06,
+    };
+    cfg.start = cfg.race - 83 * DAY;
+    // zonas
+    const karv = /karvonen/i.test(cfg.method);
+    const bpm = (pct) => Math.round(karv ? cfg.fcrest + pct * (cfg.fcmax - cfg.fcrest) : pct * cfg.fcmax);
+    const zones = [];
+    for (let i = 0; i < 5; i++) zones.push({ z: "Z" + (i + 1), lo: bpm(num(v(C, "C" + (38 + i)))), pctLo: num(v(C, "C" + (38 + i))), pctHi: num(v(C, "D" + (38 + i))) });
+    zones.forEach((z, i) => { z.hi = i < 4 ? zones[i + 1].lo - 1 : bpm(z.pctHi); });
+    const zoneOf = (hr) => { let n = 1; for (let i = 1; i < 5; i++) if (hr >= zones[i].lo) n = i + 1; return n; };
+    // ritmos
+    function paces(T) {
+      const D = cfg.dist, e = cfg.riegel, mp = T / D;
+      const h = Math.floor(T / 3600), m = Math.floor((T % 3600) / 60);
+      return { T, mp, cc: mp + cfg.offCC, suave: mp + cfg.offSuave, mp30: mp - cfg.offS,
+        h21: (T * Math.pow(21.0975 / D, e)) / 21.0975, k10: (T * Math.pow(10 / D, e)) / 10,
+        k5: (T * Math.pow(5 / D, e)) / 5, y800: h * 60 + m, yasso: (h * 60 + m) / 0.8,
+        t10: T * Math.pow(10 / D, e), t21: T * Math.pow(21.0975 / D, e) };
+    }
+    const pace = { p400: paces(4 * 3600), goal: paces(cfg.goal), p330: paces(3.5 * 3600) };
+    // tipos (zonas y control vienen del Excel)
+    const tipos = {};
+    for (let r = 46; r <= 80; r++) {
+      const code = v(C, "B" + r);
+      if (!code || /^CÓMO|^EJEMPLO/i.test(String(code))) { if (r > 50 && !code) break; continue; }
+      tipos[code] = { name: v(C, "C" + r) || code, zmin: num(v(C, "G" + r)), zmax: num(v(C, "H" + r)), ctrl: v(C, "I" + r) || "", what: v(C, "L" + r) || "" };
+    }
+    // días
+    const days = [];
+    for (let i = 0; i < 84; i++) {
+      const r = 5 + i, code = v(P, "E" + r) || "";
+      const t = tipos[code] || { name: code, zmin: null };
+      const key = RITMO[code];
+      const real = {
+        km: num(v(P, "M" + r)), time: secs(v(P, "N" + r)), fcm: num(v(P, "P" + r)), fcx: num(v(P, "Q" + r)),
+        elev: num(v(P, "T" + r)), zmin: ["U", "V", "W", "X", "Y"].map((c) => num(v(P, c + r)) || 0),
+        rpe: num(v(P, "Z" + r)), pain: num(v(P, "AA" + r)), notes: v(P, "AB" + r) || "",
+      };
+      const d = {
+        i, week: Math.floor(i / 7) + 1, dow: i % 7, date: cfg.start + i * DAY, code, tipo: t,
+        desc: v(P, "F" + r) || "", km: num(v(P, "G" + r)) || 0, extra: v(P, "L" + r) || "", fase: v(P, "D" + r) || "",
+        pace: key ? pace.goal[key] : null, range: key ? [pace.p400[key], pace.p330[key]] : null, real,
+      };
+      d.real.pace = real.km && real.time ? real.time / real.km : null;
+      d.ctrl = null;
+      if (t.zmin && code !== "DESC") {
+        const val = t.ctrl === "máx" ? real.fcx : real.fcm;
+        if (val) { const zn = zoneOf(val); d.ctrl = zn < t.zmin ? "lo" : zn > t.zmax ? "hi" : "ok"; }
+        d.target = t.ctrl === "máx" ? "≥ Z" + t.zmin + " · FC máx ≥ " + zones[t.zmin - 1].lo
+          : "Z" + t.zmin + (t.zmax > t.zmin ? "–Z" + t.zmax : "") + " · FC media " + zones[t.zmin - 1].lo + "–" + zones[t.zmax - 1].hi;
+      }
+      days.push(d);
+    }
+    return { cfg, zones, zoneOf, pace, tipos, days };
+  }
+
+  const CTRL = { ok: ["b-ok", "✔ En zona"], hi: ["b-hi", "▲ FC alta"], lo: ["b-lo", "▼ FC baja"] };
+  const badge = (c) => (c ? '<span class="badge ' + CTRL[c][0] + '">' + CTRL[c][1] + "</span>" : "");
+
+  function todayUTC() { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+
+  function render(M, modified) {
+    const { cfg, days, pace, zones } = M;
+    const t0 = todayUTC();
+    const idx = Math.round((t0 - cfg.start) / DAY);
+    const daysLeft = Math.max(0, Math.round((cfg.race - t0) / DAY));
+    const curWeek = idx < 0 ? 1 : Math.min(12, Math.floor(idx / 7) + 1);
+    $("days").textContent = daysLeft;
+    $("sub").textContent = "Objetivo " + hms(cfg.goal) + " · " + (idx < 0 ? "empieza el " + fdate(cfg.start) : idx > 83 ? "plan terminado" : "semana " + curWeek + " de 12");
+
+    // Hoy
+    const td = idx >= 0 && idx < 84 ? days[idx] : null;
+    let h = "<h2>Hoy · " + (td ? DIAS[td.dow] + " " + fdate(td.date) : fdate(t0)) + "</h2>";
+    if (!td) h += '<p class="muted">' + (idx < 0 ? "El plan empieza el lunes " + fdate(cfg.start) + "." : "¡Plan completado! 🏁") + "</p>";
+    else if (td.code === "DESC") h += '<span class="tipo">Descanso</span>' + (td.desc && td.desc !== "Descanso" ? '<p class="desc">' + esc(td.desc) + "</p>" : '<p class="desc">Día sin correr</p>') + (td.extra ? '<p class="extra">' + esc(td.extra) + "</p>" : "");
+    else {
+      h += '<span class="tipo">' + esc(td.tipo.name) + "</span>" + '<p class="desc">' + esc(td.desc) + "</p>" +
+        '<div class="grid"><div class="stat"><small>Km plan</small><b>' + fmtKm(td.km) + "</b></div>" +
+        '<div class="stat"><small>Ritmo clave</small><b>' + mss(td.pace) + "</b><em>" + (td.range ? mss(td.range[0]) + " ↔ " + mss(td.range[1]) : "") + "</em></div>" +
+        '<div class="stat"><small>FC objetivo</small><b>' + (td.target ? esc(td.target.split(" · ")[0]) : "–") + "</b><em>" + (td.target ? esc(td.target.split(" · ")[1]) : "") + "</em></div></div>" +
+        (td.extra ? '<p class="extra">➕ ' + esc(td.extra) + "</p>" : "");
+      if (td.real.km) {
+        h += '<div class="done"><div class="grid"><div class="stat"><small>Km real</small><b>' + fmtKm(td.real.km) + "</b></div>" +
+          '<div class="stat"><small>Ritmo real</small><b>' + mss(td.real.pace) + "</b><em>" + hms(td.real.time) + "</em></div>" +
+          '<div class="stat"><small>FC media / máx</small><b>' + (td.real.fcm || "–") + "</b><em>máx " + (td.real.fcx || "–") + "</em></div></div>" +
+          '<p class="extra">' + badge(td.ctrl) + (td.real.notes ? " " + esc(td.real.notes) : "") + "</p></div>";
+      }
+    }
+    $("today").innerHTML = h;
+
+    // KPIs
+    const kmReal = days.reduce((a, d) => a + (d.real.km || 0), 0);
+    const kmPlanToDate = days.filter((d) => d.date <= t0).reduce((a, d) => a + d.km, 0);
+    let ez = 0, all = 0;
+    days.forEach((d) => { const z = d.real.zmin; ez += z[0] + z[1]; all += z[0] + z[1] + z[2] + z[3] + z[4]; });
+    $("kpis").innerHTML =
+      "<div><small>Km reales</small><b>" + fmtKm(kmReal) + "</b></div>" +
+      "<div><small>Plan a la fecha</small><b>" + fmtKm(kmPlanToDate) + "</b></div>" +
+      "<div><small>% fácil (Z1–Z2)</small><b>" + (all ? Math.round((100 * ez) / all) + "%" : "–") + "</b></div>";
+
+    // Semana
+    let sel = curWeek;
+    function renderWeek() {
+      const wd = days.filter((d) => d.week === sel);
+      const plan = wd.reduce((a, d) => a + d.km, 0), real = wd.reduce((a, d) => a + (d.real.km || 0), 0);
+      let w = '<div class="chips" role="group" aria-label="Semanas">';
+      for (let k = 1; k <= 12; k++) w += '<button type="button" data-w="' + k + '" aria-pressed="' + (k === sel) + '"' + (k === curWeek ? ' class="now"' : "") + ">S" + k + "</button>";
+      w += "</div>";
+      w += '<div class="weekhead"><b>Semana ' + sel + " · " + esc(wd[0].fase) + "</b><span>" + fmtKm(real) + " / " + fmtKm(plan) + " km</span></div>";
+      w += '<div class="bar"><i style="width:' + Math.min(100, plan ? (100 * real) / plan : 0) + '%"></i></div>';
+      wd.forEach((d) => {
+        const isToday = d.i === idx;
+        const st = d.code === "DESC" ? "" : d.real.km ? (d.ctrl ? badge(d.ctrl) : '<span class="badge b-ok">✔ hecho</span>') : d.date < t0 ? '<span class="muted">sin registro</span>' : '<span class="muted">pendiente</span>';
+        w += '<details class="day' + (isToday ? " is-today" : "") + '"' + (isToday ? " open" : "") + "><summary>" +
+          '<div class="d"><b>' + DIAS[d.dow] + "</b><small>" + fdate(d.date) + "</small></div>" +
+          '<div><div class="s1">' + esc(d.tipo.name || "—") + '</div><div class="s2">' + (d.desc === d.tipo.name ? "" : esc(d.desc)) + "</div></div>" +
+          '<div class="km">' + (d.code === "DESC" ? '<span class="muted">—</span>' : (d.real.km ? "<b>" + fmtKm(d.real.km) + "</b> / " : "") + fmtKm(d.km) + " km") + '<span class="st">' + st + "</span></div>" +
+          '</summary><div class="det">';
+        if (d.code !== "DESC") {
+          if (d.range) w += "<p>Ritmo clave <strong>" + mss(d.pace) + "</strong> (" + mss(d.range[0]) + " ↔ " + mss(d.range[1]) + ")</p>";
+          if (d.target) w += "<p>FC objetivo <strong>" + esc(d.target) + "</strong></p>";
+        }
+        if (d.extra) w += "<p>➕ " + esc(d.extra) + "</p>";
+        if (d.real.km) {
+          w += "<p>Real: <strong>" + fmtKm(d.real.km) + " km · " + hms(d.real.time) + " · " + mss(d.real.pace) + "/km</strong></p>";
+          w += "<p>FC media <strong>" + (d.real.fcm || "–") + "</strong> · máx <strong>" + (d.real.fcx || "–") + "</strong>" + (d.real.elev ? " · +" + d.real.elev + " m" : "") + (d.real.rpe ? " · RPE " + d.real.rpe : "") + (d.real.pain ? " · molestias " + d.real.pain + "/10" : "") + "</p>";
+          if (d.real.notes) w += "<p>" + esc(d.real.notes) + "</p>";
+        }
+        w += "</div></details>";
+      });
+      $("week").innerHTML = w;
+      $("week").querySelectorAll(".chips button").forEach((b) => b.addEventListener("click", () => { sel = +b.dataset.w; renderWeek(); }));
+      const on = $("week").querySelector('.chips [aria-pressed="true"]');
+      if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+    renderWeek();
+
+    // Gráfico
+    const weeks = [];
+    for (let k = 1; k <= 12; k++) {
+      const wd = days.filter((d) => d.week === k);
+      weeks.push({ k, plan: wd.reduce((a, d) => a + d.km, 0), real: wd.reduce((a, d) => a + (d.real.km || 0), 0) });
+    }
+    const W = 340, H = 180, padL = 26, padB = 20, padT = 8, plotW = W - padL - 4, plotH = H - padB - padT;
+    const max = Math.ceil(Math.max(...weeks.map((x) => Math.max(x.plan, x.real))) / 20) * 20 || 20;
+    const gw = plotW / 12, bw = Math.min(10, (gw - 6) / 2);
+    const y = (v) => padT + plotH - (v / max) * plotH;
+    let svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Km por semana, plan y real">';
+    svg += '<g class="grid">';
+    for (let g = 0; g <= max; g += 20) svg += '<line x1="' + padL + '" x2="' + (W - 4) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text class="axis" x="' + (padL - 4) + '" y="' + (y(g) + 3) + '" text-anchor="end">' + g + "</text>";
+    svg += "</g>";
+    weeks.forEach((x, i) => {
+      const gx = padL + i * gw, cx = gx + gw / 2;
+      if (x.k === curWeek && idx >= 0 && idx < 84) svg += '<rect class="cur" x="' + (gx + 1) + '" y="' + padT + '" width="' + (gw - 2) + '" height="' + plotH + '" rx="4"/>';
+      const bar = (v, xx, color) => v > 0 ? '<path fill="' + color + '" d="M' + xx + "," + (padT + plotH) + "V" + (y(v) + 3) + "q0,-3 3,-3h" + (bw - 6) + "q3,0 3,3V" + (padT + plotH) + 'Z"/>' : "";
+      svg += bar(x.plan, cx - bw - 1, "var(--series-1)") + bar(x.real, cx + 1, "var(--series-2)");
+      svg += '<text class="axis" x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle">S' + x.k + "</text>";
+      svg += '<rect data-i="' + i + '" x="' + gx + '" y="' + padT + '" width="' + gw + '" height="' + plotH + '" fill="transparent"/>';
+    });
+    svg += "</svg>";
+    const chart = $("chart");
+    chart.innerHTML = svg + '<div class="tip" id="tip"></div>';
+    const tip = $("tip");
+    chart.querySelectorAll("rect[data-i]").forEach((r) => {
+      const show = () => {
+        const x = weeks[+r.dataset.i];
+        tip.innerHTML = "<b>S" + x.k + "</b> · plan " + fmtKm(x.plan) + " km · real " + fmtKm(x.real) + " km";
+        const box = chart.getBoundingClientRect(), rb = r.getBoundingClientRect();
+        tip.style.left = Math.min(box.width - 90, Math.max(90, rb.left - box.left + rb.width / 2)) + "px";
+        tip.style.top = rb.top - box.top + 8 + "px";
+        tip.style.opacity = 1;
+      };
+      r.addEventListener("pointerenter", show);
+      r.addEventListener("click", show);
+      r.addEventListener("pointerleave", () => (tip.style.opacity = 0));
+    });
+
+    // Ritmos
+    const rows = [["Ritmo maratón", "mp"], ["Carrera continua", "cc"], ["Rodaje suave", "suave"], ["Ritmo 21K", "h21"], ["Ritmo 10K", "k10"], ["Ritmo 5K", "k5"], ["Series MP − 30 s", "mp30"]];
+    let pt = '<tr><th></th><th>Plan 4:00</th><th class="mine">' + hms(cfg.goal) + "</th><th>Plan 3:30</th></tr>";
+    rows.forEach(([n, k]) => (pt += "<tr><td>" + n + "</td><td>" + mss(pace.p400[k]) + '</td><td class="mine">' + mss(pace.goal[k]) + "</td><td>" + mss(pace.p330[k]) + "</td></tr>"));
+    pt += "<tr><td>Yasso 800 (cada serie)</td><td>" + mss(pace.p400.y800) + '</td><td class="mine">' + mss(pace.goal.y800) + "</td><td>" + mss(pace.p330.y800) + "</td></tr>";
+    pt += "<tr><td>Test 10K objetivo</td><td>" + hms(pace.p400.t10) + '</td><td class="mine">' + hms(pace.goal.t10) + "</td><td>" + hms(pace.p330.t10) + "</td></tr>";
+    $("paces").innerHTML = pt;
+
+    // Zonas
+    const zt = ["Recuperación", "Base / suave", "Aeróbico / CC", "Umbral / MP alto", "Máximo / series"];
+    let z = "<tr><th>Zona</th><th>lpm</th><th>%</th><th>Uso</th></tr>";
+    zones.forEach((x, i) => (z += "<tr><td><b>" + x.z + "</b></td><td>" + x.lo + "–" + x.hi + "</td><td>" + Math.round(x.pctLo * 100) + "–" + Math.round(x.pctHi * 100) + "</td><td>" + zt[i] + "</td></tr>"));
+    $("zones").innerHTML = z;
+    $("zonenote").textContent = "Método: " + cfg.method + " · FC máx " + cfg.fcmax + (/karvonen/i.test(cfg.method) ? " · reposo " + cfg.fcrest : "") + ". Deben coincidir con las zonas de tu Garmin o Strava.";
+
+    $("foot").textContent = "Datos de " + FILE + (modified ? " · actualizado " + new Date(modified).toLocaleString("es-VE", { dateStyle: "medium", timeStyle: "short" }) : "") + " · Plan basado en soymaratonista.com";
+  }
+
+  load().then(({ wb, modified }) => render(model(wb), modified)).catch((e) => {
+    $("today").innerHTML = '<h2>Error</h2><p class="err">' + esc(e.message) + "</p>";
+    $("sub").textContent = "No se pudo leer el plan";
+  });
+})();
+</script>
+</body>
+</html>
