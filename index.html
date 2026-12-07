@@ -119,6 +119,14 @@
   .kpis small { display: block; font-size: 11px; color: var(--ink-2); }
   .kpis b { font-size: 20px; color: var(--brand); font-variant-numeric: tabular-nums; }
   details.help summary { cursor: pointer; font-weight: 600; }
+  .rk { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .rk .k { text-align: center; line-height: 1.1; }
+  .rk .k b { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .rk .k small { font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .rk .w { font-size: 12px; color: var(--ink-2); }
+  .rk .a { font-size: 14px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 5px; padding: 1px 6px; margin: 3px 4px 0 0; background: var(--brand-soft); color: var(--brand); }
+  details.kmplan summary { cursor: pointer; font-weight: 600; margin: 10px 0 4px; }
   .foot { font-size: 12px; color: var(--ink-2); text-align: center; margin-top: 18px; }
   .err { color: var(--hi); }
   .muted { color: var(--ink-2); }
@@ -141,6 +149,7 @@
     <div class="legend"><span><i style="background:var(--series-1)"></i>Plan</span><span><i style="background:var(--series-2)"></i>Real</span></div>
     <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
   </section>
+  <section class="card" id="race"></section>
   <section class="card"><h2>Ritmos (min/km)</h2><table id="paces"></table></section>
   <section class="card"><h2>Zonas de FC</h2><table id="zones"></table><p class="extra" id="zonenote"></p></section>
   <section class="card">
@@ -271,7 +280,30 @@
       }
       days.push(d);
     }
-    return { cfg, zones, zoneOf, pace, tipos, days };
+    // día de carrera
+    const R = wb.Sheets["Carrera CAF"];
+    let race = null;
+    if (R) {
+      const rv = (a) => (R[a] ? R[a].v : null);
+      const inp = { start: secs(rv("D5")) || 6 * 3600 + 5 * 60, slow: secs(rv("D7")) || 0, heat: secs(rv("D8")) || 0,
+        cGel: num(rv("D9")) || 0, naGel: num(rv("D10")) || 0, cafGel: num(rv("D11")) || 0,
+        cIso: num(rv("D12")) || 0, naIso: num(rv("D13")) || 0, naCap: num(rv("D14")) || 0 };
+      const mp = Math.round(pace.goal.mp);
+      const tAt = (km) => Math.min(km, 10) * (mp + inp.slow) + Math.max(Math.min(km, 21.0975) - 10, 0) * mp + Math.max(km - 21.0975, 0) * (mp + inp.heat);
+      const rows = [];
+      for (let r = 18; r < 80; r++) {
+        const km = num(rv("B" + r));
+        if (km == null) break;
+        const g = num(rv("G" + r)) || 0, gc = num(rv("H" + r)) || 0, iso = num(rv("I" + r)) || 0, cap = num(rv("J" + r)) || 0;
+        rows.push({ km, t: tAt(km), ruta: rv("E" + r) || "", accion: rv("F" + r) || "", g, gc, iso, cap,
+          carb: (g + gc) * inp.cGel + iso * inp.cIso, na: (g + gc) * inp.naGel + iso * inp.naIso + cap * inp.naCap, caf: gc * inp.cafGel });
+      }
+      if (rows.length) {
+        const fin = rows[rows.length - 1].t, hrs = fin / 3600, sum = (f) => rows.reduce((a, x) => a + x[f], 0);
+        race = { inp, rows, fin, carbH: sum("carb") / hrs, naH: sum("na") / hrs, caf: sum("caf") };
+      }
+    }
+    return { cfg, zones, zoneOf, pace, tipos, days, race };
   }
 
   const CTRL = { ok: ["b-ok", "✔ En zona"], hi: ["b-hi", "▲ FC alta"], lo: ["b-lo", "▼ FC baja"] };
@@ -394,6 +426,27 @@
       r.addEventListener("click", show);
       r.addEventListener("pointerleave", () => (tip.style.opacity = 0));
     });
+
+    // Día de carrera
+    if (M.race) {
+      const rc = M.race, clock = (s) => { s = Math.round(s); const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60); return hh + ":" + String(mm).padStart(2, "0"); };
+      let rh = "<h2>Día de carrera · " + fdate(cfg.race) + "</h2>";
+      rh += '<div class="grid"><div class="stat"><small>Final estimado</small><b>' + hms(rc.fin) + "</b><em>meta " + clock(rc.inp.start + rc.fin) + " a. m.</em></div>" +
+        '<div class="stat"><small>Carbohidratos</small><b>' + Math.round(rc.carbH) + "</b><em>g por hora</em></div>" +
+        '<div class="stat"><small>Sodio</small><b>' + Math.round(rc.naH) + "</b><em>mg por hora</em></div></div>";
+      rh += '<p class="extra">Salida ' + clock(rc.inp.start) + " a. m. · primeros 10 km " + (rc.inp.slow ? "+" + rc.inp.slow + " s/km" : "a ritmo") + " · ajuste por calor desde el km 21: " + (rc.inp.heat ? "+" + rc.inp.heat + " s/km" : "ninguno") + " · cafeína en carrera " + Math.round(rc.caf) + " mg. Bebe con sed y enfríate en cada puesto.</p>";
+      rh += '<details class="kmplan"' + (idx >= 77 ? " open" : "") + "><summary>Plan km a km</summary>";
+      rc.rows.forEach((x) => {
+        const tags = [];
+        if (x.g) tags.push("Gel");
+        if (x.gc) tags.push("Gel + cafeína");
+        if (x.iso) tags.push("Isotónico");
+        if (x.cap) tags.push("Sal");
+        rh += '<div class="rk"><div class="k"><b>' + (Math.round(x.km * 10) / 10).toLocaleString("es-VE") + "</b><small>" + clock(rc.inp.start + x.t) + '</small></div><div><div class="w">' + esc(x.ruta) + '</div><div class="a">' + esc(x.accion) + "</div>" + tags.map((t) => '<span class="tag">' + t + "</span>").join("") + "</div></div>";
+      });
+      rh += "</details>";
+      $("race").innerHTML = rh;
+    } else { $("race").style.display = "none"; }
 
     // Ritmos
     const rows = [["Ritmo maratón", "mp"], ["Carrera continua", "cc"], ["Rodaje suave", "suave"], ["Ritmo 21K", "h21"], ["Ritmo 10K", "k10"], ["Ritmo 5K", "k5"], ["Series MP − 30 s", "mp30"]];
