@@ -1,21 +1,22 @@
-# Galería · 76 días + el CAF
+# Galería · 80 fotos rumbo al CAF
 
-Una foto por día, del 7 de diciembre de 2026 al 20 de febrero de 2027, y 4 fotos del día del maratón.
+76 fotos de entrenamiento y 4 del día del maratón. Se llenan en orden desde la n.º 1 y no dependen de la fecha.
 
-## Cómo agregar una foto
+## Desde la página (lo normal)
 
-1. Sube la foto a esta carpeta (`fotos`) en formato JPG con el nombre de la fecha:
-   - Entrenamientos: `AAAA-MM-DD.jpg`, por ejemplo `2026-12-08.jpg`.
-   - Día del CAF: `2027-02-21-1.jpg`, `2027-02-21-2.jpg`, `2027-02-21-3.jpg` y `2027-02-21-4.jpg`.
-2. Escribe la palabra en `galeria.json`, dentro de la lista `fotos`:
+Toca la casilla rosada o el botón «Agregar la foto n.º …», elige o toma la foto y escribe la palabra que la describe. La foto se guarda solo en ese teléfono y en ese navegador: nadie más la ve. Con «Armar mi historia» se crea la imagen para Instagram y con «Armar mi mosaico» la imagen de las 80.
+
+## Fotos publicadas para todos (opcional)
+
+Si una foto debe verse en cualquier teléfono, súbela a esta carpeta y anótala en `galeria.json` con su número:
 
 ```json
 {
   "fotos": [
-    { "fecha": "2026-12-08", "palabra": "Amanecer" },
-    { "fecha": "2027-02-21", "n": 1, "palabra": "Salida" }
+    { "n": 1, "archivo": "001.jpg", "palabra": "Amanecer", "fecha": "2026-12-08" },
+    { "n": 77, "archivo": "caf-1.jpg", "palabra": "Salida", "fecha": "2027-02-21" }
   ]
 }
 ```
 
-Si la foto tiene otro nombre, agrega `"archivo": "nombre-de-la-foto.jpg"` en esa misma línea.
+Los números 77 a 80 son las 4 fotos del CAF. Si en el teléfono hay una foto propia con el mismo número, se muestra la del teléfono.

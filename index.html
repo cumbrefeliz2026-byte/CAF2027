@@ -27,6 +27,8 @@
     --ridge: #4A80D9;
     --flower: #E06E96;
     --flower-soft: #FCE3EC;
+    --flower-ink: #A3285A;
+    --sun-ink: #8A6400;
     --sun: #F2B90F;
     --series-1: #4A80D9;   /* plan */
     --series-2: #D2557F;   /* real */
@@ -51,6 +53,8 @@
       --ridge: #6E9BE6;
       --flower: #EE8FB0;
       --flower-soft: #3A1E2A;
+      --flower-ink: #F2A6C1;
+      --sun-ink: #F2C94C;
       --series-1: #6E9BE6;
       --series-2: #E2709A;
       --ok: #8FD8A6; --ok-bg: #1D3325;
@@ -204,16 +208,55 @@
   .gal-hero span { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 12px; text-align: left; color: #fff; background: linear-gradient(to top, rgba(10,25,16,.75), rgba(10,25,16,0)); }
   .gal-hero b { display: block; font: 800 34px/1 var(--display); }
   .gal-hero small { font-size: 13px; opacity: .9; }
-  .gal-count { margin: 12px 0 8px; font-size: 14px; color: var(--muted); }
-  .gal-count b { font: 800 22px var(--display); color: var(--forest); }
-  .gal-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
-  @media (max-width: 420px) { .gal-grid { grid-template-columns: repeat(8, 1fr); } }
-  .gal-t { position: relative; aspect-ratio: 1; border-radius: 6px; background: var(--band); border: 0; padding: 0; display: flex; align-items: center; justify-content: center; font: 600 10px var(--round); color: var(--muted); overflow: hidden; background-size: cover; background-position: center; }
-  .gal-t.fut { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
-  .gal-t.hoy { box-shadow: inset 0 0 0 2px var(--flower); color: var(--flower); }
-  .gal-t.caf { box-shadow: inset 0 0 0 2px var(--sun); color: var(--sun); font-size: 14px; }
-  .gal-t.ok { cursor: zoom-in; }
-  .gal-t.ok span { position: absolute; inset: auto 0 0 0; font: 600 8px var(--round); color: #fff; background: rgba(10,25,16,.55); padding: 1px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .g-lead { margin: 0 0 14px; color: var(--muted); }
+  .g-prog { display: flex; align-items: center; gap: 14px; margin: 16px 0 4px; }
+  .g-n { font: 800 34px/1 var(--display); color: var(--forest); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .g-n small { font: 600 13px var(--body); color: var(--muted); margin-left: 5px; }
+  .g-bar { flex: 1; height: 10px; border-radius: 5px; background: var(--band); border: 1px solid var(--line); overflow: hidden; }
+  .g-bar i { display: block; height: 100%; background: var(--sun); transition: width .3s ease; }
+  .g-hint { margin: 2px 0 12px; font-size: 14px; color: var(--muted); }
+  .g-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: 700 16px/1.1 var(--body); cursor: pointer; text-align: center; }
+  .g-btn.primary { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+  .g-btn.warn { background: var(--flower-soft); border-color: var(--flower); color: var(--flower-ink); }
+  .g-btn:disabled { opacity: .45; cursor: default; }
+  .g-btn:focus-visible, .g-btn:focus-within, .gt:focus-visible, .gt.nx:focus-within, .gal-hero:focus-visible { outline: 2.5px solid var(--ridge); outline-offset: 2px; }
+  .g-add { display: flex; width: 100%; margin: 4px 0 14px; }
+  .g-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  @media (min-width: 560px) { .g-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; } }
+  .gt { position: relative; aspect-ratio: 1; min-width: 0; margin: 0; padding: 0; border-radius: 10px; border: 1.5px dashed var(--line); background: transparent; color: var(--muted); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 600 12px var(--body); }
+  .gt i { font: 700 22px/1 var(--display); font-style: normal; opacity: .6; }
+  .gt.caf { border-color: var(--sun); }
+  .gt.caf i { font-size: 17px; color: var(--sun-ink); opacity: 1; }
+  .gt.nx { border: 2px dashed var(--flower); background: var(--flower-soft); color: var(--flower-ink); gap: 2px; }
+  .gt.nx i { position: absolute; top: 6px; left: 7px; font-size: 16px; opacity: 1; color: inherit; }
+  .gt.nx b { font: 600 34px/1 var(--round); }
+  .gt.nx span { font: 700 12px var(--body); }
+  .gt.ok { border: 0; background: var(--band); justify-content: flex-end; align-items: stretch; }
+  .gt.ok img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .gt.ok i { position: absolute; top: 5px; left: 5px; padding: 3px 6px 2px; border-radius: 6px; background: rgba(249,251,246,.9); color: #1E4A3B; font-size: 14px; opacity: 1; }
+  .gt.ok span { position: relative; padding: 14px 4px 4px; color: #fff; font: 700 14px/1.05 var(--display); text-align: left; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; background: linear-gradient(to top, rgba(10,25,16,.78), rgba(10,25,16,0)); }
+  .gt.ok.nw span { padding: 4px 5px; display: block; background: var(--flower); color: #fff; font: 700 11px/1.15 var(--body); white-space: normal; }
+  .g-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+  .g-out img { display: block; width: 100%; max-height: 70vh; object-fit: contain; margin-top: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--band); }
+  .g-priv { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--flower-soft); font-size: 14px; line-height: 1.45; }
+  .g-priv svg { flex: none; margin-top: 1px; color: var(--flower-ink); }
+  .g-sheet { width: min(100%, 680px); max-width: 100%; max-height: 92vh; margin: auto auto 0; padding: 16px 18px calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 20px 20px 0 0; background: var(--panel); color: var(--ink); overflow-y: auto; }
+  .g-sheet::backdrop { background: rgba(8,16,11,.6); }
+  .gs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .gs-head h3 { margin: 0; font: 800 28px/1 var(--display); color: var(--forest); }
+  .gs-head .g-btn { min-height: 40px; }
+  .gs-img { display: block; width: 100%; max-height: 46vh; object-fit: contain; border-radius: 14px; background: var(--band); }
+  .gs-lab { display: block; margin: 14px 0 6px; font: 600 14px var(--body); color: var(--muted); }
+  .gs-in { display: block; width: 100%; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font: 600 17px var(--body); }
+  .gs-in:focus { outline: 2.5px solid var(--ridge); outline-offset: 1px; border-color: transparent; }
+  #gs-w { font: 800 30px/1.1 var(--display); }
+  .gs-row { display: grid; grid-template-columns: minmax(0, 190px) 1fr; gap: 14px; align-items: end; }
+  .gs-ses { margin: 0 0 12px; font: 700 15px/1.3 var(--body); color: var(--flower-ink); }
+  .g-sheet .g-acts .g-btn { flex: 1 1 auto; }
+  .g-toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 70; max-width: min(92vw, 440px); padding: 12px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font: 600 15px/1.35 var(--body); opacity: 0; transform: translate(-50%, 16px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .g-toast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { .g-bar i, .g-toast { transition: none; } }
   .lb { position: fixed; inset: 0; z-index: 50; background: rgba(8,16,11,.92); display: none; align-items: center; justify-content: center; }
   .lb.on { display: flex; }
   .lb figure { margin: 0; max-width: min(92vw, 900px); text-align: center; }
@@ -703,71 +746,317 @@
     rz += '<details class="razones"><summary>Ver las 42</summary><ol>' + RAZONES.map((t, i) => "<li" + (i === rn ? ' class="hoy"' : "") + ">" + esc(t) + "</li>").join("") + "</ol></details>";
     if ($("razones")) $("razones").innerHTML = rz;
 
-    // Galería: 76 días de entrenamiento + 4 fotos del día del CAF
+    // Galería: 80 fotos en orden desde la n.º 1 (76 de entrenamiento + 4 del día del CAF)
     if ($("galeria")) {
-      const GAL_DIAS = 76, GAL_CAF = 4;
-      const g0 = cfg.race - GAL_DIAS * DAY;
-      const iso = (utc) => new Date(utc).toISOString().slice(0, 10);
-      const slots = [];
-      for (let i = 0; i < GAL_DIAS; i++) slots.push({ i, date: g0 + i * DAY, key: iso(g0 + i * DAY), file: iso(g0 + i * DAY) + ".jpg", label: "Día " + (i + 1) });
-      for (let n = 1; n <= GAL_CAF; n++) slots.push({ i: GAL_DIAS + n - 1, date: cfg.race, key: iso(cfg.race) + "#" + n, file: iso(cfg.race) + "-" + n + ".jpg", label: "CAF " + n, caf: true });
+      const G_TOT = 80, G_ENT = 76, LS = "caf2027-galeria-v1";
       const sec = $("galeria");
-      const draw = (meta) => {
-        const filled = slots.filter((s) => s.ok);
-        const last = filled.filter((s) => !s.caf).slice(-1)[0] || filled.slice(-1)[0];
-        let gh = "<h2>Galería: 76 días y el CAF</h2>";
-        if (last) {
-          gh += '<button type="button" class="gal-hero" data-i="' + last.i + '"><img src="' + esc(last.src) + '" alt="' + esc(last.word || last.label) + '" loading="lazy"><span><b>' + esc(last.word || "") + "</b><small>" + esc(last.label) + " · " + longDate(last.date) + "</small></span></button>";
-        } else {
-          gh += '<p class="muted small">Aquí irá una foto por día hasta el CAF, cada una con la palabra que la describe.</p>';
-        }
-        gh += '<div class="gal-count"><b>' + filled.length + "</b> de " + slots.length + " fotos</div>";
-        gh += '<div class="gal-grid">' + slots.map((s) => {
-          const today = !s.caf && s.date === t0;
-          const cls = "gal-t" + (s.ok ? " ok" : "") + (s.caf ? " caf" : "") + (today ? " hoy" : "") + (s.date > t0 ? " fut" : "");
-          const title = s.label + " · " + longDate(s.date) + (s.word ? " · " + s.word : "");
-          return s.ok ? '<button type="button" class="' + cls + '" data-i="' + s.i + '" title="' + esc(title) + '" style="background-image:url(\'' + esc(s.src) + '\')"><span>' + esc(s.word || "") + "</span></button>"
-                      : '<span class="' + cls + '" title="' + esc(title) + '">' + (s.caf ? "☀" : (today ? "Hoy" : "")) + "</span>";
-        }).join("") + "</div>";
-        sec.innerHTML = gh;
-        sec.querySelectorAll("[data-i]").forEach((b) => b.addEventListener("click", () => openLb(+b.dataset.i)));
+      const C = { paper: "#EEF2EA", band: "#E2E9DB", ink: "#15251B", muted: "#556659", forest: "#1E4A3B", flower: "#B8325F", sun: "#F2B90F", line: "#C4CFBF" };
+      const isoU = (utc) => new Date(utc).toISOString().slice(0, 10);
+      const parseIso = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; };
+      const lab = (n) => (n > G_ENT ? "CAF " + (n - G_ENT) : String(n));
+      const titleOf = (n) => (n > G_ENT ? "Día del CAF · foto " + (n - G_ENT) + " de 4" : "Foto " + n + " de " + G_ENT);
+      const cafOpen = t0 >= cfg.race;
+      const addTxt = (n) => (n > G_ENT ? "Agregar la foto " + (n - G_ENT) + " del CAF" : "Agregar la foto n.º " + n);
+      let st = { fotos: {} };
+      try { const j = JSON.parse(localStorage.getItem(LS) || "null"); if (j && j.fotos && typeof j.fotos === "object") st = j; } catch (e) {}
+      const save = () => { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} };
+      const pub = {}, urls = {};
+      let sel = 0, story = null, mosaic = null;
+
+      // fotos guardadas en este teléfono (IndexedDB)
+      const idb = new Promise((res) => {
+        try { const rq = indexedDB.open("caf2027-galeria", 1); rq.onupgradeneeded = () => rq.result.createObjectStore("fotos"); rq.onsuccess = () => res(rq.result); rq.onerror = rq.onblocked = () => res(null); } catch (e) { res(null); }
+      });
+      const idbOp = (mode, fn) => idb.then((db) => (db ? new Promise((res) => {
+        try { const tx = db.transaction("fotos", mode), out = { v: true }; fn(tx.objectStore("fotos"), out); tx.oncomplete = () => res(out.v); tx.onerror = tx.onabort = () => res(null); } catch (e) { res(null); }
+      }) : null));
+      const idbPut = (k, b) => idbOp("readwrite", (s) => s.put(b, k));
+      const idbDel = (k) => idbOp("readwrite", (s) => s.delete(k));
+      const idbGet = (k) => idbOp("readonly", (s, out) => { const rq = s.get(k); rq.onsuccess = () => { out.v = rq.result || null; }; }).then((v) => (v instanceof Blob ? v : null));
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+
+      const info = (n) => {
+        const l = st.fotos[n] || {}, p = pub[n] || {};
+        const word = (l.w != null ? l.w : p.w || "").trim();
+        return { n, mine: !!l.f, has: !!(l.f || pub[n]), src: urls[n] || p.src || "", word, date: l.d || p.d || "" };
       };
-      // visor
-      const openLb = (i) => {
-        const filled = slots.filter((s) => s.ok);
-        let k = filled.findIndex((s) => s.i === i);
-        if (k < 0) return;
+      const nextOf = (a, b) => { for (let n = a; n <= b; n++) if (!info(n).has) return n; return 0; };
+      const nextEnt = () => nextOf(1, G_ENT);
+      const nextCaf = () => (cafOpen ? nextOf(G_ENT + 1, G_TOT) : 0);
+      const canAdd = (n) => !info(n).has && (n === nextEnt() || n === nextCaf());
+      const doneCount = () => { let k = 0; for (let n = 1; n <= G_TOT; n++) { const s = info(n); if (s.has && s.word) k++; } return k; };
+      const photoCount = () => { let k = 0; for (let n = 1; n <= G_TOT; n++) if (info(n).has) k++; return k; };
+      const sessionOf = (iso) => {
+        const u = parseIso(iso); if (u == null) return "";
+        if (u === cfg.race) return "Maratón CAF";
+        const d = days.find((x) => x.date === u); if (!d) return "";
+        return d.code === "DESC" ? "Descanso" : (d.tipo.name || d.code) + (d.km ? SEP + fmtKm(d.km) + " km" : "");
+      };
+      const SEP = " \u00B7\u2009 ";
+      const dateTxt = (iso) => { const u = parseIso(iso); return u == null ? "" : longDate(u, true); };
+
+      // avisos
+      let toastT;
+      const toast = (msg) => {
+        let t = $("g-toast");
+        if (!t) { t = document.createElement("div"); t.id = "g-toast"; t.className = "g-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+        const host = sh && sh.open ? sh : document.body; if (t.parentNode !== host) host.appendChild(t);
+        t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 4200);
+      };
+
+      // dibujo de la sección
+      const LOCK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+      const tile = (n) => {
+        const s = info(n), caf = n > G_ENT;
+        let cls = "gt" + (caf ? " caf" : "");
+        if (s.has) {
+          cls += " ok" + (s.word ? "" : " nw");
+          return '<button type="button" class="' + cls + '" data-n="' + n + '" aria-label="' + esc(titleOf(n) + (s.word ? ": " + s.word : ". Falta tu palabra")) + '">' +
+            (s.src ? '<img src="' + esc(s.src) + '" alt="" loading="lazy">' : "") + "<i>" + lab(n) + "</i><span>" + (s.word ? esc(s.word) : "Falta tu palabra") + "</span></button>";
+        }
+        if (canAdd(n)) {
+          return '<label class="' + cls + ' nx"><input type="file" class="vh" accept="image/*" data-add="' + n + '" aria-label="' + addTxt(n) + '"><i>' + lab(n) + "</i><b>+</b><span>" + (caf ? "Foto del CAF" : "Tu foto") + "</span></label>";
+        }
+        return '<button type="button" class="' + cls + ' lk" data-lk="' + n + '" aria-label="' + esc(titleOf(n)) + ', todavía no"><i>' + lab(n) + "</i></button>";
+      };
+      const draw = () => {
+        const done = doneCount(), ne = nextEnt(), nc = nextCaf();
+        let last = 0, lastAny = 0; for (let n = G_TOT; n >= 1; n--) { const s = info(n); if (s.has && s.src) { if (!lastAny) lastAny = n; if (s.word) { last = n; break; } } }
+        last = last || lastAny;
+        let gh = "<h2>Galería: 80 fotos rumbo al CAF</h2>";
+        gh += '<p class="g-lead">Una foto por entrenamiento con la palabra que la describe. Se llenan en orden desde la n.º 1: 76 de entrenamiento y 4 del día del CAF.</p>';
+        if (last) {
+          const s = info(last);
+          gh += '<button type="button" class="gal-hero" data-lb="' + last + '"><img src="' + esc(s.src) + '" alt="' + esc(s.word || titleOf(last)) + '"><span><b>' + esc(s.word || "") + "</b><small>" + esc(titleOf(last) + (s.date ? SEP + dateTxt(s.date) : "")) + "</small></span></button>";
+        }
+        gh += '<div class="g-prog" aria-live="polite"><span class="g-n">' + done + "/" + G_TOT + '<small>completas</small></span><div class="g-bar" aria-hidden="true"><i style="width:' + Math.round(done / G_TOT * 100) + '%"></i></div></div>';
+        gh += '<p class="g-hint">Una foto está completa cuando tiene su palabra.</p>';
+        const addN = ne || nc;
+        if (addN) gh += '<label class="g-btn primary g-add">' + addTxt(addN) + '<input type="file" class="vh" accept="image/*" data-add="' + addN + '"></label>';
+        else if (photoCount() >= G_ENT && !cafOpen) gh += '<p class="g-hint"><b>¡76 de 76!</b> Las 4 fotos del CAF se abren el ' + longDate(cfg.race) + ".</p>";
+        gh += '<div class="g-grid">';
+        for (let n = 1; n <= G_TOT; n++) gh += tile(n);
+        gh += "</div>";
+        gh += '<div class="g-acts"><button type="button" class="g-btn" id="g-mos"' + (photoCount() ? "" : " disabled") + ">Armar mi mosaico</button></div>";
+        gh += '<div class="g-out" id="g-mos-out" hidden></div>';
+        gh += '<p class="g-priv">' + LOCK + "<span><b>Tus fotos son tuyas.</b> Se guardan solo en este teléfono y nadie más las ve. Guarda cada historia en tu galería para tener copia: si borras los datos del navegador o cambias de teléfono, las fotos de esta página se pierden.</span></p>";
+        sec.innerHTML = gh;
+        if (mosaic) showOut($("g-mos-out"), mosaic, "mi-mosaico-caf2027.jpg");
+      };
+
+      // fotos: reducir y guardar
+      const loadImg = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+      const shrink = (file) => {
+        const u = URL.createObjectURL(file);
+        return loadImg(u).then((im) => {
+          URL.revokeObjectURL(u);
+          if (!im || !im.naturalWidth) throw new Error("decode");
+          const sc = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+          const cv = document.createElement("canvas"); cv.width = Math.round(im.naturalWidth * sc); cv.height = Math.round(im.naturalHeight * sc);
+          cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+          return new Promise((res, rej) => cv.toBlob((b) => (b ? res(b) : rej(new Error("encode"))), "image/jpeg", 0.85));
+        });
+      };
+      let idbWarned = false;
+      const takePhoto = (n, file) => shrink(file).then((blob) => {
+        if (urls[n]) { try { URL.revokeObjectURL(urls[n]); } catch (e) {} }
+        urls[n] = URL.createObjectURL(blob);
+        const prev = st.fotos[n] || {};
+        st.fotos[n] = { f: 1, w: prev.w != null ? prev.w : (pub[n] && pub[n].w) || "", d: prev.d || isoU(t0) };
+        save(); mosaic = null; story = null; draw(); openSheet(n, true);
+        idbPut(n, blob).then((ok) => { if (!ok && !idbWarned) { idbWarned = true; toast("Este navegador no deja guardar fotos. Arma tu historia y guárdala antes de cerrar."); } });
+      }).catch(() => toast("No pude leer esa foto. Prueba con otra o con una captura de pantalla."));
+
+      sec.addEventListener("change", (e) => {
+        const inp = e.target; if (!inp || inp.type !== "file" || !inp.dataset.add) return;
+        const n = +inp.dataset.add, f = inp.files && inp.files[0]; inp.value = "";
+        if (f) takePhoto(n, f);
+      });
+      sec.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-n], [data-lk], [data-lb], #g-mos"); if (!b) return;
+        if (b.id === "g-mos") return buildMosaic();
+        if (b.dataset.lb) return openLb(+b.dataset.lb);
+        if (b.dataset.lk) { const nx = +b.dataset.lk > G_ENT ? (cafOpen ? nextCaf() : 0) : nextEnt(); toast(+b.dataset.lk > G_ENT && !cafOpen ? "Las 4 fotos del CAF se abren el " + longDate(cfg.race) + "." : "Van en orden: primero la foto n.º " + lab(nx) + "."); return; }
+        openSheet(+b.dataset.n, false);
+      });
+
+      // ficha de la foto (abajo, como hoja)
+      let sh = $("g-sheet");
+      if (!sh) {
+        sh = document.createElement("dialog"); sh.id = "g-sheet"; sh.className = "g-sheet"; sh.setAttribute("aria-labelledby", "gs-t");
+        sh.innerHTML = '<div class="gs-head"><h3 id="gs-t"></h3><button type="button" class="g-btn" id="gs-x">Listo</button></div>' +
+          '<img class="gs-img" id="gs-img" alt="">' +
+          '<label class="gs-lab" for="gs-w">Una palabra que la describa</label><input type="text" class="gs-in" id="gs-w" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="Ej.: Amanecer">' +
+          '<div class="gs-row"><div><label class="gs-lab" for="gs-d">Fecha</label><input type="date" class="gs-in" id="gs-d"></div><p class="gs-ses" id="gs-ses"></p></div>' +
+          '<div class="g-acts"><label class="g-btn"><span>Cambiar foto</span><input type="file" class="vh" accept="image/*" id="gs-f"></label><button type="button" class="g-btn" id="gs-q">Quitar foto</button></div>' +
+          '<div class="g-acts"><button type="button" class="g-btn primary" id="gs-h">Armar mi historia</button></div>' +
+          '<div class="g-out" id="gs-out" hidden></div>';
+        document.body.appendChild(sh);
+      }
+      const fillSheet = () => {
+        const s = info(sel);
+        $("gs-t").textContent = titleOf(sel);
+        const im = $("gs-img"); if (s.src) { im.src = s.src; im.hidden = false; } else { im.removeAttribute("src"); im.hidden = true; }
+        im.alt = s.word || titleOf(sel);
+        const w = $("gs-w"); if (document.activeElement !== w) w.value = s.word;
+        const d = $("gs-d"); d.min = isoU(cfg.start - 7 * DAY); d.max = isoU(cfg.race); if (document.activeElement !== d) d.value = s.date;
+        const ses = sessionOf(s.date); $("gs-ses").textContent = ses ? "Ese día: " + ses : "";
+        $("gs-q").hidden = !s.mine;
+        if (story && story.n === sel) showOut($("gs-out"), story, "historia-foto-" + lab(sel).replace(" ", "-") + ".jpg"); else { $("gs-out").hidden = true; $("gs-out").innerHTML = ""; }
+      };
+      const openSheet = (n, focusWord) => {
+        sel = n; fillSheet();
+        try { if (!sh.open) { if (sh.showModal) sh.showModal(); else sh.setAttribute("open", ""); } } catch (e) { sh.setAttribute("open", ""); }
+        sh.scrollTop = 0;
+        if (focusWord && !info(n).word) setTimeout(() => { try { $("gs-w").focus({ preventScroll: true }); } catch (e) {} }, 60);
+      };
+      const closeSheet = () => { try { sh.close(); } catch (e) { sh.removeAttribute("open"); } const t = sec.querySelector('[data-n="' + sel + '"]'); if (t) t.focus({ preventScroll: true }); };
+      $("gs-x").onclick = closeSheet;
+      sh.addEventListener("click", (e) => { if (e.target === sh) closeSheet(); });
+      const edit = () => { if (!st.fotos[sel]) st.fotos[sel] = { w: info(sel).word, d: info(sel).date }; return st.fotos[sel]; };
+      $("gs-w").addEventListener("input", function () { edit().w = this.value.slice(0, 30); save(); story = null; mosaic = null; draw(); fillSheet(); });
+      $("gs-w").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); this.blur(); } });
+      $("gs-d").addEventListener("change", function () { if (parseIso(this.value) == null) return; edit().d = this.value; save(); story = null; draw(); fillSheet(); });
+      $("gs-f").addEventListener("change", function () { const f = this.files && this.files[0]; this.value = ""; if (f) takePhoto(sel, f); });
+      let armed = 0;
+      $("gs-q").addEventListener("click", function () {
+        if (!armed) { armed = 1; this.textContent = "¿Seguro? Toca otra vez"; this.classList.add("warn"); setTimeout(() => { armed = 0; this.textContent = "Quitar foto"; this.classList.remove("warn"); }, 3500); return; }
+        armed = 0; this.textContent = "Quitar foto"; this.classList.remove("warn");
+        if (urls[sel]) { try { URL.revokeObjectURL(urls[sel]); } catch (e) {} delete urls[sel]; }
+        delete st.fotos[sel]; idbDel(sel); save(); story = null; mosaic = null; draw();
+        if (info(sel).has) fillSheet(); else closeSheet();
+      });
+
+      // imágenes para compartir
+      let canShare = false;
+      try { canShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File([new Blob(["x"], { type: "image/jpeg" })], "x.jpg", { type: "image/jpeg" })] })); } catch (e) {}
+      const fontsReady = () => (document.fonts && document.fonts.load ? Promise.all(['800 120px "Barlow Condensed"', '600 34px "Fredoka"', '600 34px "Overpass"', '700 34px "Overpass"'].map((f) => document.fonts.load(f).catch(() => null))) : Promise.resolve());
+      const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+      const cover = (c, im, x, y, w, h) => { const s = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / s, sh2 = h / s; c.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh2) / 2, sw, sh2, x, y, w, h); };
+      const fitFont = (c, txt, tpl, size, maxW, min) => { let z = size; c.font = tpl.replace("@", z); while (c.measureText(txt).width > maxW && z > min) { z -= 4; c.font = tpl.replace("@", z); } return z; };
+      const ell = (c, txt, maxW) => { if (c.measureText(txt).width <= maxW) return txt; while (txt.length > 1 && c.measureText(txt + "…").width > maxW) txt = txt.slice(0, -1); return txt + "…"; };
+      const header = (c, x, y, logo, big) => {
+        if (logo) c.drawImage(logo, x, y, big, big);
+        c.fillStyle = C.forest; c.font = "800 " + Math.round(big * 0.7) + 'px "Barlow Condensed", "Arial Narrow", sans-serif'; c.textBaseline = "alphabetic";
+        c.fillText("42 a los 42", x + big + 24, y + big * 0.62);
+        c.fillStyle = C.muted; c.font = "600 " + Math.round(big * 0.31) + 'px "Fredoka", "Trebuchet MS", sans-serif';
+        c.fillText("Rumbo al Maratón CAF", x + big + 26, y + big * 1.02);
+      };
+      const toBlob = (cv) => new Promise((res) => cv.toBlob((b) => res(b), "image/jpeg", 0.9));
+      const showOut = (box, out, name) => {
+        box.hidden = false;
+        box.innerHTML = '<img src="' + out.url + '" alt="Vista previa de la imagen">' +
+          '<div class="g-acts">' + (canShare ? '<button type="button" class="g-btn primary" data-sh="1">Compartir</button>' : "") + '<button type="button" class="g-btn" data-dl="1">Guardar imagen</button></div>';
+        box.querySelector("[data-dl]").onclick = () => {
+          const a = document.createElement("a"); a.href = out.url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+          toast("Imagen guardada en tu teléfono.");
+        };
+        const s = box.querySelector("[data-sh]");
+        if (s) s.onclick = () => navigator.share({ files: [new File([out.blob], name, { type: "image/jpeg" })] }).catch((e) => { if (e && e.name !== "AbortError") toast("No se abrió el menú para compartir. Toca Guardar imagen."); });
+      };
+      $("gs-h").addEventListener("click", function () {
+        const n = sel, s = info(n); if (!s.src) return;
+        this.disabled = true; this.textContent = "Armando…";
+        Promise.all([fontsReady(), loadImg(s.src), loadImg("icon.svg")]).then(([, im, logo]) => {
+          const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+          const c = cv.getContext("2d");
+          c.fillStyle = C.paper; c.fillRect(0, 0, W, H);
+          header(c, 80, 226, logo, 108);
+          const px = 80, py = 396, pw = 920, ph = 890;
+          c.save(); rr(c, px, py, pw, ph, 40); c.clip(); c.fillStyle = C.band; c.fillRect(px, py, pw, ph); if (im) cover(c, im, px, py, pw, ph); c.restore();
+          // número sobre la foto
+          c.font = '800 58px "Barlow Condensed", "Arial Narrow", sans-serif';
+          const tag = lab(n), tw = c.measureText(tag).width + 48;
+          c.fillStyle = C.paper; rr(c, px + 28, py + 28, tw, 76, 38); c.fill();
+          c.fillStyle = C.forest; c.textBaseline = "middle"; c.textAlign = "center"; c.fillText(tag, px + 28 + tw / 2, py + 68); c.textAlign = "left"; c.textBaseline = "alphabetic";
+          // palabra
+          const word = s.word || "";
+          if (word) { fitFont(c, word, '800 @px "Barlow Condensed", "Arial Narrow", sans-serif', 168, W - 160, 64); c.fillStyle = C.ink; c.fillText(word, 80, 1470); }
+          c.font = '600 36px "Overpass", Arial, sans-serif'; c.fillStyle = C.muted;
+          c.fillText(ell(c, titleOf(n) + (s.date ? SEP + dateTxt(s.date) : ""), W - 160), 80, 1538);
+          const ses = sessionOf(s.date);
+          if (ses) { c.font = '700 36px "Overpass", Arial, sans-serif'; c.fillStyle = C.flower; c.fillText(ell(c, ses, W - 160), 80, 1590); }
+          // avance
+          const done = doneCount();
+          c.font = '600 32px "Fredoka", "Trebuchet MS", sans-serif'; c.fillStyle = C.muted; c.fillText("Mi camino al CAF", 80, 1652);
+          c.font = '700 32px "Overpass", Arial, sans-serif'; c.fillStyle = C.forest; c.textAlign = "right"; c.fillText(done + " de " + G_TOT, W - 80, 1652); c.textAlign = "left";
+          c.fillStyle = C.band; rr(c, 80, 1672, W - 160, 18, 9); c.fill();
+          if (done) { c.fillStyle = C.sun; rr(c, 80, 1672, Math.max(18, (W - 160) * done / G_TOT), 18, 9); c.fill(); }
+          return toBlob(cv);
+        }).then((blob) => {
+          if (!blob) throw new Error("blob");
+          if (story) { try { URL.revokeObjectURL(story.url); } catch (e) {} }
+          story = { n, blob, url: URL.createObjectURL(blob) };
+          if (sel === n) { showOut($("gs-out"), story, "historia-foto-" + lab(n).replace(" ", "-") + ".jpg"); $("gs-out").scrollIntoView({ block: "nearest" }); }
+        }).catch(() => toast("No pude armar la historia. Inténtalo otra vez.")).then(() => { this.disabled = false; this.textContent = "Armar mi historia"; });
+      });
+      const buildMosaic = () => {
+        const btn = $("g-mos"); if (btn) { btn.disabled = true; btn.textContent = "Armando…"; }
+        const list = []; for (let n = 1; n <= G_TOT; n++) list.push(info(n));
+        Promise.all([fontsReady(), loadImg("icon.svg")].concat(list.map((s) => (s.src ? loadImg(s.src) : Promise.resolve(null))))).then((arr) => {
+          const logo = arr[1], ims = arr.slice(2);
+          const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+          const c = cv.getContext("2d");
+          c.fillStyle = C.paper; c.fillRect(0, 0, W, H);
+          header(c, 96, 44, logo, 92);
+          const done = doneCount();
+          c.font = '700 30px "Overpass", Arial, sans-serif'; c.fillStyle = C.forest; c.textAlign = "right"; c.fillText(done + " de " + G_TOT, W - 96, 102); c.textAlign = "left";
+          const T = 104, G = 8, x0 = (W - (8 * T + 7 * G)) / 2, y0 = 172;
+          list.forEach((s, i) => {
+            const x = x0 + (i % 8) * (T + G), y = y0 + Math.floor(i / 8) * (T + G), im = ims[i], caf = s.n > G_ENT;
+            c.save(); rr(c, x, y, T, T, 12); c.clip();
+            if (im) {
+              cover(c, im, x, y, T, T);
+              if (s.word) { c.fillStyle = "rgba(10,25,16,.62)"; c.fillRect(x, y + T - 28, T, 28); c.fillStyle = "#fff"; c.font = '700 17px "Overpass", Arial, sans-serif'; c.textAlign = "center"; c.fillText(ell(c, s.word, T - 10), x + T / 2, y + T - 9); c.textAlign = "left"; }
+            } else {
+              c.fillStyle = C.band; c.fillRect(x, y, T, T);
+              c.fillStyle = caf ? "#B98A00" : "#9AAA9C"; c.font = '700 ' + (caf ? 26 : 34) + 'px "Barlow Condensed", "Arial Narrow", sans-serif'; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(lab(s.n), x + T / 2, y + T / 2 + 2); c.textAlign = "left"; c.textBaseline = "alphabetic";
+            }
+            c.restore();
+            if (caf && !im) { c.strokeStyle = C.sun; c.lineWidth = 3; rr(c, x + 1.5, y + 1.5, T - 3, T - 3, 11); c.stroke(); }
+          });
+          c.font = '600 26px "Overpass", Arial, sans-serif'; c.fillStyle = C.muted; c.textAlign = "center";
+          c.fillText("Maratón CAF" + SEP + longDate(cfg.race) + " de " + new Date(cfg.race).getUTCFullYear() + SEP + "Caracas", W / 2, 1318); c.textAlign = "left";
+          return toBlob(cv);
+        }).then((blob) => {
+          if (!blob) throw new Error("blob");
+          if (mosaic) { try { URL.revokeObjectURL(mosaic.url); } catch (e) {} }
+          mosaic = { blob, url: URL.createObjectURL(blob) };
+          draw(); const o = $("g-mos-out"); if (o) o.scrollIntoView({ block: "nearest" });
+        }).catch(() => { toast("No pude armar el mosaico. Inténtalo otra vez."); draw(); });
+      };
+
+      // visor a pantalla completa
+      const openLb = (n0) => {
+        const filled = []; for (let n = 1; n <= G_TOT; n++) { const s = info(n); if (s.has && s.src) filled.push(s); }
+        let k = filled.findIndex((s) => s.n === n0); if (k < 0) return;
         let lb = $("lb");
         if (!lb) {
-          lb = document.createElement("div"); lb.id = "lb"; lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+          lb = document.createElement("div"); lb.id = "lb"; lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Foto en grande");
           lb.innerHTML = '<button type="button" class="lb-x" aria-label="Cerrar">×</button><button type="button" class="lb-p" aria-label="Anterior">‹</button><figure><img alt=""><figcaption><b></b><small></small></figcaption></figure><button type="button" class="lb-n" aria-label="Siguiente">›</button>';
           document.body.appendChild(lb);
         }
-        const show = () => { const s = filled[k]; lb.querySelector("img").src = s.src; lb.querySelector("img").alt = s.word || s.label; lb.querySelector("figcaption b").textContent = s.word || ""; lb.querySelector("figcaption small").textContent = s.label + " · " + longDate(s.date, true); };
+        const show = () => { const s = filled[k]; lb.querySelector("img").src = s.src; lb.querySelector("img").alt = s.word || titleOf(s.n); lb.querySelector("figcaption b").textContent = s.word || ""; lb.querySelector("figcaption small").textContent = titleOf(s.n) + (s.date ? SEP + dateTxt(s.date) : ""); };
+        const step = (d) => { k = (k + d + filled.length) % filled.length; show(); };
         const close = () => { lb.classList.remove("on"); document.removeEventListener("keydown", key); };
-        const key = (e) => { if (e.key === "Escape") close(); if (e.key === "ArrowRight") { k = (k + 1) % filled.length; show(); } if (e.key === "ArrowLeft") { k = (k - 1 + filled.length) % filled.length; show(); } };
+        const key = (e) => { if (e.key === "Escape") close(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); };
         lb.querySelector(".lb-x").onclick = close;
         lb.onclick = (e) => { if (e.target === lb) close(); };
-        lb.querySelector(".lb-n").onclick = () => { k = (k + 1) % filled.length; show(); };
-        lb.querySelector(".lb-p").onclick = () => { k = (k - 1 + filled.length) % filled.length; show(); };
+        lb.querySelector(".lb-n").onclick = () => step(1);
+        lb.querySelector(".lb-p").onclick = () => step(-1);
         document.addEventListener("keydown", key);
         show(); lb.classList.add("on"); lb.querySelector(".lb-x").focus();
       };
+
       draw();
+      // cargar las fotos de este teléfono
+      const mineNs = Object.keys(st.fotos).map(Number).filter((n) => n >= 1 && n <= G_TOT && st.fotos[n].f);
+      Promise.all(mineNs.map((n) => idbGet(n).then((b) => { if (b) urls[n] = URL.createObjectURL(b); else delete st.fotos[n].f; }))).then(() => { save(); draw(); });
+      // fotos publicadas en el repositorio (fotos/galeria.json)
       fetch("fotos/galeria.json?v=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : { fotos: [] })).catch(() => ({ fotos: [] })).then((j) => {
-        const map = {};
-        (j.fotos || []).forEach((f) => { map[f.fecha + (f.n ? "#" + f.n : "")] = f; });
-        const tries = slots.filter((s) => s.date <= t0 || map[s.key]).map((s) => new Promise((res) => {
-          const m = map[s.key] || {};
-          s.word = m.palabra || "";
-          const src = "fotos/" + (m.archivo || s.file);
-          const im = new Image();
-          im.onload = () => { s.ok = true; s.src = src; res(); };
-          im.onerror = () => res();
-          im.src = src + "?v=" + (m.v || "1");
-        }));
-        Promise.all(tries).then(() => draw());
-      });
+        const list = (j.fotos || []).filter((f) => f && f.n >= 1 && f.n <= G_TOT && f.archivo);
+        return Promise.all(list.map((f) => loadImg("fotos/" + f.archivo + "?v=" + (f.v || 1)).then((im) => { if (im) pub[f.n] = { src: im.src, w: f.palabra || "", d: f.fecha || "" }; })));
+      }).then(() => { if (Object.keys(pub).length) draw(); });
     }
     // Diccionario del maratón
     const DICC = [["Afinamiento", "Las últimas semanas, cuando se entrena menos para llegar fresca a la salida."], ["Amanecer", "La hora en que arrancan los maratones y las ganas."], ["Ampolla", "Recuerdo pequeño de un kilómetro grande."], ["Aplauso", "Combustible gratis que reparten en cada esquina."], ["Cadencia", "Pasos por minuto; cortos y ligeros cuidan las piernas."], ["Calambre", "Un músculo cansado pidiendo bajar el ritmo."], ["Calentamiento", "Los minutos que convencen al cuerpo de que hoy sí."], ["Carbohidratos", "La gasolina del maratón: se cargan antes y se reponen en ruta."], ["Constancia", "Entrenar también los días en que nadie te ve."], ["Corral", "El lugar donde los nervios esperan la salida."], ["Cumbre", "La meta, vista con ojos de montaña."], ["Disciplina", "Libertad que se gana un madrugón a la vez."], ["Dorsal", "Tu nombre por un día, prendido al pecho."], ["Fartlek", "En sueco, «juego de velocidad»: cambios de ritmo para divertirse corriendo."], ["Fatiga", "Maestra exigente que llega después del kilómetro 30."], ["Fondo", "La tirada larga del domingo, donde se construye el maratón."], ["Frecuencia cardíaca", "El idioma en que te habla el corazón al correr."], ["Gel", "Un sobrecito de energía que sabe a gloria en el kilómetro 35."], ["Gratitud", "Lo que sientes por tus piernas al cruzar la meta."], ["Hidratación", "Beber con sed, ni más ni menos."], ["Kilómetro", "Unidad de medida del orgullo; un maratón tiene 42,195."], ["Liebre", "Quien marca el ritmo para que otros lleguen a su meta."], ["Madrugada", "El gimnasio más bonito de la ciudad."], ["Medalla", "Metal que pesa poco y vale mucho."], ["Mente", "El músculo que más trabaja en un maratón."], ["Meta", "La línea donde termina la carrera y empieza la historia."], ["Muro", "El momento, cerca del km 30, en que el cuerpo se queda sin reservas. Se cruza."], ["Paciencia", "El ritmo correcto de los primeros 10 kilómetros."], ["Parcial negativo", "Correr la segunda mitad más rápido que la primera."], ["Podio", "El lugar al que sube, por dentro, quien termina su maratón."], ["Ritmo", "Minutos por kilómetro: la brújula de la carrera."], ["Rociador", "Lluvia a pedido en la ruta del CAF."], ["Rodaje", "Correr suave; donde se construye la base sin hacer ruido."], ["Sal", "Lo que el sudor deja en la gorra y hay que reponer."], ["Series", "Repeticiones rápidas que le enseñan velocidad a las piernas."], ["Sudor", "La prueba líquida de que hoy sí entrenaste."], ["Tiempo", "Lo que marca el reloj; lo vivido no cabe en el cronómetro."], ["Umbral", "La frontera entre cómodo y duro; entrenando se corre más lejos."], ["Voluntarios", "Manos amigas que te dan agua sin conocerte."], ["Yasso", "800 metros cuyo tiempo en minutos anticipa tu maratón en horas."], ["Zapatillas", "Compañeras de 42 km; nunca se estrenan el día de la carrera."], ["Zona", "Rango de pulsaciones; la zona 2 construye la base."]];
