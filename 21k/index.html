@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E4A3B">
+<meta name="robots" content="noindex">
+<title>Rumbo a 1:58 · Plan Zinnia Mariana · 21K CAF 2027</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Fredoka:wght@500;600;700&family=Overpass:wght@400;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,500;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+  /* Paleta Cumbre Feliz: papel salvia, verde bosque del logo, azul de la cumbre, flor rosada y sol. */
+  :root {
+    color-scheme: light;
+    --paper: #EEF2EA;
+    --band: #E2E9DB;
+    --panel: #F9FBF6;
+    --ink: #15251B;
+    --muted: #556659;
+    --line: #C4CFBF;
+    --forest: #1E4A3B;
+    --accent: #2F5B41;
+    --ridge: #4A80D9;
+    --flower: #C2410C;
+    --flower-soft: #FDE7DA;
+    --flower-ink: #9A3412;
+    --sun-ink: #8A6400;
+    --sun: #F2B90F;
+    --series-1: #3F8F62;   /* plan */
+    --series-2: #D9622B;   /* real */
+    --ok: #0B6B2A; --ok-bg: #DDF2E3;
+    --hi: #A14A00; --hi-bg: #FCE4D3;
+    --lo: #1757AC; --lo-bg: #DCEAFB;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --round: "Fredoka", "Trebuchet MS", sans-serif;
+    --body: "Overpass", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --paper: #101A14;
+      --band: #16241B;
+      --panel: #17241C;
+      --ink: #E8EFE6;
+      --muted: #9FB0A2;
+      --line: #2A3A2F;
+      --forest: #CFE3D3;
+      --accent: #9CC9A8;
+      --ridge: #6E9BE6;
+      --flower: #F5A06E;
+      --flower-soft: #3A2318;
+      --flower-ink: #F7B48A;
+      --sun-ink: #F2C94C;
+      --series-1: #4FA273;
+      --series-2: #EE8A55;
+      --ok: #8FD8A6; --ok-bg: #1D3325;
+      --hi: #F5A46F; --hi-bg: #3A2516;
+      --lo: #8DBCF5; --lo-bg: #172A42;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--body); }
+  button, summary { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--ridge); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 18px; }
+
+  /* Portada */
+  .hero { background: var(--band); padding: calc(18px + env(safe-area-inset-top)) 0 10px; }
+  .lockup { display: block; width: min(68%, 300px); height: auto; color: var(--forest); --logo-azul: var(--ridge); --logo-linea: var(--flower); --logo-div: .25; }
+  .hero h1 {
+    font: 800 clamp(52px, 16vw, 116px)/.86 var(--display); letter-spacing: -0.005em; white-space: nowrap;
+    color: var(--forest); margin: 22px 0 6px;
+  }
+  .hero .lead { font: 600 21px/1.25 var(--round); margin: 0; color: var(--ink); }
+  .hero .meta { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .ridge { margin: 14px -6px 0; }
+  .ridge svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .ridge .lbl { font: 600 11px var(--body); fill: var(--muted); }
+  .ridge .hoy { font: 700 13px var(--round); fill: var(--ink); }
+  .ridge .left { font: 800 22px var(--display); fill: var(--forest); }
+  .ridge .az { font: 600 11px var(--round); fill: var(--flower); }
+
+  /* Secciones */
+  main { padding-bottom: 40px; }
+  section { padding: 26px 0 6px; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font: 600 21px/1.2 var(--round); margin: 0 0 12px; color: var(--forest); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+
+  /* Hoy */
+  .today { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; position: relative; }
+  .today .flower { position: absolute; top: -14px; right: 18px; width: 30px; height: 30px; }
+  .pill { display: inline-block; font: 600 13px var(--round); border-radius: 999px; padding: 3px 11px; background: var(--forest); color: var(--panel); }
+  .pill.where { background: var(--flower-soft); color: var(--flower); margin-left: 6px; }
+  .today .desc { font: 600 19px/1.35 var(--round); margin: 10px 0 14px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .nums > div { padding: 10px 8px 2px 0; }
+  .nums > div + div { padding-left: 12px; border-left: 1px solid var(--line); }
+  .nums small { display: block; font-size: 12px; color: var(--muted); }
+  .nums b { font: 800 30px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .nums em { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+  .extra { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+  .done { margin-top: 14px; padding-top: 4px; border-top: 1px dashed var(--line); }
+
+  /* La Azulita */
+  .trip { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; background: var(--flower-soft); border-radius: 16px; padding: 14px 16px; margin-top: 14px; }
+  .trip svg { width: 44px; height: 44px; }
+  .trip b { font: 600 17px/1.3 var(--round); display: block; }
+  .trip p { margin: 4px 0 0; font-size: 14px; }
+
+  /* Semana */
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px 10px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: 0 0 auto; border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 12px; font: 600 14px var(--round); cursor: pointer; }
+  .chips button.now { border-color: var(--forest); }
+  .chips button[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+  .weekhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .weekhead b { font: 600 18px var(--round); }
+  .weekhead span { font: 800 22px var(--display); font-variant-numeric: tabular-nums; }
+  .weekhead span small { font: 600 13px var(--body); color: var(--muted); }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 8px 0 6px; }
+  .bar i { display: block; height: 100%; background: var(--series-2); border-radius: 3px; }
+  details.day { border-bottom: 1px solid var(--line); }
+  details.day:last-of-type { border-bottom: 0; }
+  details.day summary { list-style: none; display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; padding: 11px 0; cursor: pointer; }
+  details.day summary::-webkit-details-marker { display: none; }
+  .d { text-align: center; line-height: 1.05; }
+  .d b { display: block; font: 600 15px var(--round); }
+  .d small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  details.day.is-today .d b { color: var(--flower); }
+  details.day.is-today summary { box-shadow: inset 3px 0 0 var(--flower); padding-left: 6px; }
+  .s1 { font: 600 15px var(--round); }
+  .s2 { font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .kmc { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 13px; }
+  .kmc b { font: 800 19px var(--display); }
+  .kmc .st { display: block; margin-top: 2px; }
+  .det { padding: 0 0 12px 56px; font-size: 14px; color: var(--muted); }
+  .det p { margin: 4px 0; }
+  .det strong { color: var(--ink); }
+  .tag { display: inline-block; font: 600 12px var(--round); color: var(--flower); margin-right: 6px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 7px; }
+  .b-ok { color: var(--ok); background: var(--ok-bg); }
+  .b-hi { color: var(--hi); background: var(--hi-bg); }
+  .b-lo { color: var(--lo); background: var(--lo-bg); }
+
+  /* Totales */
+  .tot { display: flex; gap: 22px; flex-wrap: wrap; margin: 4px 0 6px; }
+  .tot div small { display: block; font-size: 12px; color: var(--muted); }
+  .tot div b { font: 800 34px/1 var(--display); color: var(--forest); font-variant-numeric: tabular-nums; }
+
+  /* Gráfico */
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .axis { fill: var(--muted); font: 10px var(--body); }
+  .chart .grid line { stroke: var(--line); }
+  .chart .cur { fill: var(--flower-soft); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 12px; padding: 6px 9px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -100%); opacity: 0; transition: opacity .12s; }
+
+  /* Día de carrera */
+  .race { background: var(--forest); color: var(--paper); border-radius: 20px; padding: 20px 18px 10px; margin: 0 -4px; }
+  .race h2 { color: var(--paper); }
+  .race .nums { border-color: color-mix(in srgb, var(--paper) 25%, transparent); }
+  .race .nums > div + div { border-color: color-mix(in srgb, var(--paper) 25%, transparent); }
+  .race .nums small, .race .nums em, .race .extra { color: color-mix(in srgb, var(--paper) 75%, transparent); }
+  .race details summary { cursor: pointer; font: 600 15px var(--round); margin: 14px 0 6px; }
+  .rk { display: grid; grid-template-columns: 54px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+  .rk .k { text-align: center; line-height: 1.05; }
+  .rk .k b { display: block; font: 800 20px var(--display); }
+  .rk .k small { font-size: 12px; opacity: .75; font-variant-numeric: tabular-nums; }
+  .rk .w { font-size: 12px; opacity: .75; }
+  .rk .a { font-size: 14px; }
+  .rk .tg { display: inline-block; font: 600 12px var(--round); background: color-mix(in srgb, var(--paper) 16%, transparent); border-radius: 6px; padding: 1px 7px; margin: 4px 4px 0 0; }
+  @media (prefers-color-scheme: dark) { .race { background: #1E4A3B; color: #EEF2EA; } .race h2 { color: #EEF2EA; }
+    .race .nums small, .race .nums em, .race .extra { color: rgba(238, 242, 234, .78); }
+    .race .nums, .race .nums > div + div { border-color: rgba(238, 242, 234, .25); } }
+
+  /* 42 razones */
+  .hoy-razon { margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .hoy-razon b { font: 800 64px/0.9 var(--display); color: var(--flower); grid-row: span 2; font-variant-numeric: tabular-nums; }
+  .hoy-razon p { font: 600 20px/1.3 var(--round); margin: 0; }
+  .hoy-razon small { color: var(--muted); font-size: 13px; }
+  details.razones summary { cursor: pointer; font: 600 15px var(--round); color: var(--forest); margin: 16px 0 8px; }
+  details.razones ol { margin: 0; padding-left: 2.2em; columns: 1; font-size: 15px; }
+  details.razones li { padding: 4px 0; break-inside: avoid; }
+  details.razones li::marker { font: 800 16px var(--display); color: var(--flower); }
+  details.razones li.hoy { font-weight: 700; }
+  @media (min-width: 640px) { details.razones ol { columns: 2; column-gap: 32px; } }
+  /* Diccionario */
+  .palabra b { display: block; font: 800 clamp(40px, 12vw, 60px)/.95 var(--display); color: var(--forest); }
+  .palabra p { font: 600 19px/1.3 var(--round); margin: 6px 0 2px; }
+  .palabra small { color: var(--muted); font-size: 13px; }
+  details.dicc summary { cursor: pointer; font: 600 15px var(--round); color: var(--forest); margin: 16px 0 8px; }
+  details.dicc dl { margin: 0; display: grid; gap: 2px 32px; }
+  @media (min-width: 640px) { details.dicc dl { grid-template-columns: 1fr 1fr; } }
+  details.dicc dl > div { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  details.dicc dt { font: 600 16px var(--round); color: var(--flower); }
+  details.dicc dd { margin: 2px 0 0; font-size: 15px; }
+  details.dicc .hoy dd { font-weight: 700; }
+  /* Galería */
+  .gal-hero { display: block; position: relative; width: 100%; padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: var(--line); }
+  .gal-hero img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .gal-hero span { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 12px; text-align: left; color: #fff; background: linear-gradient(to top, rgba(10,25,16,.75), rgba(10,25,16,0)); }
+  .gal-hero b { display: block; font: 800 34px/1 var(--display); }
+  .gal-hero small { font-size: 13px; opacity: .9; }
+  .frase figure { margin: 0; padding: 6px 0 10px; }
+  .frase blockquote { margin: 0; }
+  .frase p { margin: 0 0 6px; font: 600 22px/1.3 var(--round); color: var(--forest); text-wrap: balance; }
+  .frase figcaption { display: flex; align-items: center; gap: 10px; margin-top: 14px; font: 700 15px var(--body); color: var(--muted); }
+  .frase figcaption::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--sun); }
+  @media (min-width: 560px) { .frase p { font-size: 25px; } }
+  .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .g-lead { margin: 0 0 14px; color: var(--muted); }
+  .g-prog { display: flex; align-items: center; gap: 14px; margin: 16px 0 4px; }
+  .g-n { font: 800 34px/1 var(--display); color: var(--forest); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .g-n small { font: 600 13px var(--body); color: var(--muted); margin-left: 5px; }
+  .g-bar { flex: 1; height: 10px; border-radius: 5px; background: var(--band); border: 1px solid var(--line); overflow: hidden; }
+  .g-bar i { display: block; height: 100%; background: var(--sun); transition: width .3s ease; }
+  .g-hint { margin: 2px 0 12px; font-size: 14px; color: var(--muted); }
+  .g-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: 700 16px/1.1 var(--body); cursor: pointer; text-align: center; }
+  .g-btn.primary { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+  .g-btn.warn { background: var(--flower-soft); border-color: var(--flower); color: var(--flower-ink); }
+  .g-btn:disabled { opacity: .45; cursor: default; }
+  .g-btn:focus-visible, .g-btn:focus-within, .gt:focus-visible, .gt.nx:focus-within, .gal-hero:focus-visible { outline: 2.5px solid var(--ridge); outline-offset: 2px; }
+  .g-add { display: flex; width: 100%; margin: 4px 0 14px; }
+  .g-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  @media (min-width: 560px) { .g-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; } }
+  .gt { position: relative; aspect-ratio: 1; min-width: 0; margin: 0; padding: 0; border-radius: 10px; border: 1.5px dashed var(--line); background: transparent; color: var(--muted); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 600 12px var(--body); }
+  .gt i { font: 700 22px/1 var(--display); font-style: normal; opacity: .6; }
+  .gt.caf { border-color: var(--sun); }
+  .gt.caf i { font-size: 17px; color: var(--sun-ink); opacity: 1; }
+  .gt.nx { border: 2px dashed var(--flower); background: var(--flower-soft); color: var(--flower-ink); gap: 2px; }
+  .gt.nx i { position: absolute; top: 6px; left: 7px; font-size: 16px; opacity: 1; color: inherit; }
+  .gt.nx b { font: 600 34px/1 var(--round); }
+  .gt.nx span { font: 700 12px var(--body); }
+  .gt.ok { border: 0; background: var(--band); justify-content: flex-end; align-items: stretch; }
+  .gt.ok img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .gt.ok i { position: absolute; top: 5px; left: 5px; padding: 3px 6px 2px; border-radius: 6px; background: rgba(249,251,246,.9); color: #1E4A3B; font-size: 14px; opacity: 1; }
+  .gt.ok span { position: relative; padding: 14px 4px 4px; color: #fff; font: 700 14px/1.05 var(--display); text-align: left; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; background: linear-gradient(to top, rgba(10,25,16,.78), rgba(10,25,16,0)); }
+  .gt.ok.nw span { padding: 4px 5px; display: block; background: var(--flower); color: #fff; font: 700 11px/1.15 var(--body); white-space: normal; }
+  .g-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+  .g-out img { display: block; width: 100%; max-height: 70vh; object-fit: contain; margin-top: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--band); }
+  .g-priv { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--flower-soft); font-size: 14px; line-height: 1.45; }
+  .g-priv svg { flex: none; margin-top: 1px; color: var(--flower-ink); }
+  .g-sheet { width: min(100%, 680px); max-width: 100%; max-height: 92vh; margin: auto auto 0; padding: 16px 18px calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 20px 20px 0 0; background: var(--panel); color: var(--ink); overflow-y: auto; }
+  .g-sheet::backdrop { background: rgba(8,16,11,.6); }
+  .gs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .gs-head h3 { margin: 0; font: 800 28px/1 var(--display); color: var(--forest); }
+  .gs-head .g-btn { min-height: 40px; }
+  .gs-img { display: block; width: 100%; max-height: 46vh; object-fit: contain; border-radius: 14px; background: var(--band); }
+  .gs-lab { display: block; margin: 14px 0 6px; font: 600 14px var(--body); color: var(--muted); }
+  .gs-in { display: block; width: 100%; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font: 600 17px var(--body); }
+  .gs-in:focus { outline: 2.5px solid var(--ridge); outline-offset: 1px; border-color: transparent; }
+  #gs-w { font: 800 30px/1.1 var(--display); }
+  .gs-row { display: grid; grid-template-columns: minmax(0, 190px) 1fr; gap: 14px; align-items: end; }
+  .gs-ses { margin: 0 0 12px; font: 700 15px/1.3 var(--body); color: var(--flower-ink); }
+  .g-sheet .g-acts .g-btn { flex: 1 1 auto; }
+  .g-toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 70; max-width: min(92vw, 440px); padding: 12px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); font: 600 15px/1.35 var(--body); opacity: 0; transform: translate(-50%, 16px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .g-toast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { .g-bar i, .g-toast { transition: none; } }
+  .lb { position: fixed; inset: 0; z-index: 50; background: rgba(8,16,11,.92); display: none; align-items: center; justify-content: center; }
+  .lb.on { display: flex; }
+  .lb figure { margin: 0; max-width: min(92vw, 900px); text-align: center; }
+  .lb img { max-width: 100%; max-height: 74vh; border-radius: 12px; display: block; margin: 0 auto; }
+  .lb figcaption { color: #fff; margin-top: 10px; }
+  .lb figcaption b { display: block; font: 800 40px/1 var(--display); }
+  .lb figcaption small { opacity: .8; font-size: 14px; }
+  .lb button { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 999px; width: 44px; height: 44px; font-size: 26px; line-height: 1; cursor: pointer; }
+  .lb-x { top: calc(14px + env(safe-area-inset-top)); right: 14px; }
+  .lb-p { left: 10px; top: 50%; }
+  .lb-n { right: 10px; top: 50%; }
+  /* Abreboca: la zinnia */
+  .zinnia { position: relative; margin: 18px 0 4px; padding: 20px 20px 18px; border-radius: 18px; background: #D58D4A; color: #231A12; }
+  .zinnia .orig { margin: 0; font: 800 14px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+  .zinnia h2 { margin: 8px 0 0; font: 700 40px/1 "Fraunces", Georgia, serif; color: #231A12; }
+  .zinnia .sci { margin: 4px 0 12px; font: italic 500 16px "Fraunces", Georgia, serif; }
+  .zinnia .txt { margin: 0; font: 400 17px/1.5 var(--body); }
+  .zinnia hr { border: 0; border-top: 1.5px solid rgba(35,26,18,.3); margin: 18px 0 14px; }
+  .zinnia blockquote { margin: 0; font: italic 700 21px/1.3 "Fraunces", Georgia, serif; text-wrap: balance; }
+  .zinnia .temp { margin: 14px 0 0; font: 700 14px/1.35 var(--body); }
+  .zinnia svg { position: absolute; top: 14px; right: 14px; width: 58px; height: 58px; }
+  /* Estrategia */
+  #estrategia table { margin: 6px 0 14px; }
+  ol.claves { margin: 0; padding-left: 1.4em; }
+  ol.claves li { padding: 6px 0; font-size: 15px; }
+  ol.claves li::marker { font: 800 17px var(--display); color: var(--flower); }
+  ol.claves b { font-family: var(--round); font-weight: 600; color: var(--forest); }
+  h3.sub { font: 600 17px var(--round); color: var(--forest); margin: 18px 0 2px; }
+  h3.sub + p { margin: 0 0 4px; }
+  ul.tips { margin: 0; padding-left: 1.2em; }
+  ul.tips li { padding: 4px 0; font-size: 15px; }
+  ul.tips li::marker { color: var(--flower); }
+  /* Tablas */
+  .two { display: grid; gap: 26px; }
+  @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 4px; text-align: center; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  td:first-child, th:first-child { text-align: left; }
+  .mine { background: var(--flower-soft); font-weight: 700; }
+
+  section:last-child { padding-bottom: 26px; }
+  details.help summary { cursor: pointer; font: 600 17px var(--round); color: var(--forest); }
+  details.help p { font-size: 14px; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 calc(30px + env(safe-area-inset-bottom)); display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); }
+  footer img { width: 44px; height: 44px; border-radius: 11px; }
+  footer span { font: 600 15px var(--round); color: var(--forest); }
+  .err { color: var(--hi); }
+  @media (prefers-reduced-motion: no-preference) {
+    .ridge .trail { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 1.4s .2s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <svg class="lockup" viewBox="6 16 498 132" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Cumbre Feliz"><defs><linearGradient id="cfl-g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C2410C"/><stop offset="0.45" stop-color="#F0702D"/><stop offset="1" stop-color="#FBC9A0"/></linearGradient><path id="cfl-p" d="M0,-5 C-9,-13 -13,-33 -7,-43 C-3,-48 3,-48 7,-43 C13,-33 9,-13 0,-5 Z" fill="url(#cfl-g)"/></defs><g transform="translate(-0.71,8.65) scale(0.85)"><circle cx="141" cy="35" r="11" fill="#F2B90F"/><path d="M141,19.5 L141,15 M148.75,21.58 L151,17.68 M133.25,21.58 L131,17.68 M154.42,27.25 L158.32,25 M127.58,27.25 L123.68,25" stroke="#F2B90F" stroke-width="3.3"/><path d="M98,80 L106,80 C109,80 111,71 116,67.6 C119,65.4 122.5,64 126,64 C130,64 134,66 136.6,68.4 C138.6,70.3 139.6,72.6 140.6,72.6 C141.8,72.6 142.6,67 145.6,61.6 C149,55.6 154,50 161,50 C168,50 173,54 177,58.6 C181,63.4 185,70 189,78.4" stroke="var(--logo-azul)" stroke-width="3.2"/><path d="M74.8,90.7 A34,34 0 1 0 74.8,141.3 M94,152 L94,90 L108,90 C116,90 120,74 126,74 C132,74 134,84 140,84 C148,84 154,60 162,60 C170,60 176,78 184,90 M94,120 L118,120" stroke="currentColor" stroke-width="11"/><path d="M126,68.5 C126,64.5 125.8,61.2 125.5,58.3" stroke="#5E8E6A" stroke-width="1.3"/><g transform="translate(125.5,52) scale(0.13)"><use href="#cfl-p"/><use href="#cfl-p" transform="rotate(51.43)"/><use href="#cfl-p" transform="rotate(102.86)"/><use href="#cfl-p" transform="rotate(154.29)"/><use href="#cfl-p" transform="rotate(205.71)"/><use href="#cfl-p" transform="rotate(257.14)"/><use href="#cfl-p" transform="rotate(308.57)"/><circle r="11" fill="#7C2D12" opacity="0.3"/><circle r="7.5" fill="#E9D98A"/><circle r="3.2" fill="#8FA94C"/></g></g><path d="M182,44 L182,118" stroke="currentColor" stroke-width="1.2" opacity="var(--logo-div)"/><path d="M202,109.8 L299,109.8 M401,109.8 L497,109.8" stroke="var(--logo-linea)" stroke-width="1.2"/><path d="M310.47 111.19V110.18H312.02Q312.82 110.18 313.21 109.86Q313.61 109.54 313.61 108.81Q313.61 108.16 313.24 107.83Q312.87 107.5 312.1 107.5H310.47V106.5H312.13Q312.77 106.5 313.28 106.65Q313.8 106.8 314.16 107.09Q314.52 107.38 314.7 107.82Q314.89 108.27 314.89 108.85Q314.89 109.61 314.54 110.13Q314.2 110.65 313.52 110.92Q312.85 111.19 311.85 111.19ZM309.63 113.1V106.5H310.9V113.1ZM320.2 113.1V106.5H322.76Q323.28 106.5 323.71 106.58Q324.15 106.67 324.48 106.83Q324.82 106.99 325.05 107.22Q325.28 107.46 325.4 107.76Q325.52 108.07 325.52 108.44Q325.52 108.79 325.41 109.07Q325.3 109.36 325.08 109.57Q324.87 109.78 324.55 109.91Q324.23 110.05 323.8 110.11V110.24Q324.26 110.3 324.55 110.47Q324.84 110.64 325.02 110.94Q325.2 111.24 325.33 111.7L325.74 113.1H324.35L324.03 111.82Q323.94 111.41 323.75 111.17Q323.57 110.94 323.29 110.84Q323.01 110.74 322.61 110.74H321.47V113.1ZM321.47 109.77H322.67Q323.42 109.77 323.81 109.49Q324.21 109.21 324.21 108.63Q324.21 108.05 323.83 107.77Q323.46 107.49 322.69 107.49H321.47ZM333.92 113.23Q333.2 113.23 332.63 113Q332.07 112.77 331.67 112.33Q331.28 111.9 331.07 111.27Q330.87 110.64 330.87 109.83Q330.87 108.66 331.27 107.89Q331.67 107.13 332.37 106.75Q333.07 106.37 333.95 106.37Q334.64 106.37 335.2 106.59Q335.76 106.82 336.16 107.25Q336.56 107.69 336.78 108.33Q337 108.98 337 109.81Q337 110.64 336.78 111.28Q336.57 111.91 336.17 112.34Q335.77 112.78 335.2 113Q334.63 113.23 333.92 113.23ZM333.95 112.21Q334.51 112.21 334.9 111.94Q335.29 111.66 335.5 111.14Q335.7 110.62 335.7 109.87Q335.7 109.1 335.49 108.55Q335.28 108 334.88 107.72Q334.49 107.43 333.92 107.43Q333.37 107.43 332.98 107.7Q332.58 107.98 332.37 108.51Q332.16 109.05 332.16 109.82Q332.16 110.4 332.28 110.84Q332.4 111.29 332.62 111.59Q332.85 111.89 333.18 112.05Q333.52 112.21 333.95 112.21ZM343.89 113.1V111.02L341.5 106.5H343L344.5 109.85H344.56L346.05 106.5H347.55L345.16 111.01V113.1ZM352.61 113.1V106.5H353.88V113.1ZM353.43 113.1V112.06H357.56V113.1ZM353.43 110.23V109.27H357.06V110.23ZM353.43 107.54V106.5H357.54V107.54ZM365.73 113.23Q364.98 113.23 364.39 113.01Q363.8 112.8 363.38 112.38Q362.97 111.95 362.75 111.32Q362.54 110.7 362.54 109.88Q362.54 109.04 362.76 108.39Q362.98 107.74 363.39 107.28Q363.81 106.83 364.38 106.6Q364.95 106.37 365.65 106.37Q366.19 106.37 366.64 106.51Q367.1 106.65 367.44 106.92Q367.78 107.19 367.97 107.58Q368.16 107.97 368.17 108.45L366.99 108.77Q366.99 108.31 366.8 108.01Q366.6 107.72 366.29 107.57Q365.97 107.42 365.61 107.42Q365.29 107.42 364.98 107.55Q364.66 107.68 364.41 107.96Q364.16 108.24 364.01 108.69Q363.86 109.15 363.86 109.81Q363.86 110.65 364.11 111.17Q364.35 111.69 364.79 111.94Q365.22 112.18 365.77 112.18Q366.33 112.18 366.66 111.95Q366.99 111.73 367.14 111.36Q367.29 110.99 367.31 110.55L368.42 110.74Q368.41 111.26 368.26 111.71Q368.11 112.17 367.79 112.51Q367.47 112.85 366.96 113.04Q366.45 113.23 365.73 113.23ZM375.1 113.1V106.5H376.37V113.1ZM373.13 107.57V106.5H378.34V107.57ZM386.13 113.23Q385.41 113.23 384.85 113Q384.28 112.77 383.88 112.33Q383.49 111.9 383.29 111.27Q383.08 110.64 383.08 109.83Q383.08 108.66 383.48 107.89Q383.88 107.13 384.58 106.75Q385.28 106.37 386.16 106.37Q386.85 106.37 387.41 106.59Q387.97 106.82 388.37 107.25Q388.77 107.69 388.99 108.33Q389.21 108.98 389.21 109.81Q389.21 110.64 389 111.28Q388.78 111.91 388.38 112.34Q387.98 112.78 387.41 113Q386.84 113.23 386.13 113.23ZM386.16 112.21Q386.72 112.21 387.11 111.94Q387.5 111.66 387.71 111.14Q387.91 110.62 387.91 109.87Q387.91 109.1 387.7 108.55Q387.49 108 387.1 107.72Q386.7 107.43 386.13 107.43Q385.58 107.43 385.19 107.7Q384.79 107.98 384.58 108.51Q384.37 109.05 384.37 109.82Q384.37 110.4 384.49 110.84Q384.61 111.29 384.84 111.59Q385.06 111.89 385.39 112.05Q385.73 112.21 386.16 112.21Z" fill="currentColor" stroke="none"/><g transform="translate(197,42.1) scale(0.495)"><path d="M59.3,34.32 A28,35.25 0 1 0 59.3,84.18 M75.5,55.5 L75.5,77.5 A17,17 0 0 0 109.5,77.5 M109.5,55.5 L109.5,94.5 M130,94.5 L130,74 C130,66 140,52 143.5,52 C147,52 157,66 157,74 L157,94.5 M157,74 C157,64 171,40 175,40 C179,40 191,62 191,72 L191,94.5 M211.5,22 L211.5,94.5 M271.5,57 L271.5,94.5 M271.5,73 C274,61 284,55 293,56.5 C299,57.5 301,62.5 296.5,64.5 M317.5,75 L356.5,75 A19.5,19.5 0 1 0 350.8,88.8 M405,94.5 L405,24 L433,24 M405,57 L427,57 M448,75 L487,75 A19.5,19.5 0 1 0 481.3,88.8 M510.5,22 L510.5,84 C510.5,92 514.5,95.5 521.5,94.5 C528.5,93.5 534.5,86 538,76 M538,60 L538,94.5 M558.5,55.5 L593.5,55.5 L558.5,94.5 L586.5,94.5 C596.5,94.5 601.5,99 603.5,107" stroke="currentColor" stroke-width="11"/><circle cx="231" cy="75" r="19.5" stroke="currentColor" stroke-width="11"/><g transform="translate(538,40) scale(0.22)"><use href="#cfl-p"/><use href="#cfl-p" transform="rotate(51.43)"/><use href="#cfl-p" transform="rotate(102.86)"/><use href="#cfl-p" transform="rotate(154.29)"/><use href="#cfl-p" transform="rotate(205.71)"/><use href="#cfl-p" transform="rotate(257.14)"/><use href="#cfl-p" transform="rotate(308.57)"/><circle r="11" fill="#7C2D12" opacity="0.3"/><circle r="7.5" fill="#E9D98A"/><circle r="3.2" fill="#8FA94C"/></g></g></svg>
+    <h1>Rumbo a 1:58</h1>
+    <p class="lead">El camino de Zinnia al 21K del CAF</p>
+    <p class="meta" id="meta">Cargando el plan…</p>
+    <div class="ridge" id="ridge"></div>
+    <p class="meta small">Cada cerro es una semana del plan: más alto, más km. La cumbre es el 21K del CAF.</p>
+  </div>
+</header>
+<main class="wrap">
+  <article class="zinnia" aria-label="Zinnia">
+    <p class="orig">Origen: México</p>
+    <svg viewBox="-48 -48 96 96" aria-hidden="true" id="zinnia-flor"></svg>
+    <h2>Zinnia</h2>
+    <p class="sci">Zinnia</p>
+    <p class="txt">La primera flor que la NASA cultivó de semilla a flor en el espacio, en 2016. Casi muere, y floreció. Crece en 60 a 80 días, como una temporada.</p>
+    <hr>
+    <blockquote>“Estuvo a punto de rendirse, y floreció donde nadie había florecido.”</blockquote>
+    <p class="temp" id="zinnia-temp"></p>
+  </article>
+  <div class="today" id="today"><h2>Hoy</h2><p class="muted">Leyendo el Excel…</p></div>
+  <div id="trip"></div>
+  <section id="week"></section>
+  <section id="progress"></section>
+  <section id="estrategia"></section>
+  <section id="mejorar"></section>
+  <section id="racewrap"><div class="race" id="race"></div></section>
+  <section id="razones"></section>
+  <section id="galeria"></section>
+  <section class="two">
+    <div><h2>Ritmos</h2><table id="paces"></table></div>
+    <div><h2>Zonas de FC</h2><table id="zones"></table><p class="extra" id="zonenote"></p></div>
+  </section>
+</main>
+<footer class="wrap"><img src="icon.svg" alt="Logo de Cumbre Feliz"><span>Plan Zinnia Mariana · Medio Maratón CAF 2027</span></footer>
+
+<script>
+window.renderExtra = function (M, f) {
+  var el = document.getElementById("estrategia");
+  if (!el || !M.race) { if (el) el.style.display = "none"; return; }
+  var rc = M.race, inp = rc.inp, D = M.cfg.dist;
+  var t = function (km) { return Math.min(km, 5) * inp.p1 + Math.max(km - 5, 0) * inp.p2 + Math.max(km - 15, 0) * inp.heat; };
+  var tt = function (x) { return x < 3600 ? f.mss(x) : f.hms(x); };
+  var tw = (M.days.filter(function (d) { return d.code === "TEST"; })[0] || {}).week;
+  var h = "<h2>Estrategia de carrera para Zinnia Mariana</h2>";
+  h += '<p class="muted">Meta ' + f.hm2(M.cfg.goal) + ' con parcial negativo: 5 km de salida controlada y después ritmo constante. Sin calor, llegas en ' + f.hms(t(D)) + ".</p>";
+  h += "<table><tr><th>Tramo</th><th>Ritmo</th><th>Pasas por</th></tr>" +
+    "<tr><td>Km 0–5</td><td><b>" + f.mss(inp.p1) + "</b></td><td>5K en " + tt(t(5)) + "</td></tr>" +
+    "<tr><td>Km 5–10</td><td><b>" + f.mss(inp.p2) + "</b></td><td>10K en " + tt(t(10)) + "</td></tr>" +
+    "<tr><td>Km 10–15</td><td><b>" + f.mss(inp.p2) + "</b></td><td>15K en " + tt(t(15)) + "</td></tr>" +
+    "<tr><td>Km 15–21,1</td><td><b>" + f.mss(inp.p2 + inp.heat) + "</b> o más rápido</td><td>Meta en " + f.hms(t(D)) + "</td></tr></table>";
+  var c = M.cfg;
+  if (c.best21 || c.best10) {
+    h += '<h3 class="sub">De dónde sales</h3><p class="muted small">' +
+      (c.best21 ? "Tu mejor 21K: <b>" + f.hms(c.best21) + "</b> (Ruta Plazas). " : "") +
+      (c.best10 ? "Tu 10K de <b>" + tt(c.best10) + "</b> ya equivale a un 21K de <b>" + f.hms(c.pred21) + "</b>. " : "") +
+      "Para " + f.hm2(c.goal) + " necesitas un 10K de <b>" + tt(M.pace.goal.t10) + "</b>: " + (tw ? "el test de la semana " + tw : "el test 10K") + " te dice si vas en línea. Si sale más lento, ajusta la meta en la hoja Config.</p>";
+  }
+  el.innerHTML = h;
+  window.renderMejorar(M, f);
+};
+
+window.renderMejorar = function (M, f) {
+  var el = document.getElementById("mejorar");
+  if (!el) return;
+  var g = M.pace.goal, z4 = M.zones[3];
+  var bloques = [
+    ["Velocidad en llano", "Tu base de trail ya te da motor y piernas fuertes. Lo que más suma para bajar de 2:06 a " + f.hm2(M.cfg.goal) + " es acostumbrar las piernas a ir rápido en asfalto, donde no hay subidas que te frenen.", [
+      "Respeta las series de martes y jueves: ritmo 5K " + f.mss(g.k5) + ", ritmo 10K " + f.mss(g.k10) + ".",
+      "Pasos cortos y rápidos: en llano rinde más la cadencia que la zancada larga de la bajada.",
+      "Las rectas de 80 m de los sábados: sueltas, rápidas y con buena técnica.",
+      "Los fondos largos, en asfalto: el CAF es de ruta y la pisada cambia."]],
+    ["Umbral: aguantar el ritmo", "Es el ritmo más rápido que sostienes cerca de una hora. Para ti, unos " + f.mss(g.tempo) + "/km, con la FC en zona 4 (" + z4.lo + "–" + z4.hi + " lpm).", [
+      "Tempo: 20–25′ seguidos a " + f.mss(g.tempo) + ".",
+      "Flotantes: 4 × (1 km a " + f.mss(g.k10) + " + 1 km a " + f.mss(g.rp) + "), sin parar.",
+      "Rodajes en zona 2 de verdad: no conviertas los días fáciles en zona 3."]],
+    ["Ritmo de carrera", "El ritmo 21K (" + f.mss(g.rp) + "/km) tiene que sentirse conocido el día del CAF.", [
+      "Programa una alerta de ritmo en el reloj entre " + f.mss(M.pace.slow.rp) + " y " + f.mss(M.pace.fast.rp) + ".",
+      "En los fondos con final a ritmo 21K, ese tramo va con la misma ropa, gel y desayuno del día.",
+      "Gym 3 días como en el plan; en las 2 últimas semanas, más liviano y sin llegar al fallo."]]
+  ];
+  var h = "<h2>Para mejorar</h2>";
+  bloques.forEach(function (b) {
+    h += '<h3 class="sub">' + f.esc(b[0]) + '</h3><p class="muted small">' + f.esc(b[1]) + '</p><ul class="tips">' + b[2].map(function (t) { return "<li>" + f.esc(t) + "</li>"; }).join("") + "</ul>";
+  });
+  el.innerHTML = h;
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const FILE = "CAF2027_plan_Zinnia_Mariana_21K.xlsx";
+  const DAY = 864e5;
+  const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+  const RITMO = { SUAVE: "suave", CC: "cc", LARGO: "cc", "LARGO-RP": "rp", "LARGO-PROG": "rp", PROG: "tempo",
+    RP: "rp", TEMPO: "tempo", FARTLEK: "k5", "S-21K": "rp", "S-10K": "k10", "S-5K": "k5",
+    TEST: "k10", CUESTAS: "cc", R21K: "rp", CARRERA: "rp" };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function num(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return v;
+    const n = parseFloat(String(v).replace(",", "."));
+    return isNaN(n) ? null : n;
+  }
+  // Excel time (fraction of day) or "h:mm:ss" text -> seconds
+  function secs(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return Math.round(v * 86400);
+    const parts = String(v).trim().split(":").map(Number);
+    if (parts.some(isNaN)) return null;
+    while (parts.length < 3) parts.unshift(0);
+    return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  }
+  const serialToUTC = (s) => Date.UTC(1899, 11, 30) + Math.round(s) * DAY;
+  function mss(sec) {
+    if (sec == null || !isFinite(sec)) return "–";
+    sec = Math.round(sec);
+    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  }
+  function hms(sec) {
+    if (sec == null) return "–";
+    sec = Math.round(sec);
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+  const hm2 = (t) => Math.floor(t / 3600) + ":" + String(Math.floor((t % 3600) / 60)).padStart(2, "0");
+  const fmtKm = (k) => (k == null ? "–" : (Math.round(k * 10) / 10).toLocaleString("es-VE"));
+  const fdate = (utc) => { const d = new Date(utc); return String(d.getUTCDate()).padStart(2, "0") + "/" + String(d.getUTCMonth() + 1).padStart(2, "0"); };
+
+  async function load() {
+    const res = await fetch(FILE + "?v=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("No encontré " + FILE + " (" + res.status + ")");
+    const wb = XLSX.read(await res.arrayBuffer(), { type: "array" });
+    return { wb, modified: res.headers.get("last-modified") };
+  }
+
+  function model(wb) {
+    const P = wb.Sheets["Plan y registro"], C = wb.Sheets["Config"];
+    if (!P || !C) throw new Error("El Excel no tiene las hojas «Plan y registro» y «Config».");
+    const v = (ws, a) => (ws[a] ? ws[a].v : null);
+    const cfg = {
+      race: serialToUTC(num(v(C, "C5"))),
+      goal: secs(v(C, "C6")),
+      dist: num(v(C, "C7")) || 21.0975,
+      fcmax: num(v(C, "C8")),
+      fcrest: num(v(C, "C9")),
+      method: String(v(C, "C10") || "% FC máx"),
+      best21: secs(v(C, "C14")), best10: secs(v(C, "C15")),
+      offCC: secs(v(C, "C19")), offSuave: secs(v(C, "C20")), offTempo: secs(v(C, "C21")),
+      riegel: num(v(C, "C22")) || 1.06,
+      slow: secs(v(C, "C26")) || 2 * 3600 + 3 * 60,
+      fast: secs(v(C, "E26")) || 3600 + 55 * 60,
+    };
+    cfg.pred21 = cfg.best10 ? cfg.best10 * Math.pow(cfg.dist / 10, cfg.riegel) : null;
+    // número de días del plan: filas con día de la semana en «Plan y registro»
+    let nd = 0;
+    while (nd < 140 && v(P, "C" + (5 + nd))) nd++;
+    cfg.ndays = nd; cfg.nweeks = Math.round(nd / 7);
+    cfg.start = cfg.race - (nd - 1) * DAY;
+    // zonas
+    const karv = /karvonen/i.test(cfg.method);
+    const bpm = (pct) => Math.round(karv ? cfg.fcrest + pct * (cfg.fcmax - cfg.fcrest) : pct * cfg.fcmax);
+    const zones = [];
+    for (let i = 0; i < 5; i++) zones.push({ z: "Z" + (i + 1), lo: bpm(num(v(C, "C" + (38 + i)))), pctLo: num(v(C, "C" + (38 + i))), pctHi: num(v(C, "D" + (38 + i))) });
+    zones.forEach((z, i) => { z.hi = i < 4 ? zones[i + 1].lo - 1 : bpm(z.pctHi); });
+    const zoneOf = (hr) => { let n = 1; for (let i = 1; i < 5; i++) if (hr >= zones[i].lo) n = i + 1; return n; };
+    // ritmos
+    function paces(T) {
+      const D = cfg.dist, e = cfg.riegel, rp = T / D;
+      return { T, rp, cc: rp + cfg.offCC, suave: rp + cfg.offSuave, tempo: rp - cfg.offTempo,
+        k10: (T * Math.pow(10 / D, e)) / 10, k5: (T * Math.pow(5 / D, e)) / 5,
+        t10: T * Math.pow(10 / D, e), t5: T * Math.pow(5 / D, e) };
+    }
+    const pace = { slow: paces(cfg.slow), goal: paces(cfg.goal), fast: paces(cfg.fast) };
+    // tipos (zonas y control vienen del Excel)
+    const tipos = {};
+    for (let r = 46; r <= 80; r++) {
+      const code = v(C, "B" + r);
+      if (!code || /^CÓMO|^EJEMPLO/i.test(String(code))) { if (r > 50 && !code) break; continue; }
+      tipos[code] = { name: v(C, "C" + r) || code, zmin: num(v(C, "G" + r)), zmax: num(v(C, "H" + r)), ctrl: v(C, "I" + r) || "", what: v(C, "L" + r) || "" };
+    }
+    // días
+    const days = [];
+    for (let i = 0; i < cfg.ndays; i++) {
+      const r = 5 + i, code = v(P, "E" + r) || "";
+      const t = tipos[code] || { name: code, zmin: null };
+      const key = RITMO[code];
+      const real = {
+        km: num(v(P, "M" + r)), time: secs(v(P, "N" + r)), fcm: num(v(P, "P" + r)), fcx: num(v(P, "Q" + r)),
+        elev: num(v(P, "T" + r)), zmin: ["U", "V", "W", "X", "Y"].map((c) => num(v(P, c + r)) || 0),
+        rpe: num(v(P, "Z" + r)), pain: num(v(P, "AA" + r)), notes: v(P, "AB" + r) || "",
+      };
+      const d = {
+        i, week: Math.floor(i / 7) + 1, dow: i % 7, date: cfg.start + i * DAY, code, tipo: t,
+        desc: v(P, "F" + r) || "", km: num(v(P, "G" + r)) || 0, extra: v(P, "L" + r) || "", fase: v(P, "D" + r) || "",
+        pace: key ? pace.goal[key] : null, range: key ? [pace.slow[key], pace.fast[key]] : null, real,
+      };
+      d.real.pace = real.km && real.time ? real.time / real.km : null;
+      d.ctrl = null;
+      if (t.zmin && code !== "DESC") {
+        const val = t.ctrl === "máx" ? real.fcx : real.fcm;
+        if (val) { const zn = zoneOf(val); d.ctrl = zn < t.zmin ? "lo" : zn > t.zmax ? "hi" : "ok"; }
+        d.target = t.ctrl === "máx" ? "≥ Z" + t.zmin + " · FC máx ≥ " + zones[t.zmin - 1].lo
+          : "Z" + t.zmin + (t.zmax > t.zmin ? "–Z" + t.zmax : "") + " · FC media " + zones[t.zmin - 1].lo + "–" + zones[t.zmax - 1].hi;
+      }
+      days.push(d);
+    }
+    // día de carrera
+    const R = wb.Sheets["Carrera CAF"];
+    let race = null;
+    if (R) {
+      const rv = (a) => (R[a] ? R[a].v : null);
+      const inp = { start: secs(rv("D5")) || 6 * 3600 + 5 * 60, slow: secs(rv("D7")) || 0, heat: secs(rv("D8")) || 0,
+        cGel: num(rv("D9")) || 0, naGel: num(rv("D10")) || 0, cafGel: num(rv("D11")) || 0,
+        cIso: num(rv("D12")) || 0, naIso: num(rv("D13")) || 0, naCap: num(rv("D14")) || 0, rec: num(rv("D15")) === 1 };
+      const rp = pace.goal.rp;
+      const p2 = inp.rec ? rp - (inp.slow * 5) / (cfg.dist - 5) : rp;
+      inp.p1 = rp + inp.slow; inp.p2 = p2;
+      const tAt = (km) => Math.min(km, 5) * (rp + inp.slow) + Math.max(km - 5, 0) * p2 + Math.max(km - 15, 0) * inp.heat;
+      const rows = [];
+      for (let r = 18; r < 80; r++) {
+        const km = num(rv("B" + r));
+        if (km == null) break;
+        const g = num(rv("G" + r)) || 0, gc = num(rv("H" + r)) || 0, iso = num(rv("I" + r)) || 0, cap = num(rv("J" + r)) || 0;
+        rows.push({ km, t: tAt(km), ruta: rv("E" + r) || "", accion: rv("F" + r) || "", g, gc, iso, cap,
+          carb: (g + gc) * inp.cGel + iso * inp.cIso, na: (g + gc) * inp.naGel + iso * inp.naIso + cap * inp.naCap, caf: gc * inp.cafGel });
+      }
+      if (rows.length) {
+        const fin = rows[rows.length - 1].t, hrs = fin / 3600, sum = (f) => rows.reduce((a, x) => a + x[f], 0);
+        race = { inp, rows, fin, carbH: sum("carb") / hrs, naH: sum("na") / hrs, caf: sum("caf") };
+      }
+    }
+    return { cfg, zones, zoneOf, pace, tipos, days, race };
+  }
+
+  const CTRL = { ok: ["b-ok", "✔ En zona"], hi: ["b-hi", "▲ FC alta"], lo: ["b-lo", "▼ FC baja"] };
+  const badge = (c) => (c ? '<span class="badge ' + CTRL[c][0] + '">' + CTRL[c][1] + "</span>" : "");
+
+  function todayUTC() { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const SEMANA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const longDate = (utc, withDow) => { const d = new Date(utc); return (withDow ? SEMANA[d.getUTCDay()] + " " : "") + d.getUTCDate() + " de " + MESES[d.getUTCMonth()]; };
+  const clock = (s) => { s = Math.round(s); return Math.floor(s / 3600) + ":" + String(Math.floor((s % 3600) / 60)).padStart(2, "0"); };
+  const NS = "http://www.w3.org/2000/svg";
+  // Marcador: una zinnia (tres capas de pétalos naranja y centro dorado)
+  const flowerSVG = (scale) => '<g transform="scale(' + scale + ')">' +
+    Array.from({ length: 14 }, (_, i) => '<ellipse cy="-27" rx="8.5" ry="15" fill="#D9480F" transform="rotate(' + (i * 360 / 14).toFixed(1) + ')"/>').join("") +
+    Array.from({ length: 14 }, (_, i) => '<ellipse cy="-20" rx="7.5" ry="12" fill="#F0702D" transform="rotate(' + (i * 360 / 14 + 360 / 28).toFixed(1) + ')"/>').join("") +
+    Array.from({ length: 10 }, (_, i) => '<ellipse cy="-13" rx="6" ry="8.5" fill="#F9A15E" transform="rotate(' + (i * 36) + ')"/>').join("") +
+    '<circle r="9" fill="#F2B90F"/><circle r="9" fill="none" stroke="#8A4B08" stroke-width="2.4" stroke-dasharray="1.6 2.2"/><circle r="3.6" fill="#8A4B08"/></g>';
+
+  // Cordillera: cada cerro es una semana (alto = km del plan); la última cumbre es el CAF.
+  function drawRidge(M, idx, weeks, trip) {
+    const { cfg } = M;
+    const W = 360, base = 118, xs = 12, xe = 336;
+    const N = cfg.ndays, NW = cfg.nweeks;
+    const xDay = (i) => xs + (i / (N - 1)) * (xe - xs);
+    const ks = weeks.slice(0, NW - 1).map((w) => w.plan), maxKm = Math.max(...ks), minKm = Math.min(...ks);
+    const peakY = (km) => base - 30 - ((km - minKm) / ((maxKm - minKm) || 1)) * 34;
+    const pts = [[xs, base - 4]];
+    for (let k = 1; k <= NW - 1; k++) {
+      const py = peakY(weeks[k - 1].plan);
+      if (k > 1) pts.push([xDay((k - 1) * 7 - 0.5), Math.max(py, peakY(weeks[k - 2].plan)) + 8]);
+      pts.push([xDay(k * 7 - 4), py]);
+    }
+    pts.push([xDay(N - 7.5), peakY(weeks[NW - 2].plan) + 16]);
+    pts.push([xe, 24]);
+    let d = "M" + pts[0][0] + "," + pts[0][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += " C" + c1.map((v) => v.toFixed(1)).join(",") + " " + c2.map((v) => v.toFixed(1)).join(",") + " " + p2.map((v) => v.toFixed(1)).join(",");
+    }
+    const left = Math.max(0, Math.round((cfg.race - todayUTC()) / DAY));
+    const inPlan = idx >= 0 && idx <= N - 1;
+    const mx = xDay(Math.min(N - 1, Math.max(0, idx)));
+    let s = '<svg viewBox="0 0 ' + W + ' 150" role="img" aria-label="Cordillera del plan: cada cerro es una semana y la última cumbre es el 21K del CAF. Faltan ' + left + ' días.">';
+    s += '<defs><clipPath id="walked"><rect x="0" y="0" width="' + (inPlan ? mx : idx > N - 1 ? W : 0) + '" height="150"/></clipPath></defs>';
+    // sol en la cumbre
+    s += '<g transform="translate(' + xe + ',12)"><circle r="7" fill="var(--sun)"/>' + [0, 1, 2, 3, 4].map((i) => { const a = (-150 + i * 30) * Math.PI / 180; return '<line x1="' + (Math.cos(a) * 10).toFixed(1) + '" y1="' + (Math.sin(a) * 10).toFixed(1) + '" x2="' + (Math.cos(a) * 13).toFixed(1) + '" y2="' + (Math.sin(a) * 13).toFixed(1) + '" stroke="var(--sun)" stroke-width="2.2" stroke-linecap="round"/>'; }).join("") + "</g>";
+    s += '<path d="' + d + '" fill="none" stroke="var(--ridge)" stroke-width="3" stroke-linecap="round" opacity=".55"/>';
+    s += '<path class="trail" id="trail" d="' + d + '" fill="none" stroke="var(--forest)" stroke-width="5" stroke-linecap="round" clip-path="url(#walked)"/>';
+    if (trip) {
+      const a = xDay(trip.from), b = xDay(trip.to);
+      s += '<path d="M' + a + "," + (base + 10) + " v-4 H" + b + ' v4" fill="none" stroke="var(--flower)" stroke-width="1.5" stroke-linecap="round"/>';
+      s += '<text class="az" x="' + ((a + b) / 2) + '" y="' + (base + 23) + '" text-anchor="middle">La Azulita</text>';
+    }
+    s += '<text class="lbl" x="' + xs + '" y="' + (base + 23) + '">' + fdate(cfg.start) + '</text>';
+    s += '<text class="lbl" x="' + xe + '" y="' + (base + 23) + '" text-anchor="end">CAF ' + fdate(cfg.race) + "</text>";
+    s += '<g id="here"></g></svg>';
+    $("ridge").innerHTML = s;
+    // marcador «hoy» sobre la línea
+    const path = $("trail"), here = $("here");
+    const len = path.getTotalLength();
+    path.style.setProperty("--len", len);
+    if (!inPlan) return;
+    let lo = 0, hi = len;
+    for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (path.getPointAtLength(m).x < mx) lo = m; else hi = m; }
+    const pt = path.getPointAtLength(lo);
+    const lx = Math.min(W - 150, Math.max(0, pt.x - 12));
+    here.innerHTML = '<line x1="' + pt.x.toFixed(1) + '" y1="22" x2="' + pt.x.toFixed(1) + '" y2="' + (pt.y - 10).toFixed(1) + '" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"/>' +
+      '<text class="hoy" x="' + lx.toFixed(1) + '" y="14">Hoy faltan ' + left + " días</text>" +
+      '<g transform="translate(' + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ')"><circle r="11" fill="var(--band)"/>' + flowerSVG(0.25) + "</g>";
+  }
+
+  function render(M, modified) {
+    const { cfg, days, pace, zones } = M;
+    const t0 = todayUTC();
+    const idx = Math.round((t0 - cfg.start) / DAY);
+    const NW = cfg.nweeks, N = cfg.ndays;
+    const curWeek = idx < 0 ? 1 : Math.min(NW, Math.floor(idx / 7) + 1);
+    const weeks = [];
+    for (let k = 1; k <= NW; k++) {
+      const wd = days.filter((x) => x.week === k);
+      weeks.push({ k, plan: wd.reduce((a, x) => a + x.km, 0), real: wd.reduce((a, x) => a + (x.real.km || 0), 0) });
+    }
+    const where = (d) => (/La Azulita/.test(d.extra) ? "La Azulita" : "");
+    const tripDays = days.filter((d) => where(d));
+    const trip = tripDays.length ? { from: tripDays[0].i, to: tripDays[tripDays.length - 1].i } : null;
+
+    $("meta").textContent = longDate(cfg.race).replace(/^(\d+)/, "$1") + " de " + new Date(cfg.race).getUTCFullYear() + " · 21K en Caracas. Meta: " + hm2(cfg.goal) + ".";
+    drawRidge(M, idx, weeks, trip);
+
+    // Hoy
+    const td = idx >= 0 && idx < N ? days[idx] : null;
+    let h = '<svg class="flower" viewBox="-24 -24 48 48" aria-hidden="true">' + flowerSVG(0.45) + "</svg>";
+    h += "<h2>Hoy, " + longDate(t0, true) + "</h2>";
+    if (!td) h += '<p class="muted">' + (idx < 0 ? "El plan empieza el lunes " + longDate(cfg.start) + "." : "Plan completado. ¡Felicidades por tu 21K!") + "</p>";
+    else {
+      h += '<span class="pill">' + esc(td.code === "DESC" ? "Descanso" : td.tipo.name) + "</span>" + (where(td) ? '<span class="pill where">📍 La Azulita</span>' : "");
+      h += '<p class="desc">' + esc(td.desc === "Descanso" ? "Día sin correr" : td.desc) + "</p>";
+      if (td.code !== "DESC") {
+        h += '<div class="nums"><div><small>Km</small><b>' + fmtKm(td.km) + "</b></div>" +
+          "<div><small>Ritmo clave</small><b>" + mss(td.pace) + "</b><em>" + (td.range ? mss(td.range[0]) + " ↔ " + mss(td.range[1]) : "") + "</em></div>" +
+          "<div><small>FC objetivo</small><b>" + (td.target ? esc(td.target.split(" · ")[0]) : "–") + "</b><em>" + (td.target ? esc(td.target.split(" · ")[1]) : "") + "</em></div></div>";
+      }
+      const ex = td.extra.replace(/^📍 La Azulita( · )?/, "");
+      if (ex) h += '<p class="extra">' + esc(ex) + "</p>";
+      if (td.real.km) {
+        h += '<div class="done"><div class="nums"><div><small>Km real</small><b>' + fmtKm(td.real.km) + "</b></div>" +
+          "<div><small>Ritmo real</small><b>" + mss(td.real.pace) + "</b><em>" + hms(td.real.time) + "</em></div>" +
+          "<div><small>FC media</small><b>" + (td.real.fcm || "–") + "</b><em>máx " + (td.real.fcx || "–") + "</em></div></div>" +
+          '<p class="extra">' + badge(td.ctrl) + (td.real.notes ? " " + esc(td.real.notes) : "") + "</p></div>";
+      }
+    }
+    $("today").innerHTML = h;
+
+    // La Azulita
+    if (trip && t0 <= days[trip.to].date) {
+      const now = idx >= trip.from && idx <= trip.to;
+      $("trip").innerHTML = '<div class="trip"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="30" cy="11" r="6" fill="var(--sun)"/><path d="M3,36 C9,36 11,25 17,25 C22,25 23,31 26,31 C30,31 32,18 37,18 C40,18 42,24 43,27" fill="none" stroke="var(--forest)" stroke-width="3.2" stroke-linecap="round"/></svg>' +
+        "<div><b>" + (now ? "Estás en La Azulita hasta el " + longDate(days[trip.to].date) : "Del " + longDate(days[trip.from].date) + " al " + longDate(days[trip.to].date) + " entrenas en La Azulita") + "</b>" +
+        "<p>Series y test en la pista. Fondos por esfuerzo en la carretera: en las subidas manda la FC, no el ritmo. Fuerza sin máquinas y bici de ruta para descargar las piernas.</p></div></div>";
+    } else $("trip").innerHTML = "";
+
+    // Semana
+    let sel = curWeek;
+    function renderWeek() {
+      const wd = days.filter((x) => x.week === sel);
+      const plan = wd.reduce((a, x) => a + x.km, 0), real = wd.reduce((a, x) => a + (x.real.km || 0), 0);
+      let w = "<h2>Semana " + sel + " de " + NW + " · " + esc(wd[0].fase) + "</h2>";
+      w += '<div class="chips" role="group" aria-label="Elegir semana">';
+      for (let k = 1; k <= NW; k++) w += '<button type="button" data-w="' + k + '" aria-pressed="' + (k === sel) + '"' + (k === curWeek ? ' class="now"' : "") + ">S" + k + "</button>";
+      w += "</div>";
+      const a0 = new Date(wd[0].date), a6 = new Date(wd[6].date);
+      const span = a0.getUTCMonth() === a6.getUTCMonth() ? a0.getUTCDate() + " – " + longDate(wd[6].date) : longDate(wd[0].date) + " – " + longDate(wd[6].date);
+      w += '<div class="weekhead"><b>' + span + "</b><span>" + fmtKm(real) + " <small>de " + fmtKm(plan) + " km</small></span></div>";
+      w += '<div class="bar"><i style="width:' + Math.min(100, plan ? (100 * real) / plan : 0) + '%"></i></div>';
+      wd.forEach((d) => {
+        const isToday = d.i === idx;
+        const st = d.code === "DESC" ? "" : d.real.km ? (d.ctrl ? badge(d.ctrl) : '<span class="badge b-ok">✔ hecho</span>') : d.date < t0 ? '<span class="muted small">sin registro</span>' : '<span class="muted small">pendiente</span>';
+        const name = d.code === "DESC" ? "Descanso" : d.tipo.name;
+        const sub = d.desc === "Descanso" ? "" : d.desc;
+        w += '<details class="day' + (isToday ? " is-today" : "") + '"' + (isToday ? " open" : "") + "><summary>" +
+          '<div class="d"><b>' + DIAS[d.dow] + "</b><small>" + fdate(d.date) + "</small></div>" +
+          '<div><div class="s1">' + esc(name) + (where(d) ? ' <span class="tag">📍 La Azulita</span>' : "") + '</div><div class="s2">' + esc(sub) + "</div></div>" +
+          '<div class="kmc">' + (d.code === "DESC" ? '<span class="muted">—</span>' : (d.real.km ? "<b>" + fmtKm(d.real.km) + "</b> / " : "<b>" + fmtKm(d.km) + "</b> km")) + '<span class="st">' + st + "</span></div>" +
+          '</summary><div class="det">';
+        if (d.code !== "DESC" && d.range) w += "<p>Ritmo clave <strong>" + mss(d.pace) + "</strong> (" + mss(d.range[0]) + " ↔ " + mss(d.range[1]) + ")</p>";
+        if (d.target) w += "<p>FC objetivo <strong>" + esc(d.target) + "</strong></p>";
+        const ex = d.extra.replace(/^📍 La Azulita( · )?/, "");
+        if (ex) w += "<p>" + esc(ex) + "</p>";
+        if (d.real.km) {
+          w += "<p>Real: <strong>" + fmtKm(d.real.km) + " km en " + hms(d.real.time) + ", " + mss(d.real.pace) + "/km</strong></p>";
+          w += "<p>FC media <strong>" + (d.real.fcm || "–") + "</strong>, máx <strong>" + (d.real.fcx || "–") + "</strong>" + (d.real.elev ? ", +" + d.real.elev + " m" : "") + (d.real.rpe ? ", RPE " + d.real.rpe : "") + (d.real.pain ? ", molestias " + d.real.pain + "/10" : "") + "</p>";
+          if (d.real.notes) w += "<p>" + esc(d.real.notes) + "</p>";
+        }
+        w += "</div></details>";
+      });
+      $("week").innerHTML = w;
+      $("week").querySelectorAll(".chips button").forEach((b) => b.addEventListener("click", () => { sel = +b.dataset.w; renderWeek(); }));
+      const on = $("week").querySelector('.chips [aria-pressed="true"]');
+      if (on && on.scrollIntoView) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.clientWidth / 2 + on.clientWidth / 2;
+    }
+    renderWeek();
+
+    // Cómo vas
+    const kmReal = days.reduce((a, d) => a + (d.real.km || 0), 0);
+    const kmPlanToDate = days.filter((d) => d.date <= t0).reduce((a, d) => a + d.km, 0);
+    let ez = 0, all = 0;
+    days.forEach((d) => { const z = d.real.zmin; ez += z[0] + z[1]; all += z[0] + z[1] + z[2] + z[3] + z[4]; });
+    let g = "<h2>Cómo vas</h2>" +
+      '<div class="tot"><div><small>Km reales</small><b>' + fmtKm(kmReal) + "</b></div><div><small>Km del plan a la fecha</small><b>" + fmtKm(kmPlanToDate) + "</b></div><div><small>Tiempo en zona fácil (Z1–Z2)</small><b>" + (all ? Math.round((100 * ez) / all) + "%" : "–") + "</b></div></div>" +
+      '<div class="legend"><span><i style="background:var(--series-1)"></i>Km del plan</span><span><i style="background:var(--series-2)"></i>Km reales</span></div>' +
+      '<div class="chart" id="chart"></div>';
+    $("progress").innerHTML = g;
+    const Wc = 340, Hc = 170, padL = 26, padB = 20, padT = 8, plotW = Wc - padL - 4, plotH = Hc - padB - padT;
+    const max = Math.ceil(Math.max(...weeks.map((x) => Math.max(x.plan, x.real))) / 10) * 10 || 10;
+    const gw = plotW / NW, bw = Math.min(12, (gw - 6) / 2);
+    const y = (v) => padT + plotH - (v / max) * plotH;
+    let svg = '<svg viewBox="0 0 ' + Wc + " " + Hc + '" role="img" aria-label="Km por semana, plan y reales">';
+    svg += '<g class="grid">';
+    for (let k = 0; k <= max; k += 10) svg += '<line x1="' + padL + '" x2="' + (Wc - 4) + '" y1="' + y(k) + '" y2="' + y(k) + '"/><text class="axis" x="' + (padL - 4) + '" y="' + (y(k) + 3) + '" text-anchor="end">' + k + "</text>";
+    svg += "</g>";
+    weeks.forEach((x, i) => {
+      const gx = padL + i * gw, cx = gx + gw / 2;
+      if (x.k === curWeek && idx >= 0 && idx < N) svg += '<rect class="cur" x="' + (gx + 1) + '" y="' + padT + '" width="' + (gw - 2) + '" height="' + plotH + '" rx="4"/>';
+      const bar = (v, xx, color) => v > 0 ? '<path fill="' + color + '" d="M' + xx + "," + (padT + plotH) + "V" + (y(v) + 3) + "q0,-3 3,-3h" + (bw - 6) + "q3,0 3,3V" + (padT + plotH) + 'Z"/>' : "";
+      svg += bar(x.plan, cx - bw - 1, "var(--series-1)") + bar(x.real, cx + 1, "var(--series-2)");
+      svg += '<text class="axis" x="' + cx + '" y="' + (Hc - 6) + '" text-anchor="middle">S' + x.k + "</text>";
+      svg += '<rect data-i="' + i + '" x="' + gx + '" y="' + padT + '" width="' + gw + '" height="' + plotH + '" fill="transparent"/>';
+    });
+    svg += "</svg>";
+    const chart = $("chart");
+    chart.innerHTML = svg + '<div class="tip" id="tip"></div>';
+    const tip = $("tip");
+    chart.querySelectorAll("rect[data-i]").forEach((r) => {
+      const show = () => {
+        const x = weeks[+r.dataset.i];
+        tip.innerHTML = "<b>S" + x.k + "</b>: plan " + fmtKm(x.plan) + " km, reales " + fmtKm(x.real) + " km";
+        const box = chart.getBoundingClientRect(), rb = r.getBoundingClientRect();
+        tip.style.left = Math.min(box.width - 95, Math.max(95, rb.left - box.left + rb.width / 2)) + "px";
+        tip.style.top = rb.top - box.top + 8 + "px";
+        tip.style.opacity = 1;
+      };
+      r.addEventListener("pointerenter", show);
+      r.addEventListener("click", show);
+      r.addEventListener("pointerleave", () => (tip.style.opacity = 0));
+    });
+
+    // Día de carrera
+    if (M.race) {
+      const rc = M.race;
+      let rh = "<h2>Día de carrera, " + longDate(cfg.race, true) + "</h2>";
+      rh += '<div class="nums"><div><small>Final estimado</small><b>' + hms(rc.fin) + "</b><em>llegas " + clock(rc.inp.start + rc.fin) + " a. m.</em></div>" +
+        "<div><small>Carbohidratos</small><b>" + Math.round(rc.carbH) + "</b><em>g por hora</em></div>" +
+        "<div><small>Sodio</small><b>" + Math.round(rc.naH) + "</b><em>mg por hora</em></div></div>";
+      rh += '<p class="extra">Sales a las ' + clock(rc.inp.start) + " a. m. Los primeros 5 km van " + (rc.inp.slow ? rc.inp.slow + " s/km más lentos" : "a tu ritmo") + (rc.inp.rec && rc.inp.slow ? " y luego recuperas ese tiempo a " + mss(rc.inp.p2) + "/km" : "") + (rc.inp.heat ? "; desde el km 15 sumas " + rc.inp.heat + " s/km por el calor" : "") + ". Cafeína en carrera: " + Math.round(rc.caf) + " mg. Bebe con sed y enfríate en cada puesto.</p>";
+      rh += "<details" + (idx >= N - 7 ? " open" : "") + "><summary>Plan km a km</summary>";
+      rc.rows.forEach((x) => {
+        const tags = [];
+        if (x.g) tags.push("Gel");
+        if (x.gc) tags.push("Gel con cafeína");
+        if (x.iso) tags.push("Isotónico");
+        if (x.cap) tags.push("Sal");
+        rh += '<div class="rk"><div class="k"><b>' + (Math.round(x.km * 10) / 10).toLocaleString("es-VE") + "</b><small>" + clock(rc.inp.start + x.t) + '</small></div><div><div class="w">' + esc(x.ruta) + '</div><div class="a">' + esc(x.accion) + "</div>" + tags.map((t) => '<span class="tg">' + t + "</span>").join("") + "</div></div>";
+      });
+      rh += "</details>";
+      $("race").innerHTML = rh;
+    } else $("racewrap").style.display = "none";
+
+    if (typeof window.renderExtra === "function") window.renderExtra(M, { mss, hms, hm2, fmtKm, clock, esc });
+
+    // Ritmos
+    const rows = [["Ritmo 21K", "rp"], ["Carrera continua", "cc"], ["Rodaje suave", "suave"], ["Tempo (umbral)", "tempo"], ["Ritmo 10K", "k10"], ["Ritmo 5K", "k5"]];
+    let pt = "<tr><th>min/km</th><th>Meta " + hm2(cfg.slow) + '</th><th class="mine">' + hms(cfg.goal) + "</th><th>Meta " + hm2(cfg.fast) + "</th></tr>";
+    rows.forEach(([n, k]) => (pt += "<tr><td>" + n + "</td><td>" + mss(pace.slow[k]) + '</td><td class="mine">' + mss(pace.goal[k]) + "</td><td>" + mss(pace.fast[k]) + "</td></tr>"));
+    const tw = (days.filter((d) => d.code === "TEST")[0] || {}).week;
+    pt += "<tr><td>Test 10K" + (tw ? " (semana " + tw + ")" : "") + "</td><td>" + hms(pace.slow.t10) + '</td><td class="mine">' + hms(pace.goal.t10) + "</td><td>" + hms(pace.fast.t10) + "</td></tr>";
+    $("paces").innerHTML = pt;
+    const zt = ["Recuperación", "Base, suave", "Aeróbico, CC", "Ritmo 21K, tempo", "Series"];
+    let z = "<tr><th>Zona</th><th>lpm</th><th>%</th><th>Uso</th></tr>";
+    zones.forEach((x, i) => (z += "<tr><td><b>" + x.z + "</b></td><td>" + x.lo + "–" + x.hi + "</td><td>" + Math.round(x.pctLo * 100) + "–" + Math.round(x.pctHi * 100) + "</td><td>" + zt[i] + "</td></tr>"));
+    $("zones").innerHTML = z;
+    $("zonenote").textContent = "Método " + cfg.method + ", FC máx " + cfg.fcmax + (/karvonen/i.test(cfg.method) ? ", reposo " + cfg.fcrest : "") + ". Deben coincidir con las zonas de tu Garmin o Strava.";
+    // 21 maneras de correr el CAF
+    const MANERAS = [
+      "Con la calma del yoga: respiro hondo en el corral y salgo sin apuro.",
+      "Cantando por dentro cuando un kilómetro se pone largo.",
+      "Con alegría, que es mi manera de estar en el mundo.",
+      "Como buena llanera de Apure: con el horizonte abierto y sin miedo a la distancia.",
+      "Como abogada, con pruebas: mis 77 días de entrenamiento son mi mejor alegato.",
+      "Pensando en mis sobrinitos, que a veces me acompañan a correr.",
+      "Por mis hermanas, que me acompañan en todas mis carreras: las de la calle y las de la vida.",
+      "Con mi bonita familia esperándome en la meta.",
+      "Recordando que hace poco no corría nada, y en 2025 terminé el maratón CAF.",
+      "De 2:06 a 1:58, un kilómetro a la vez.",
+      "Con piernas de montaña: después del trail, el asfalto no me asusta.",
+      "Como mi flor: cuando se pone difícil, florezco.",
+      "Con paciencia los primeros 5 km y valentía los últimos 6.",
+      "Con la fuerza del gym: tres días por semana que se notan en cada zancada.",
+      "Disfrutando una Caracas sin carros, de Los Caobos a Los Ilustres.",
+      "Divertida, hasta en el kilómetro más duro.",
+      "Con una cerveza bien fría esperándome después de la meta.",
+      "En paz: correr es mi forma de encontrar la calma.",
+      "Agradeciendo a mi cuerpo todo lo que me da a los 44.",
+      "Feliz de la buena manera: la que se siente al terminar lo que una empezó.",
+      "Cruzando la meta con los brazos arriba: 21 kilómetros, 21 maneras de florecer."
+    ];
+    const rn = ((Math.max(0, idx) % 21) + 21) % 21;
+    let rz = "<h2>21 maneras de correr el CAF · Zinnia</h2>";
+    rz += '<blockquote class="hoy-razon"><b>' + (rn + 1) + "</b><p>" + esc(MANERAS[rn]) + '</p><small>Manera de hoy</small></blockquote>';
+    rz += '<details class="razones"><summary>Ver las 21</summary><ol>' + MANERAS.map((t, i) => "<li" + (i === rn ? ' class="hoy"' : "") + ">" + esc(t) + "</li>").join("") + "</ol></details>";
+    if ($("razones")) $("razones").innerHTML = rz;
+
+    // Abreboca: la flor y su temporada
+    if ($("zinnia-flor")) $("zinnia-flor").innerHTML = flowerSVG(1);
+    if ($("zinnia-temp")) $("zinnia-temp").textContent = "Tu temporada: " + N + " días, del " + longDate(cfg.start) + " al " + longDate(cfg.race) + ".";
+
+    // Galería: 77 fotos en orden desde la n.º 1 (73 de entrenamiento + 4 del día del CAF), una por día de su temporada
+    if ($("galeria")) {
+      const G_TOT = 77, G_ENT = 73, LS = "caf2027-21k-zinnia-galeria-v1";
+      const sec = $("galeria");
+      const C = { paper: "#EEF2EA", band: "#E2E9DB", ink: "#15251B", muted: "#556659", forest: "#1E4A3B", flower: "#C2410C", sun: "#F2B90F", line: "#C4CFBF" };
+      const isoU = (utc) => new Date(utc).toISOString().slice(0, 10);
+      const parseIso = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; };
+      const lab = (n) => (n > G_ENT ? "CAF " + (n - G_ENT) : String(n));
+      const titleOf = (n) => (n > G_ENT ? "Día del CAF · foto " + (n - G_ENT) + " de 4" : "Foto " + n + " de " + G_ENT);
+      const cafOpen = t0 >= cfg.race;
+      const addTxt = (n) => (n > G_ENT ? "Agregar la foto " + (n - G_ENT) + " del CAF" : "Agregar la foto n.º " + n);
+      let st = { fotos: {} };
+      try { const j = JSON.parse(localStorage.getItem(LS) || "null"); if (j && j.fotos && typeof j.fotos === "object") st = j; } catch (e) {}
+      const save = () => { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} };
+      const pub = {}, urls = {};
+      let sel = 0, story = null, mosaic = null;
+
+      // fotos guardadas en este teléfono (IndexedDB)
+      const idb = new Promise((res) => {
+        try { const rq = indexedDB.open("caf2027-21k-zinnia-galeria", 1); rq.onupgradeneeded = () => rq.result.createObjectStore("fotos"); rq.onsuccess = () => res(rq.result); rq.onerror = rq.onblocked = () => res(null); } catch (e) { res(null); }
+      });
+      const idbOp = (mode, fn) => idb.then((db) => (db ? new Promise((res) => {
+        try { const tx = db.transaction("fotos", mode), out = { v: true }; fn(tx.objectStore("fotos"), out); tx.oncomplete = () => res(out.v); tx.onerror = tx.onabort = () => res(null); } catch (e) { res(null); }
+      }) : null));
+      const idbPut = (k, b) => idbOp("readwrite", (s) => s.put(b, k));
+      const idbDel = (k) => idbOp("readwrite", (s) => s.delete(k));
+      const idbGet = (k) => idbOp("readonly", (s, out) => { const rq = s.get(k); rq.onsuccess = () => { out.v = rq.result || null; }; }).then((v) => (v instanceof Blob ? v : null));
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+
+      const info = (n) => {
+        const l = st.fotos[n] || {}, p = pub[n] || {};
+        const word = (l.w != null ? l.w : p.w || "").trim();
+        return { n, mine: !!l.f, has: !!(l.f || pub[n]), src: urls[n] || p.src || "", word, date: l.d || p.d || "" };
+      };
+      const nextOf = (a, b) => { for (let n = a; n <= b; n++) if (!info(n).has) return n; return 0; };
+      const nextEnt = () => nextOf(1, G_ENT);
+      const nextCaf = () => (cafOpen ? nextOf(G_ENT + 1, G_TOT) : 0);
+      const canAdd = (n) => !info(n).has && (n === nextEnt() || n === nextCaf());
+      const doneCount = () => { let k = 0; for (let n = 1; n <= G_TOT; n++) { const s = info(n); if (s.has && s.word) k++; } return k; };
+      const photoCount = () => { let k = 0; for (let n = 1; n <= G_TOT; n++) if (info(n).has) k++; return k; };
+      const sessionOf = (iso) => {
+        const u = parseIso(iso); if (u == null) return "";
+        if (u === cfg.race) return "Medio Maratón CAF";
+        const d = days.find((x) => x.date === u); if (!d) return "";
+        return d.code === "DESC" ? "Descanso" : (d.tipo.name || d.code) + (d.km ? SEP + fmtKm(d.km) + " km" : "");
+      };
+      const SEP = " \u00B7\u2009 ";
+      const dateTxt = (iso) => { const u = parseIso(iso); return u == null ? "" : longDate(u, true); };
+
+      // avisos
+      let toastT;
+      const toast = (msg) => {
+        let t = $("g-toast");
+        if (!t) { t = document.createElement("div"); t.id = "g-toast"; t.className = "g-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+        const host = sh && sh.open ? sh : document.body; if (t.parentNode !== host) host.appendChild(t);
+        t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 4200);
+      };
+
+      // dibujo de la sección
+      const LOCK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+      const tile = (n) => {
+        const s = info(n), caf = n > G_ENT;
+        let cls = "gt" + (caf ? " caf" : "");
+        if (s.has) {
+          cls += " ok" + (s.word ? "" : " nw");
+          return '<button type="button" class="' + cls + '" data-n="' + n + '" aria-label="' + esc(titleOf(n) + (s.word ? ": " + s.word : ". Falta tu palabra")) + '">' +
+            (s.src ? '<img src="' + esc(s.src) + '" alt="" loading="lazy">' : "") + "<i>" + lab(n) + "</i><span>" + (s.word ? esc(s.word) : "Falta tu palabra") + "</span></button>";
+        }
+        if (canAdd(n)) {
+          return '<label class="' + cls + ' nx"><input type="file" class="vh" accept="image/*" data-add="' + n + '" aria-label="' + addTxt(n) + '"><i>' + lab(n) + "</i><b>+</b><span>" + (caf ? "Foto del CAF" : "Tu foto") + "</span></label>";
+        }
+        return '<button type="button" class="' + cls + ' lk" data-lk="' + n + '" aria-label="' + esc(titleOf(n)) + ', todavía no"><i>' + lab(n) + "</i></button>";
+      };
+      const draw = () => {
+        const done = doneCount(), ne = nextEnt(), nc = nextCaf();
+        let last = 0, lastAny = 0; for (let n = G_TOT; n >= 1; n--) { const s = info(n); if (s.has && s.src) { if (!lastAny) lastAny = n; if (s.word) { last = n; break; } } }
+        last = last || lastAny;
+        let gh = "<h2>Galería: 77 fotos rumbo al 21K</h2>";
+        gh += '<p class="g-lead">Una foto por entrenamiento con la palabra que la describe. Se llenan en orden desde la n.º 1: 73 de entrenamiento y 4 del día del CAF. Una por cada día de tu temporada, como la zinnia.</p>';
+        if (last) {
+          const s = info(last);
+          gh += '<button type="button" class="gal-hero" data-lb="' + last + '"><img src="' + esc(s.src) + '" alt="' + esc(s.word || titleOf(last)) + '"><span><b>' + esc(s.word || "") + "</b><small>" + esc(titleOf(last) + (s.date ? SEP + dateTxt(s.date) : "")) + "</small></span></button>";
+        }
+        gh += '<div class="g-prog" aria-live="polite"><span class="g-n">' + done + "/" + G_TOT + '<small>completas</small></span><div class="g-bar" aria-hidden="true"><i style="width:' + Math.round(done / G_TOT * 100) + '%"></i></div></div>';
+        gh += '<p class="g-hint">Una foto está completa cuando tiene su palabra.</p>';
+        const addN = ne || nc;
+        if (addN) gh += '<label class="g-btn primary g-add">' + addTxt(addN) + '<input type="file" class="vh" accept="image/*" data-add="' + addN + '"></label>';
+        else if (photoCount() >= G_ENT && !cafOpen) gh += '<p class="g-hint"><b>¡73 de 73!</b> Las 4 fotos del CAF se abren el ' + longDate(cfg.race) + ".</p>";
+        gh += '<div class="g-grid">';
+        for (let n = 1; n <= G_TOT; n++) gh += tile(n);
+        gh += "</div>";
+        gh += '<div class="g-acts"><button type="button" class="g-btn" id="g-mos"' + (photoCount() ? "" : " disabled") + ">Armar mi mosaico</button></div>";
+        gh += '<div class="g-out" id="g-mos-out" hidden></div>';
+        gh += '<p class="g-priv">' + LOCK + "<span><b>Tus fotos son tuyas.</b> Se guardan solo en este teléfono y nadie más las ve. Guarda cada historia en tu galería para tener copia: si borras los datos del navegador o cambias de teléfono, las fotos de esta página se pierden.</span></p>";
+        sec.innerHTML = gh;
+        if (mosaic) showOut($("g-mos-out"), mosaic, "mosaico-zinnia-21k-caf2027.jpg");
+      };
+
+      // fotos: reducir y guardar
+      const loadImg = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+      const shrink = (file) => {
+        const u = URL.createObjectURL(file);
+        return loadImg(u).then((im) => {
+          URL.revokeObjectURL(u);
+          if (!im || !im.naturalWidth) throw new Error("decode");
+          const sc = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+          const cv = document.createElement("canvas"); cv.width = Math.round(im.naturalWidth * sc); cv.height = Math.round(im.naturalHeight * sc);
+          cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+          return new Promise((res, rej) => cv.toBlob((b) => (b ? res(b) : rej(new Error("encode"))), "image/jpeg", 0.85));
+        });
+      };
+      let idbWarned = false;
+      const takePhoto = (n, file) => shrink(file).then((blob) => {
+        if (urls[n]) { try { URL.revokeObjectURL(urls[n]); } catch (e) {} }
+        urls[n] = URL.createObjectURL(blob);
+        const prev = st.fotos[n] || {};
+        st.fotos[n] = { f: 1, w: prev.w != null ? prev.w : (pub[n] && pub[n].w) || "", d: prev.d || isoU(t0) };
+        save(); mosaic = null; story = null; draw(); openSheet(n, true);
+        idbPut(n, blob).then((ok) => { if (!ok && !idbWarned) { idbWarned = true; toast("Este navegador no deja guardar fotos. Arma tu historia y guárdala antes de cerrar."); } });
+      }).catch(() => toast("No pude leer esa foto. Prueba con otra o con una captura de pantalla."));
+
+      sec.addEventListener("change", (e) => {
+        const inp = e.target; if (!inp || inp.type !== "file" || !inp.dataset.add) return;
+        const n = +inp.dataset.add, f = inp.files && inp.files[0]; inp.value = "";
+        if (f) takePhoto(n, f);
+      });
+      sec.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-n], [data-lk], [data-lb], #g-mos"); if (!b) return;
+        if (b.id === "g-mos") return buildMosaic();
+        if (b.dataset.lb) return openLb(+b.dataset.lb);
+        if (b.dataset.lk) { const nx = +b.dataset.lk > G_ENT ? (cafOpen ? nextCaf() : 0) : nextEnt(); toast(+b.dataset.lk > G_ENT && !cafOpen ? "Las 4 fotos del CAF se abren el " + longDate(cfg.race) + "." : "Van en orden: primero la foto n.º " + lab(nx) + "."); return; }
+        openSheet(+b.dataset.n, false);
+      });
+
+      // ficha de la foto (abajo, como hoja)
+      let sh = $("g-sheet");
+      if (!sh) {
+        sh = document.createElement("dialog"); sh.id = "g-sheet"; sh.className = "g-sheet"; sh.setAttribute("aria-labelledby", "gs-t");
+        sh.innerHTML = '<div class="gs-head"><h3 id="gs-t"></h3><button type="button" class="g-btn" id="gs-x">Listo</button></div>' +
+          '<img class="gs-img" id="gs-img" alt="">' +
+          '<label class="gs-lab" for="gs-w">Una palabra que la describa</label><input type="text" class="gs-in" id="gs-w" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="Ej.: Amanecer">' +
+          '<div class="gs-row"><div><label class="gs-lab" for="gs-d">Fecha</label><input type="date" class="gs-in" id="gs-d"></div><p class="gs-ses" id="gs-ses"></p></div>' +
+          '<div class="g-acts"><label class="g-btn"><span>Cambiar foto</span><input type="file" class="vh" accept="image/*" id="gs-f"></label><button type="button" class="g-btn" id="gs-q">Quitar foto</button></div>' +
+          '<div class="g-acts"><button type="button" class="g-btn primary" id="gs-h">Armar mi historia</button></div>' +
+          '<div class="g-out" id="gs-out" hidden></div>';
+        document.body.appendChild(sh);
+      }
+      const fillSheet = () => {
+        const s = info(sel);
+        $("gs-t").textContent = titleOf(sel);
+        const im = $("gs-img"); if (s.src) { im.src = s.src; im.hidden = false; } else { im.removeAttribute("src"); im.hidden = true; }
+        im.alt = s.word || titleOf(sel);
+        const w = $("gs-w"); if (document.activeElement !== w) w.value = s.word;
+        const d = $("gs-d"); d.min = isoU(cfg.start - 7 * DAY); d.max = isoU(cfg.race); if (document.activeElement !== d) d.value = s.date;
+        const ses = sessionOf(s.date); $("gs-ses").textContent = ses ? "Ese día: " + ses : "";
+        $("gs-q").hidden = !s.mine;
+        if (story && story.n === sel) showOut($("gs-out"), story, "historia-foto-" + lab(sel).replace(" ", "-") + ".jpg"); else { $("gs-out").hidden = true; $("gs-out").innerHTML = ""; }
+      };
+      const openSheet = (n, focusWord) => {
+        sel = n; fillSheet();
+        try { if (!sh.open) { if (sh.showModal) sh.showModal(); else sh.setAttribute("open", ""); } } catch (e) { sh.setAttribute("open", ""); }
+        sh.scrollTop = 0;
+        if (focusWord && !info(n).word) setTimeout(() => { try { $("gs-w").focus({ preventScroll: true }); } catch (e) {} }, 60);
+      };
+      const closeSheet = () => { try { sh.close(); } catch (e) { sh.removeAttribute("open"); } const t = sec.querySelector('[data-n="' + sel + '"]'); if (t) t.focus({ preventScroll: true }); };
+      $("gs-x").onclick = closeSheet;
+      sh.addEventListener("click", (e) => { if (e.target === sh) closeSheet(); });
+      const edit = () => { if (!st.fotos[sel]) st.fotos[sel] = { w: info(sel).word, d: info(sel).date }; return st.fotos[sel]; };
+      $("gs-w").addEventListener("input", function () { edit().w = this.value.slice(0, 30); save(); story = null; mosaic = null; draw(); fillSheet(); });
+      $("gs-w").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); this.blur(); } });
+      $("gs-d").addEventListener("change", function () { if (parseIso(this.value) == null) return; edit().d = this.value; save(); story = null; draw(); fillSheet(); });
+      $("gs-f").addEventListener("change", function () { const f = this.files && this.files[0]; this.value = ""; if (f) takePhoto(sel, f); });
+      let armed = 0;
+      $("gs-q").addEventListener("click", function () {
+        if (!armed) { armed = 1; this.textContent = "¿Seguro? Toca otra vez"; this.classList.add("warn"); setTimeout(() => { armed = 0; this.textContent = "Quitar foto"; this.classList.remove("warn"); }, 3500); return; }
+        armed = 0; this.textContent = "Quitar foto"; this.classList.remove("warn");
+        if (urls[sel]) { try { URL.revokeObjectURL(urls[sel]); } catch (e) {} delete urls[sel]; }
+        delete st.fotos[sel]; idbDel(sel); save(); story = null; mosaic = null; draw();
+        if (info(sel).has) fillSheet(); else closeSheet();
+      });
+
+      // imágenes para compartir
+      let canShare = false;
+      try { canShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File([new Blob(["x"], { type: "image/jpeg" })], "x.jpg", { type: "image/jpeg" })] })); } catch (e) {}
+      const fontsReady = () => (document.fonts && document.fonts.load ? Promise.all(['800 120px "Barlow Condensed"', '600 34px "Fredoka"', '600 34px "Overpass"', '700 34px "Overpass"'].map((f) => document.fonts.load(f).catch(() => null))) : Promise.resolve());
+      const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+      const cover = (c, im, x, y, w, h) => { const s = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / s, sh2 = h / s; c.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh2) / 2, sw, sh2, x, y, w, h); };
+      const fitFont = (c, txt, tpl, size, maxW, min) => { let z = size; c.font = tpl.replace("@", z); while (c.measureText(txt).width > maxW && z > min) { z -= 4; c.font = tpl.replace("@", z); } return z; };
+      const ell = (c, txt, maxW) => { if (c.measureText(txt).width <= maxW) return txt; while (txt.length > 1 && c.measureText(txt + "…").width > maxW) txt = txt.slice(0, -1); return txt + "…"; };
+      const header = (c, x, y, logo, big) => {
+        if (logo) c.drawImage(logo, x, y, big, big);
+        c.fillStyle = C.forest; c.font = "800 " + Math.round(big * 0.7) + 'px "Barlow Condensed", "Arial Narrow", sans-serif'; c.textBaseline = "alphabetic";
+        c.fillText("Rumbo a 1:58", x + big + 24, y + big * 0.62);
+        c.fillStyle = C.muted; c.font = "600 " + Math.round(big * 0.31) + 'px "Fredoka", "Trebuchet MS", sans-serif';
+        c.fillText("Zinnia · 21K del CAF", x + big + 26, y + big * 1.02);
+      };
+      const toBlob = (cv) => new Promise((res) => cv.toBlob((b) => res(b), "image/jpeg", 0.9));
+      const showOut = (box, out, name) => {
+        box.hidden = false;
+        box.innerHTML = '<img src="' + out.url + '" alt="Vista previa de la imagen">' +
+          '<div class="g-acts">' + (canShare ? '<button type="button" class="g-btn primary" data-sh="1">Compartir</button>' : "") + '<button type="button" class="g-btn" data-dl="1">Guardar imagen</button></div>';
+        box.querySelector("[data-dl]").onclick = () => {
+          const a = document.createElement("a"); a.href = out.url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+          toast("Imagen guardada en tu teléfono.");
+        };
+        const s = box.querySelector("[data-sh]");
+        if (s) s.onclick = () => navigator.share({ files: [new File([out.blob], name, { type: "image/jpeg" })] }).catch((e) => { if (e && e.name !== "AbortError") toast("No se abrió el menú para compartir. Toca Guardar imagen."); });
+      };
+      $("gs-h").addEventListener("click", function () {
+        const n = sel, s = info(n); if (!s.src) return;
+        this.disabled = true; this.textContent = "Armando…";
+        Promise.all([fontsReady(), loadImg(s.src), loadImg("icon.svg")]).then(([, im, logo]) => {
+          const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+          const c = cv.getContext("2d");
+          c.fillStyle = C.paper; c.fillRect(0, 0, W, H);
+          header(c, 80, 226, logo, 108);
+          const px = 80, py = 396, pw = 920, ph = 890;
+          c.save(); rr(c, px, py, pw, ph, 40); c.clip(); c.fillStyle = C.band; c.fillRect(px, py, pw, ph); if (im) cover(c, im, px, py, pw, ph); c.restore();
+          // número sobre la foto
+          c.font = '800 58px "Barlow Condensed", "Arial Narrow", sans-serif';
+          const tag = lab(n), tw = c.measureText(tag).width + 48;
+          c.fillStyle = C.paper; rr(c, px + 28, py + 28, tw, 76, 38); c.fill();
+          c.fillStyle = C.forest; c.textBaseline = "middle"; c.textAlign = "center"; c.fillText(tag, px + 28 + tw / 2, py + 68); c.textAlign = "left"; c.textBaseline = "alphabetic";
+          // palabra
+          const word = s.word || "";
+          if (word) { fitFont(c, word, '800 @px "Barlow Condensed", "Arial Narrow", sans-serif', 168, W - 160, 64); c.fillStyle = C.ink; c.fillText(word, 80, 1470); }
+          c.font = '600 36px "Overpass", Arial, sans-serif'; c.fillStyle = C.muted;
+          c.fillText(ell(c, titleOf(n) + (s.date ? SEP + dateTxt(s.date) : ""), W - 160), 80, 1538);
+          const ses = sessionOf(s.date);
+          if (ses) { c.font = '700 36px "Overpass", Arial, sans-serif'; c.fillStyle = C.flower; c.fillText(ell(c, ses, W - 160), 80, 1590); }
+          // avance
+          const done = doneCount();
+          c.font = '600 32px "Fredoka", "Trebuchet MS", sans-serif'; c.fillStyle = C.muted; c.fillText("Mi camino al 21K del CAF", 80, 1652);
+          c.font = '700 32px "Overpass", Arial, sans-serif'; c.fillStyle = C.forest; c.textAlign = "right"; c.fillText(done + " de " + G_TOT, W - 80, 1652); c.textAlign = "left";
+          c.fillStyle = C.band; rr(c, 80, 1672, W - 160, 18, 9); c.fill();
+          if (done) { c.fillStyle = C.sun; rr(c, 80, 1672, Math.max(18, (W - 160) * done / G_TOT), 18, 9); c.fill(); }
+          return toBlob(cv);
+        }).then((blob) => {
+          if (!blob) throw new Error("blob");
+          if (story) { try { URL.revokeObjectURL(story.url); } catch (e) {} }
+          story = { n, blob, url: URL.createObjectURL(blob) };
+          if (sel === n) { showOut($("gs-out"), story, "historia-foto-" + lab(n).replace(" ", "-") + ".jpg"); $("gs-out").scrollIntoView({ block: "nearest" }); }
+        }).catch(() => toast("No pude armar la historia. Inténtalo otra vez.")).then(() => { this.disabled = false; this.textContent = "Armar mi historia"; });
+      });
+      const buildMosaic = () => {
+        const btn = $("g-mos"); if (btn) { btn.disabled = true; btn.textContent = "Armando…"; }
+        const list = []; for (let n = 1; n <= G_TOT; n++) list.push(info(n));
+        Promise.all([fontsReady(), loadImg("icon.svg")].concat(list.map((s) => (s.src ? loadImg(s.src) : Promise.resolve(null))))).then((arr) => {
+          const logo = arr[1], ims = arr.slice(2);
+          const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+          const c = cv.getContext("2d");
+          c.fillStyle = C.paper; c.fillRect(0, 0, W, H);
+          header(c, 96, 44, logo, 92);
+          const done = doneCount();
+          c.font = '700 30px "Overpass", Arial, sans-serif'; c.fillStyle = C.forest; c.textAlign = "right"; c.fillText(done + " de " + G_TOT, W - 96, 102); c.textAlign = "left";
+          const T = 104, G = 8, x0 = (W - (8 * T + 7 * G)) / 2, y0 = 172;
+          list.forEach((s, i) => {
+            const x = x0 + (i % 8) * (T + G), y = y0 + Math.floor(i / 8) * (T + G), im = ims[i], caf = s.n > G_ENT;
+            c.save(); rr(c, x, y, T, T, 12); c.clip();
+            if (im) {
+              cover(c, im, x, y, T, T);
+              if (s.word) { c.fillStyle = "rgba(10,25,16,.62)"; c.fillRect(x, y + T - 28, T, 28); c.fillStyle = "#fff"; c.font = '700 17px "Overpass", Arial, sans-serif'; c.textAlign = "center"; c.fillText(ell(c, s.word, T - 10), x + T / 2, y + T - 9); c.textAlign = "left"; }
+            } else {
+              c.fillStyle = C.band; c.fillRect(x, y, T, T);
+              c.fillStyle = caf ? "#B98A00" : "#9AAA9C"; c.font = '700 ' + (caf ? 26 : 34) + 'px "Barlow Condensed", "Arial Narrow", sans-serif'; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(lab(s.n), x + T / 2, y + T / 2 + 2); c.textAlign = "left"; c.textBaseline = "alphabetic";
+            }
+            c.restore();
+            if (caf && !im) { c.strokeStyle = C.sun; c.lineWidth = 3; rr(c, x + 1.5, y + 1.5, T - 3, T - 3, 11); c.stroke(); }
+          });
+          c.font = '600 26px "Overpass", Arial, sans-serif'; c.fillStyle = C.muted; c.textAlign = "center";
+          c.fillText("Medio Maratón CAF" + SEP + longDate(cfg.race) + " de " + new Date(cfg.race).getUTCFullYear() + SEP + "Caracas", W / 2, 1318); c.textAlign = "left";
+          return toBlob(cv);
+        }).then((blob) => {
+          if (!blob) throw new Error("blob");
+          if (mosaic) { try { URL.revokeObjectURL(mosaic.url); } catch (e) {} }
+          mosaic = { blob, url: URL.createObjectURL(blob) };
+          draw(); const o = $("g-mos-out"); if (o) o.scrollIntoView({ block: "nearest" });
+        }).catch(() => { toast("No pude armar el mosaico. Inténtalo otra vez."); draw(); });
+      };
+
+      // visor a pantalla completa
+      const openLb = (n0) => {
+        const filled = []; for (let n = 1; n <= G_TOT; n++) { const s = info(n); if (s.has && s.src) filled.push(s); }
+        let k = filled.findIndex((s) => s.n === n0); if (k < 0) return;
+        let lb = $("lb");
+        if (!lb) {
+          lb = document.createElement("div"); lb.id = "lb"; lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Foto en grande");
+          lb.innerHTML = '<button type="button" class="lb-x" aria-label="Cerrar">×</button><button type="button" class="lb-p" aria-label="Anterior">‹</button><figure><img alt=""><figcaption><b></b><small></small></figcaption></figure><button type="button" class="lb-n" aria-label="Siguiente">›</button>';
+          document.body.appendChild(lb);
+        }
+        const show = () => { const s = filled[k]; lb.querySelector("img").src = s.src; lb.querySelector("img").alt = s.word || titleOf(s.n); lb.querySelector("figcaption b").textContent = s.word || ""; lb.querySelector("figcaption small").textContent = titleOf(s.n) + (s.date ? SEP + dateTxt(s.date) : ""); };
+        const step = (d) => { k = (k + d + filled.length) % filled.length; show(); };
+        const close = () => { lb.classList.remove("on"); document.removeEventListener("keydown", key); };
+        const key = (e) => { if (e.key === "Escape") close(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); };
+        lb.querySelector(".lb-x").onclick = close;
+        lb.onclick = (e) => { if (e.target === lb) close(); };
+        lb.querySelector(".lb-n").onclick = () => step(1);
+        lb.querySelector(".lb-p").onclick = () => step(-1);
+        document.addEventListener("keydown", key);
+        show(); lb.classList.add("on"); lb.querySelector(".lb-x").focus();
+      };
+
+      draw();
+      // cargar las fotos de este teléfono
+      const mineNs = Object.keys(st.fotos).map(Number).filter((n) => n >= 1 && n <= G_TOT && st.fotos[n].f);
+      Promise.all(mineNs.map((n) => idbGet(n).then((b) => { if (b) urls[n] = URL.createObjectURL(b); else delete st.fotos[n].f; }))).then(() => { save(); draw(); });
+      // fotos publicadas en el repositorio (fotos/galeria.json)
+      fetch("fotos/galeria.json?v=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : { fotos: [] })).catch(() => ({ fotos: [] })).then((j) => {
+        const list = (j.fotos || []).filter((f) => f && f.n >= 1 && f.n <= G_TOT && f.archivo);
+        return Promise.all(list.map((f) => loadImg("fotos/" + f.archivo + "?v=" + (f.v || 1)).then((im) => { if (im) pub[f.n] = { src: im.src, w: f.palabra || "", d: f.fecha || "" }; })));
+      }).then(() => { if (Object.keys(pub).length) draw(); });
+    }
+  }
+
+  load().then(({ wb, modified }) => render(model(wb), modified)).catch((e) => {
+    $("today").innerHTML = '<h2>No se pudo leer el plan</h2><p class="err">' + esc(e.message) + "</p>";
+    $("meta").textContent = "Revisa que el Excel esté en el repositorio con el mismo nombre.";
+  });
+})();
+</script>
+</body>
+</html>
