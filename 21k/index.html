@@ -355,7 +355,7 @@
     <div><h2>Zonas de FC</h2><table id="zones"></table><p class="extra" id="zonenote"></p></div>
   </section>
 </main>
-<footer class="wrap"><img src="icon.svg" alt="Logo de Cumbre Feliz"><span>Plan Zinnia Mariana · Medio Maratón CAF 2027</span></footer>
+<footer class="wrap"><img src="icon.svg" alt="Logo de Cumbre Feliz"><div><span>Plan Zinnia Mariana · Medio Maratón CAF 2027</span><div class="small" id="fuente"></div></div></footer>
 
 <script>
 window.renderExtra = function (M, f) {
@@ -453,11 +453,23 @@ window.renderMejorar = function (M, f) {
   const fmtKm = (k) => (k == null ? "–" : (Math.round(k * 10) / 10).toLocaleString("es-VE"));
   const fdate = (utc) => { const d = new Date(utc); return String(d.getUTCDate()).padStart(2, "0") + "/" + String(d.getUTCMonth() + 1).padStart(2, "0"); };
 
+  // Hoja de Google donde Zinnia lleva su registro: enlace de «Publicar en la web» en formato .xlsx.
+  // Si está vacío o no responde, la página lee el Excel de esta carpeta.
+  const SHEET_URL = "";
   async function load() {
+    if (SHEET_URL) {
+      try {
+        const r = await fetch(SHEET_URL + (SHEET_URL.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" });
+        if (r.ok) {
+          const wb = XLSX.read(await r.arrayBuffer(), { type: "array" });
+          if (wb.Sheets["Plan y registro"] && wb.Sheets["Config"]) return { wb, src: "google" };
+        }
+      } catch (e) { /* sigue con el Excel del repositorio */ }
+    }
     const res = await fetch(FILE + "?v=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("No encontré " + FILE + " (" + res.status + ")");
     const wb = XLSX.read(await res.arrayBuffer(), { type: "array" });
-    return { wb, modified: res.headers.get("last-modified") };
+    return { wb, src: "repo" };
   }
 
   function model(wb) {
@@ -1147,7 +1159,11 @@ window.renderMejorar = function (M, f) {
     }
   }
 
-  load().then(({ wb, modified }) => render(model(wb), modified)).catch((e) => {
+  load().then(({ wb, src }) => {
+    render(model(wb));
+    const f = $("fuente");
+    if (f) f.textContent = src === "google" ? "Registro leído de la hoja de Google de Zinnia." : (SHEET_URL ? "La hoja de Google no respondió: se muestra el Excel del repositorio." : "Registro leído del Excel del repositorio.");
+  }).catch((e) => {
     $("today").innerHTML = '<h2>No se pudo leer el plan</h2><p class="err">' + esc(e.message) + "</p>";
     $("meta").textContent = "Revisa que el Excel esté en el repositorio con el mismo nombre.";
   });
