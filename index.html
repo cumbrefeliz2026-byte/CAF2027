@@ -627,51 +627,51 @@
     $("zonenote").textContent = "Método " + cfg.method + ", FC máx " + cfg.fcmax + (/karvonen/i.test(cfg.method) ? ", reposo " + cfg.fcrest : "") + ". Deben coincidir con las zonas de tu Garmin o Strava.";
     // 42 razones
     const RAZONES = [
-      "Porque es mi maratón número 8, y cada uno me ha enseñado algo distinto.",
+      "Porque es mi maratón número 8, y llego con todo lo que he vivido.",
       "Porque cumplo 42 y quiero celebrarlo corriendo 42 kilómetros.",
+      "Porque hubo días oscuros en los que no quería ni levantarme, y hoy me levanto a correr.",
+      "Porque correr me ayudó a salir de la tristeza, un paso a la vez.",
       "Por todas las veces que me caí y volví a levantarme.",
       "Porque hubo un tiempo en que no podía correr, y hoy puedo.",
+      "Para demostrarme que una pausa no es el final.",
+      "Porque volver a correr fue volver a encontrarme.",
       "Para volver a confiar en mí, kilómetro a kilómetro.",
       "Porque la inseguridad se hace pequeña cuando doy el primer paso.",
+      "Porque en mis días más grises, el amanecer corriendo me devolvió el color.",
       "Para sentirme sana, fuerte y viva.",
-      "Porque volver a correr fue volver a encontrarme.",
       "Para sentir esa alegría que solo da cruzar la meta.",
+      "Porque aprendí que pedir ayuda y moverme también es ser fuerte.",
       "Porque correr me transformó, y quiero que transforme a otras.",
       "Para inspirar a las mujeres que tienen miedo de empezar.",
+      "Para que quien hoy está en un mal momento sepa que se puede volver.",
       "Para ayudar a otros a creer que sí se puede.",
       "Porque ese día Caracas tiene una energía espectacular.",
       "Para ver el amanecer corriendo por mi ciudad.",
       "Para disfrutar cada kilómetro, no solo el último.",
       "Porque correr con mis amigos convierte el esfuerzo en fiesta.",
       "Para compartir el camino, los entrenamientos y las risas.",
-      "Porque será un recuerdo para siempre.",
-      "Para experimentar de nuevo de lo que mi cuerpo es capaz.",
       "Porque la constancia me devolvió la ilusión.",
-      "Para demostrarme que una pausa no es el final.",
       "Porque cada madrugada de entrenamiento es una pequeña victoria.",
       "Para que «42 a los 42» sea la historia de muchos, no solo la mía.",
       "Porque cada kilómetro adoptado corre conmigo.",
-      "Para sentir el aplauso de gente que no me conoce y aun así me anima.",
+      "Para experimentar de nuevo de lo que mi cuerpo es capaz.",
       "Porque la montaña me enseñó a subir y la ruta me enseña a seguir.",
       "Para entrenar en La Azulita, con mi pueblo de testigo.",
       "Para celebrar un cuerpo sano y funcional, no perfecto.",
       "Porque Cumbre Feliz nació de las ganas de ver feliz a la gente, y yo también quiero serlo.",
       "Para decirle a mi «no puedo» que sí pude.",
       "Porque la fatiga pasa y el orgullo queda.",
-      "Para regalarme casi cuatro horas de pura presencia.",
-      "Porque cada caída me enseñó a correr con más cuidado y más ganas.",
+      "Porque correr me devuelve la calma cuando la cabeza hace ruido.",
       "Para abrazar a los que me esperan en la meta.",
       "Porque la alegría compartida se multiplica.",
-      "Para seguir siendo la mujer que no se rinde.",
-      "Porque correr me devuelve la calma.",
       "Para agradecerles a mis piernas que me volvieron a llevar.",
       "Porque la meta en Los Caobos sabe a cumbre.",
-      "Para recordar que soy capaz de hacer cosas difíciles.",
+      "Porque será un recuerdo para siempre.",
       "Porque el kilómetro 42 es la prueba de que volví.",
       "Porque a los 42 sigo eligiendo la versión más valiente de mí."
     ];
     const rn = ((Math.max(0, idx) % 42) + 42) % 42;
-    let rz = "<h2>42 razones para correr un maratón</h2>";
+    let rz = "<h2>42 razones por las que Alita corre un maratón</h2>";
     rz += '<blockquote class="hoy-razon"><b>' + (rn + 1) + "</b><p>" + esc(RAZONES[rn]) + '</p><small>Razón de hoy</small></blockquote>';
     rz += '<details class="razones"><summary>Ver las 42</summary><ol>' + RAZONES.map((t, i) => "<li" + (i === rn ? ' class="hoy"' : "") + ">" + esc(t) + "</li>").join("") + "</ol></details>";
     if ($("razones")) $("razones").innerHTML = rz;
