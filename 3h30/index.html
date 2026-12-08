@@ -204,6 +204,11 @@
   ol.claves li { padding: 6px 0; font-size: 15px; }
   ol.claves li::marker { font: 800 17px var(--display); color: var(--flower); }
   ol.claves b { font-family: var(--round); font-weight: 600; color: var(--forest); }
+  h3.sub { font: 600 17px var(--round); color: var(--forest); margin: 18px 0 2px; }
+  h3.sub + p { margin: 0 0 4px; }
+  ul.tips { margin: 0; padding-left: 1.2em; }
+  ul.tips li { padding: 4px 0; font-size: 15px; }
+  ul.tips li::marker { color: var(--flower); }
   /* Tablas */
   .two { display: grid; gap: 26px; }
   @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
@@ -243,6 +248,7 @@
   <section id="week"></section>
   <section id="progress"></section>
   <section id="estrategia"></section>
+  <section id="mejorar"></section>
   <section id="racewrap"><div class="race" id="race"></div></section>
   <section class="two">
     <div><h2>Ritmos</h2><table id="paces"></table></div>
@@ -274,6 +280,34 @@ window.renderExtra = function (M, f) {
     ["Del km 30 en adelante, como en el Backyard.", "Un kilómetro a la vez. Si llegas entero, acelera 2–3 s/km hasta la meta."]
   ];
   h += '<ol class="claves">' + claves.map(function (c) { return "<li><b>" + f.esc(c[0]) + "</b> " + f.esc(c[1]) + "</li>"; }).join("") + "</ol>";
+  el.innerHTML = h;
+  window.renderMejorar(M, f);
+};
+
+window.renderMejorar = function (M, f) {
+  var el = document.getElementById("mejorar");
+  if (!el) return;
+  var g = M.pace.goal, z4 = M.zones[3];
+  var bloques = [
+    ["Umbral anaeróbico", "Es el ritmo más rápido que sostienes cerca de una hora sin que la fatiga se dispare. Para ti, unos " + f.mss(g.h21) + "/km, con la FC en zona 4 (" + z4.lo + "–" + z4.hi + " lpm).", [
+      "Intervalos al umbral: 4–5 × 1.600 m a " + f.mss(g.h21) + " (rec. 60–90″ de trote).",
+      "Tempo: 20–30′ seguidos entre " + f.mss(g.h21) + " y " + f.mss(g.h21 + 6) + ".",
+      "Rodajes en zona 2 de verdad: tu base de ultra ya está; no conviertas los días fáciles en zona 3.",
+      "Fuerza 3 veces por semana, como está en el plan: más economía al mismo ritmo."]],
+    ["Ácido láctico: aprovecharlo", "El lactato no es desecho: es combustible que el cuerpo recicla. Se entrena para «limpiarlo» sin bajar del ritmo de carrera.", [
+      "Flotantes: 5 × (1 km a " + f.mss(g.k10) + " + 1 km a " + f.mss(g.mp) + "), sin parar.",
+      "Fondos con final a ritmo maratón (" + f.mss(g.mp) + "), como los del plan.",
+      "Después de las series, 10–15′ de trote suave; nunca parar en seco."]],
+    ["Concentración y tolerancia al dolor", "La fatiga se siente en la cabeza antes que en las piernas; eso también se entrena.", [
+      "Frase fija y entrenada: «Ritmo y respiro» o «Una vuelta más, como en el Backyard». Úsala en cada serie dura durante 2 semanas.",
+      "Cuando aprieta: sonríe, afloja mandíbula y hombros, y alarga la exhalación (2 pasos inhalas, 3 exhalas).",
+      "Divide la carrera: 0–10 paciencia, 10–30 ritmo y comer, 30–42 un kilómetro a la vez.",
+      "Concéntrate en el ritmo cada kilómetro; entre controles, distrae la mente con el paisaje y la gente."]]
+  ];
+  var h = "<h2>Para mejorar</h2>";
+  bloques.forEach(function (b) {
+    h += '<h3 class="sub">' + f.esc(b[0]) + '</h3><p class="muted small">' + f.esc(b[1]) + '</p><ul class="tips">' + b[2].map(function (t) { return "<li>" + f.esc(t) + "</li>"; }).join("") + "</ul>";
+  });
   el.innerHTML = h;
 };
 </script>
@@ -702,7 +736,7 @@ window.renderExtra = function (M, f) {
       "Porque 3:30 es solo un número; el camino es lo que me cambia."
     ];
     const rn = ((Math.max(0, idx) % 42) + 42) % 42;
-    let rz = "<h2>42 razones para correr un maratón</h2>";
+    let rz = "<h2>42 razones por las que Alita corre un maratón</h2>";
     rz += '<blockquote class="hoy-razon"><b>' + (rn + 1) + "</b><p>" + esc(RAZONES[rn]) + '</p><small>Razón de hoy</small></blockquote>';
     rz += '<details class="razones"><summary>Ver las 42</summary><ol>' + RAZONES.map((t, i) => "<li" + (i === rn ? ' class="hoy"' : "") + ">" + esc(t) + "</li>").join("") + "</ol></details>";
     if ($("razones")) $("razones").innerHTML = rz;
