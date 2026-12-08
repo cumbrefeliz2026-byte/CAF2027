@@ -479,7 +479,7 @@
     const pt = path.getPointAtLength(lo);
     const lx = Math.min(W - 150, Math.max(0, pt.x - 12));
     here.innerHTML = '<line x1="' + pt.x.toFixed(1) + '" y1="22" x2="' + pt.x.toFixed(1) + '" y2="' + (pt.y - 10).toFixed(1) + '" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"/>' +
-      '<text class="hoy" x="' + lx.toFixed(1) + '" y="14">Hoy, faltan ' + left + " días</text>" +
+      '<text class="hoy" x="' + lx.toFixed(1) + '" y="14">Hoy faltan ' + left + " días</text>" +
       '<g transform="translate(' + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ')"><circle r="9" fill="var(--band)"/>' + flowerSVG(0.2) + "</g>";
   }
 
@@ -529,7 +529,7 @@
       const now = idx >= trip.from && idx <= trip.to;
       $("trip").innerHTML = '<div class="trip"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="30" cy="11" r="6" fill="var(--sun)"/><path d="M3,36 C9,36 11,25 17,25 C22,25 23,31 26,31 C30,31 32,18 37,18 C40,18 42,24 43,27" fill="none" stroke="var(--forest)" stroke-width="3.2" stroke-linecap="round"/></svg>' +
         "<div><b>" + (now ? "Estás en La Azulita hasta el " + longDate(days[trip.to].date) : "Del " + longDate(days[trip.from].date) + " al " + longDate(days[trip.to].date) + " entrenas en La Azulita") + "</b>" +
-        "<p>Series y test en la pista. Fondos por esfuerzo en la carretera: en las subidas manda la FC, no el ritmo. Fuerza sin máquinas, y bici de ruta para descargar las piernas.</p></div></div>";
+        "<p>Series y test en la pista. Fondos por esfuerzo en la carretera: en las subidas manda la FC, no el ritmo. Fuerza sin máquinas y bici de ruta para descargar las piernas.</p></div></div>";
     } else $("trip").innerHTML = "";
 
     // Semana
@@ -537,7 +537,7 @@
     function renderWeek() {
       const wd = days.filter((x) => x.week === sel);
       const plan = wd.reduce((a, x) => a + x.km, 0), real = wd.reduce((a, x) => a + (x.real.km || 0), 0);
-      let w = "<h2>Semana " + sel + " de 12, " + esc(String(wd[0].fase).toLowerCase()) + "</h2>";
+      let w = "<h2>Semana " + sel + " de 12 · " + esc(wd[0].fase) + "</h2>";
       w += '<div class="chips" role="group" aria-label="Elegir semana">';
       for (let k = 1; k <= 12; k++) w += '<button type="button" data-w="' + k + '" aria-pressed="' + (k === sel) + '"' + (k === curWeek ? ' class="now"' : "") + ">S" + k + "</button>";
       w += "</div>";
@@ -654,22 +654,22 @@
     $("zonenote").textContent = "Método " + cfg.method + ", FC máx " + cfg.fcmax + (/karvonen/i.test(cfg.method) ? ", reposo " + cfg.fcrest : "") + ". Deben coincidir con las zonas de tu Garmin o Strava.";
     // 42 razones
     const RAZONES = [
-      "Porque es mi maratón número 8, y llego con todo lo que he vivido.",
+      "Porque es mi maratón número 8 y llego con todo lo que he vivido.",
       "Porque cumplo 42 y quiero celebrarlo corriendo 42 kilómetros.",
-      "Porque hubo días oscuros en los que no quería ni levantarme, y hoy me levanto a correr.",
-      "Porque correr me ayudó a salir de la tristeza, un paso a la vez.",
+      "Porque hubo días oscuros en los que no quería ni levantarme y hoy me levanto a correr.",
+      "Porque correr me ayudó a salir de la tristeza un paso a la vez.",
       "Por todas las veces que me caí y volví a levantarme.",
-      "Porque hubo un tiempo en que no podía correr, y hoy puedo.",
+      "Porque hubo un tiempo en que no podía correr y hoy puedo.",
       "Porque este maratón es mi regreso a la larga distancia que tanto amo.",
       "Para demostrarme que una pausa no es el final.",
       "Porque volver a correr fue volver a encontrarme.",
-      "Para volver a confiar en mí, kilómetro a kilómetro.",
+      "Para volver a confiar en mí kilómetro a kilómetro.",
       "Porque la inseguridad se hace pequeña cuando doy el primer paso.",
       "Porque en mis días más grises, el amanecer corriendo me devolvió el color.",
       "Para sentirme sana, fuerte y viva.",
       "Para sentir esa alegría que solo da cruzar la meta.",
       "Porque aprendí que pedir ayuda y moverme también es ser fuerte.",
-      "Porque correr me transformó, y quiero que transforme a otras.",
+      "Porque correr me transformó y quiero que transforme a otras.",
       "Para inspirar a las mujeres que tienen miedo de empezar.",
       "Para que quien hoy está en un mal momento sepa que se puede volver.",
       "Para ayudar a otros a creer que sí se puede.",
@@ -684,13 +684,13 @@
       "Para experimentar de nuevo de lo que mi cuerpo es capaz.",
       "Para entrenar en La Azulita, con mi pueblo de testigo.",
       "Para celebrar un cuerpo sano y funcional, no perfecto.",
-      "Porque Cumbre Feliz nació de las ganas de ver feliz a la gente, y yo también quiero serlo.",
+      "Porque Cumbre Feliz nació de las ganas de ver feliz a la gente y yo también quiero serlo.",
       "Para decirle a mi «no puedo» que sí pude.",
       "Porque la fatiga pasa y el orgullo queda.",
       "Para que estos 42 km sean el puente de vuelta a los ultras que me enamoraron.",
       "Porque correr me devuelve la calma cuando la cabeza hace ruido.",
       "Porque la alegría compartida se multiplica.",
-      "Porque amo el trail running, y este maratón es mi inspiración para volver a los senderos.",
+      "Porque amo el trail running y este maratón es mi inspiración para volver a los senderos.",
       "Para agradecerles a mis piernas que me volvieron a llevar.",
       "Porque la meta en Los Caobos sabe a cumbre.",
       "Porque será un recuerdo para siempre.",
@@ -717,7 +717,7 @@
         const last = filled.filter((s) => !s.caf).slice(-1)[0] || filled.slice(-1)[0];
         let gh = "<h2>Galería: 76 días y el CAF</h2>";
         if (last) {
-          gh += '<button type="button" class="gal-hero" data-i="' + last.i + '"><img src="' + esc(last.src) + '" alt="' + esc(last.word || last.label) + '" loading="lazy"><span><b>' + esc(last.word || "") + "</b><small>" + esc(last.label) + ", " + longDate(last.date) + "</small></span></button>";
+          gh += '<button type="button" class="gal-hero" data-i="' + last.i + '"><img src="' + esc(last.src) + '" alt="' + esc(last.word || last.label) + '" loading="lazy"><span><b>' + esc(last.word || "") + "</b><small>" + esc(last.label) + " · " + longDate(last.date) + "</small></span></button>";
         } else {
           gh += '<p class="muted small">Aquí irá una foto por día hasta el CAF, cada una con la palabra que la describe.</p>';
         }
@@ -743,7 +743,7 @@
           lb.innerHTML = '<button type="button" class="lb-x" aria-label="Cerrar">×</button><button type="button" class="lb-p" aria-label="Anterior">‹</button><figure><img alt=""><figcaption><b></b><small></small></figcaption></figure><button type="button" class="lb-n" aria-label="Siguiente">›</button>';
           document.body.appendChild(lb);
         }
-        const show = () => { const s = filled[k]; lb.querySelector("img").src = s.src; lb.querySelector("img").alt = s.word || s.label; lb.querySelector("figcaption b").textContent = s.word || ""; lb.querySelector("figcaption small").textContent = s.label + ", " + longDate(s.date, true); };
+        const show = () => { const s = filled[k]; lb.querySelector("img").src = s.src; lb.querySelector("img").alt = s.word || s.label; lb.querySelector("figcaption b").textContent = s.word || ""; lb.querySelector("figcaption small").textContent = s.label + " · " + longDate(s.date, true); };
         const close = () => { lb.classList.remove("on"); document.removeEventListener("keydown", key); };
         const key = (e) => { if (e.key === "Escape") close(); if (e.key === "ArrowRight") { k = (k + 1) % filled.length; show(); } if (e.key === "ArrowLeft") { k = (k - 1 + filled.length) % filled.length; show(); } };
         lb.querySelector(".lb-x").onclick = close;
