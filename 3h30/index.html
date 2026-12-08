@@ -271,15 +271,6 @@ window.renderExtra = function (M, f) {
     "<tr><td>Km 10–21,1</td><td><b>" + f.mss(inp.p2) + "</b></td><td>21,1K en " + f.hms(t(21.0975)) + "</td></tr>" +
     "<tr><td>Km 21,1–30</td><td><b>" + f.mss(inp.p2 + inp.heat) + "</b></td><td>30K en " + f.hms(t(30)) + "</td></tr>" +
     "<tr><td>Km 30–42,2</td><td><b>" + f.mss(inp.p2 + inp.heat) + "</b> o más rápido</td><td>Meta en " + f.hms(t(D)) + "</td></tr></table>";
-  var claves = [
-    ["Tu ventaja está al final.", "Como ultramaratonista, tu riesgo no es el km 35: es salir con la emoción de la largada. Hasta el km 10, ni un segundo más rápido que " + f.mss(inp.p1) + "/km."],
-    ["Manda el reloj, no el pulso.", "Tu FC es alta para tu edad, así que en carrera te guías por el ritmo. La FC es solo una alarma: si antes del km 30 se queda por encima de " + z4hi + " lpm (tope de Z4), baja 5 s/km durante 2 km."],
-    ["El asfalto no es la montaña.", "No hay subidas para caminar ni bajadas para soltar: los mismos músculos trabajan tres horas y media. Los fondos con final a ritmo maratón y los bloques a " + f.mss(Math.round(M.pace.goal.mp)) + "/km del plan son tus entrenamientos clave."],
-    ["Come como en un ultra, pero más rápido.", "Plan de unos " + Math.round(rc.carbH) + " g de carbohidratos por hora: un gel cada ~4 km desde el km 6. Si en trail ya toleras más, puedes subir hasta 90 g/h con geles de glucosa + fructosa ensayados en los fondos."],
-    ["Calor de asfalto.", "Después del Chicamocha el calor no te asusta, pero a las 9 a. m. el asfalto lo devuelve. Hielo en los km 16, 24 y 37,5, y pasa por todos los rociadores (20, 29, 35 y 37,8). Bebe con sed, no en cada puesto."],
-    ["Del km 30 en adelante, como en el Backyard.", "Un kilómetro a la vez. Si llegas entero, acelera 2–3 s/km hasta la meta."]
-  ];
-  h += '<ol class="claves">' + claves.map(function (c) { return "<li><b>" + f.esc(c[0]) + "</b> " + f.esc(c[1]) + "</li>"; }).join("") + "</ol>";
   el.innerHTML = h;
   window.renderMejorar(M, f);
 };
@@ -297,12 +288,7 @@ window.renderMejorar = function (M, f) {
     ["Ácido láctico: aprovecharlo", "El lactato no es desecho: es combustible que el cuerpo recicla. Se entrena para «limpiarlo» sin bajar del ritmo de carrera.", [
       "Flotantes: 5 × (1 km a " + f.mss(g.k10) + " + 1 km a " + f.mss(g.mp) + "), sin parar.",
       "Fondos con final a ritmo maratón (" + f.mss(g.mp) + "), como los del plan.",
-      "Después de las series, 10–15′ de trote suave; nunca parar en seco."]],
-    ["Concentración y tolerancia al dolor", "La fatiga se siente en la cabeza antes que en las piernas; eso también se entrena.", [
-      "Frase fija y entrenada: «Ritmo y respiro» o «Una vuelta más, como en el Backyard». Úsala en cada serie dura durante 2 semanas.",
-      "Cuando aprieta: sonríe, afloja mandíbula y hombros, y alarga la exhalación (2 pasos inhalas, 3 exhalas).",
-      "Divide la carrera: 0–10 paciencia, 10–30 ritmo y comer, 30–42 un kilómetro a la vez.",
-      "Concéntrate en el ritmo cada kilómetro; entre controles, distrae la mente con el paisaje y la gente."]]
+      "Después de las series, 10–15′ de trote suave; nunca parar en seco."]]
   ];
   var h = "<h2>Para mejorar</h2>";
   bloques.forEach(function (b) {
