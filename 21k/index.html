@@ -355,7 +355,7 @@
     <div><h2>Zonas de FC</h2><table id="zones"></table><p class="extra" id="zonenote"></p></div>
   </section>
 </main>
-<footer class="wrap"><img src="icon.svg" alt="Logo de Cumbre Feliz"><div><span>Plan Zinnia Mariana · Medio Maratón CAF 2027</span><div class="small" id="fuente"></div></div></footer>
+<footer class="wrap"><img src="icon.svg" alt="Logo de Cumbre Feliz"><div><span>Plan Zinnia Mariana · Medio Maratón CAF 2027</span><div class="small" id="fuente"></div><div class="small">© 2026 Alita · Cumbre Feliz. Todos los derechos reservados.</div></div></footer>
 
 <script>
 window.renderExtra = function (M, f) {
@@ -845,9 +845,9 @@ window.renderMejorar = function (M, f) {
     if ($("zinnia-flor")) $("zinnia-flor").innerHTML = flowerSVG(1);
     if ($("zinnia-temp")) $("zinnia-temp").textContent = "Tu temporada: " + N + " días, del " + longDate(cfg.start) + " al " + longDate(cfg.race) + ".";
 
-    // Galería: 77 fotos en orden desde la n.º 1 (73 de entrenamiento + 4 del día del CAF), una por día de su temporada
+    // Galería: 80 fotos en orden desde la n.º 1 (76 de entrenamiento + 4 del día del CAF)
     if ($("galeria")) {
-      const G_TOT = 77, G_ENT = 73, LS = "caf2027-21k-zinnia-galeria-v1";
+      const G_TOT = 80, G_ENT = 76, LS = "caf2027-21k-zinnia-galeria-v1";
       const sec = $("galeria");
       const C = { paper: "#EEF2EA", band: "#E2E9DB", ink: "#15251B", muted: "#556659", forest: "#1E4A3B", flower: "#C2410C", sun: "#F2B90F", line: "#C4CFBF" };
       const isoU = (utc) => new Date(utc).toISOString().slice(0, 10);
@@ -922,8 +922,8 @@ window.renderMejorar = function (M, f) {
         const done = doneCount(), ne = nextEnt(), nc = nextCaf();
         let last = 0, lastAny = 0; for (let n = G_TOT; n >= 1; n--) { const s = info(n); if (s.has && s.src) { if (!lastAny) lastAny = n; if (s.word) { last = n; break; } } }
         last = last || lastAny;
-        let gh = "<h2>Galería: 77 fotos rumbo al 21K</h2>";
-        gh += '<p class="g-lead">Una foto por entrenamiento con la palabra que la describe. Se llenan en orden desde la n.º 1: 73 de entrenamiento y 4 del día del CAF. Una por cada día de tu temporada, como la zinnia.</p>';
+        let gh = "<h2>Galería: 80 fotos rumbo al 21K</h2>";
+        gh += '<p class="g-lead">Una foto por entrenamiento con la palabra que la describe. Se llenan en orden desde la n.º 1: 76 de entrenamiento y 4 del día del CAF.</p>';
         if (last) {
           const s = info(last);
           gh += '<button type="button" class="gal-hero" data-lb="' + last + '"><img src="' + esc(s.src) + '" alt="' + esc(s.word || titleOf(last)) + '"><span><b>' + esc(s.word || "") + "</b><small>" + esc(titleOf(last) + (s.date ? SEP + dateTxt(s.date) : "")) + "</small></span></button>";
@@ -932,7 +932,7 @@ window.renderMejorar = function (M, f) {
         gh += '<p class="g-hint">Una foto está completa cuando tiene su palabra.</p>';
         const addN = ne || nc;
         if (addN) gh += '<label class="g-btn primary g-add">' + addTxt(addN) + '<input type="file" class="vh" accept="image/*" data-add="' + addN + '"></label>';
-        else if (photoCount() >= G_ENT && !cafOpen) gh += '<p class="g-hint"><b>¡73 de 73!</b> Las 4 fotos del CAF se abren el ' + longDate(cfg.race) + ".</p>";
+        else if (photoCount() >= G_ENT && !cafOpen) gh += '<p class="g-hint"><b>¡76 de 76!</b> Las 4 fotos del CAF se abren el ' + longDate(cfg.race) + ".</p>";
         gh += '<div class="g-grid">';
         for (let n = 1; n <= G_TOT; n++) gh += tile(n);
         gh += "</div>";
