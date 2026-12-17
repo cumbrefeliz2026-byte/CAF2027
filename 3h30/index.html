@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D1012">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex">
 <title>Freddy José · Tiempo objetivo 03:30:00 · CAF 2027</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -11,30 +11,30 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Pista nocturna: fondo negro, verde lima eléctrico y celeste; letras Barlow Condensed (títulos) y Barlow (texto). */
+  /* Fresco: blanco, turquesa y azul intenso, como un uniforme de atletismo; letras Barlow Condensed (títulos) y Barlow (texto). */
   :root {
-    color-scheme: dark;
-    --paper: #0D1012;
-    --band: #14181B;
-    --panel: #191E22;
-    --ink: #F3F6F8;
-    --muted: #9AA7AF;
-    --line: #2A3137;
-    --forest: #D4FF3A;
-    --accent: #D4FF3A;
-    --ridge: #55616A;
-    --flower: #38BDF8;
-    --flower-soft: #0E2733;
-    --sun: #FFC233;
-    --series-1: #D4FF3A;   /* plan */
-    --series-2: #38BDF8;   /* real */
-    --ok: #D4FF3A; --ok-bg: #24300C;
-    --hi: #FF9E57; --hi-bg: #3A2213;
-    --lo: #7CC7FF; --lo-bg: #10283A;
+    color-scheme: light;
+    --paper: #F4FAFB;
+    --band: #FFFFFF;
+    --panel: #FFFFFF;
+    --ink: #0B2540;
+    --muted: #557089;
+    --line: #D3E4EA;
+    --forest: #0A3D8F;
+    --accent: #00B39B;
+    --ridge: #00C2A8;
+    --flower: #0A3D8F;
+    --flower-soft: #DDF6F2;
+    --sun: #FFB400;
+    --series-1: #00C2A8;   /* plan */
+    --series-2: #0A3D8F;   /* real */
+    --ok: #00806E; --ok-bg: #DDF6F2;
+    --hi: #B45309; --hi-bg: #FEF0DC;
+    --lo: #0A3D8F; --lo-bg: #E2ECFA;
     --display: "Barlow Condensed", "Arial Narrow", sans-serif;
-    --round: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --round: "Barlow", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --body: "Barlow", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
@@ -237,20 +237,22 @@
     .ridge .trail { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 1.4s .2s ease-out forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
   }
-  /* Pista nocturna: detalles */
-  .hero { background: repeating-linear-gradient(118deg, transparent 0 46px, rgba(212,255,58,.05) 46px 49px), linear-gradient(165deg, #181D21, #0D1012); }
-  .lockup { color: #F3F6F8; --logo-azul: #D4FF3A; --logo-linea: #D4FF3A; }
-  .hero h1 { font: italic 800 clamp(58px, 18vw, 128px)/.86 var(--display); text-transform: uppercase; color: #F3F6F8; letter-spacing: -.01em; }
-  .goal { background: #D4FF3A; color: #0D1012; border-radius: 4px; transform: skewX(-8deg); }
-  .goal span, .goal b { display: inline-block; transform: skewX(8deg); }
-  .goal b { font: italic 800 28px/1 var(--display); }
-  h2 { font: italic 700 26px/1.1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
-  .pill { border-radius: 4px; text-transform: uppercase; letter-spacing: .04em; font: 700 13px var(--display); color: #0D1012; }
-  .today { border-color: #2A3137; border-left: 4px solid #D4FF3A; }
-  .today .desc { font: 600 20px/1.3 var(--body); }
-  .chips button { border-radius: 4px; font: italic 700 15px var(--display); }
-  .chips button[aria-pressed="true"] { color: #0D1012; }
-  .race { color: #0D1012; } .race h2 { color: #0D1012; }
+  /* Fresco: detalles */
+  .hero { background:
+     linear-gradient(118deg, transparent 0 30%, #00C2A8 30% 42%, transparent 42% 50%, #0A3D8F 50% 62%, transparent 62%) right top / 26% 96px no-repeat,
+     linear-gradient(180deg, #FFFFFF, #EAF8F6); }
+  .lockup { color: #0A3D8F; --logo-azul: #00C2A8; --logo-linea: #00C2A8; }
+  .hero h1 { font: 800 clamp(56px, 17vw, 124px)/.86 var(--display); text-transform: uppercase; color: #0A3D8F; letter-spacing: .005em; }
+  .goal { background: linear-gradient(90deg, #00C2A8, #0A3D8F); color: #FFFFFF; }
+  .goal b { font: 800 26px/1 var(--display); letter-spacing: .04em; }
+  h2 { font: 700 23px/1.15 var(--round); color: #0A3D8F; }
+  h2::after { content: ""; display: block; width: 38px; height: 4px; margin-top: 6px; border-radius: 2px; background: #00C2A8; }
+  .pill { background: #00C2A8; color: #FFFFFF; font: 700 13px var(--round); }
+  .today { border: 1px solid #D3E4EA; border-top: 5px solid #00C2A8; border-radius: 16px; box-shadow: 0 8px 24px rgba(10,61,143,.08); }
+  .today .desc { font: 600 20px/1.3 var(--round); }
+  .chips button { font: 700 14px var(--round); }
+  .chips button[aria-pressed="true"] { background: #0A3D8F; border-color: #0A3D8F; color: #FFFFFF; }
+  .race { background: linear-gradient(150deg, #0A3D8F, #0B5CAD 60%, #00A89A); color: #FFFFFF; } .race h2 { color: #FFFFFF; } .race h2::after { background: #FFFFFF; }
 </style>
 </head>
 <body>
